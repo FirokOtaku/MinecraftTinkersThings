@@ -9,6 +9,18 @@
     },
     {
         "type": "tiths_item",
+        "data": "craftings/building_materials.json"
+    },
+    {
+        "type": "tiths_recipe",
+        "data": "craftings/crystallizer.json"
+    },
+    {
+        "type": "tiths_recipe",
+        "data": "craftings/farm_stone_water.json"
+    },
+    {
+        "type": "tiths_item",
         "data": "baubles/baubles1.json"
     },
     {
@@ -46,6 +58,10 @@
     {
         "type": "tiths_item",
         "data": "fluids/hothium.json"
+    },
+    {
+        "type": "tiths_item",
+        "data": "fluids/stellarium.json"
     },
     {
         "type": "tiths_item",

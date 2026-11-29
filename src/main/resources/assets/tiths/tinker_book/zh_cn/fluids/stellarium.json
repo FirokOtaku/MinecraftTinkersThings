@@ -1,0 +1,17 @@
+{
+    "title":"多一点液体",
+    "text": [
+        {
+            "text": "§l熔融恒星金属§r"
+        },
+        {
+            "text": "熔融恒星金属的源块和流动块都会蒸发相邻的水源和流动水。",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:molten_stellarium"
+        }
+    ]
+}

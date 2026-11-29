@@ -2,10 +2,14 @@
     "title":"A little more fluids",
     "text": [
         {
-            "text": "§l熔融霍斯§r"
+            "text": "§lMolten Hothium§r"
         },
         {
-            "text": "与其它的熔融金属不同, 熔融霍斯不会让生物着火, 而是陷入极度缓慢.",
+            "text": "Unlike other molten metals, Molten Hothium inflicts severe Slowness on contact without setting creatures on fire.",
+            "paragraph": true
+        },
+        {
+            "text": "A Molten Hothium source freezes adjacent water into packed ice. Flowing Molten Hothium freezes adjacent water into regular ice.",
             "paragraph": true
         }
     ],

@@ -5,6 +5,7 @@ import firok.tiths.intergration.conarm.util.CompoArmorPlate;
 import firok.tiths.intergration.conarm.util.CompoArmorTrim;
 import firok.tiths.util.$Material;
 import firok.tiths.util.reg.*;
+import net.minecraft.item.ItemStack;
 import slimeknights.tconstruct.library.materials.Material;
 
 import static firok.tiths.common.Keys.*;
@@ -592,8 +593,10 @@ public final class TiCMaterials
 
     static
     {
-        brokenIce.addItem(Items.brokenIce, 4, VALUE_Ingot);
-        brokenIce.setRepresentativeItem(Items.brokenIce);
+        int brokenIceCount = 4;
+        brokenIce.addItem(Items.brokenIce, brokenIceCount, VALUE_Ingot);
+        // 匠魂要求代表物品堆叠满足材料配方的最小数量。
+        brokenIce.setRepresentativeItem(new ItemStack(Items.brokenIce, brokenIceCount));
     }
 //			.addToolTrait(duritos)
 //			.addPartTrait(dense,HEAD);

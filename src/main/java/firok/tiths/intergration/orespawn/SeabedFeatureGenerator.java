@@ -4,12 +4,16 @@ import com.google.gson.JsonObject;
 import com.mcmoddev.orespawn.api.FeatureBase;
 import com.mcmoddev.orespawn.api.IFeature;
 import com.mcmoddev.orespawn.api.os3.ISpawnEntry;
+import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.IChunkGenerator;
+import net.minecraftforge.common.BiomeDictionary;
 
 import java.util.Random;
 
@@ -38,55 +42,33 @@ public class SeabedFeatureGenerator extends FeatureBase implements IFeature
     {
         final JsonObject params = spawn.getFeature().getFeatureParameters();
 
-        // First, load cached blocks for neighboring chunk ore spawns
-        final int chunkX = pos.x;
-        final int chunkZ = pos.z;
-
         mergeDefaults(params, getDefaultParameters());
+        if (!canTrigger(random, params.get("frequency").getAsFloat())) return;
 
-        runCache(chunkX, chunkZ, world, spawn);
+        int x = pos.getXStart() + random.nextInt(16);
+        int z = pos.getZStart() + random.nextInt(16);
+        // 该方法跳过水，返回海床上方的第一格。
+        BlockPos water = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
+        if (water.getY() <= 0 || !isWater(world.getBlockState(water))) return;
+        Biome biome = world.getBiome(water);
+        if (!BiomeDictionary.hasType(biome, BiomeDictionary.Type.OCEAN) || !spawn.biomeAllowed(biome)) return;
 
-        final float freq = params.get("frequency").getAsFloat();
-
-        if (!canTrigger(world.rand, freq)) return;
-
-        final int posX = pos.getXStart() + 5 + random.nextInt(6);
-        final int posY = 0;
-        final int posZ = pos.getZStart() + 5 + random.nextInt(6);
-        BlockPos posCenter = new BlockPos(posX, posY, posZ);
-
-        final BlockPos posTopBlock = world.getTopSolidOrLiquidBlock(posCenter);
-
-        int startY = -1;
-        IBlockState stateTempCheckTop = world.getBlockState(posTopBlock);
-        if (!isWater(stateTempCheckTop)) return; // 如果顶部直接就不是水 那直接返回
-        // 顶部是水 向下搜寻不是水的方块
-        int tempCheckY;
-        for (tempCheckY = posTopBlock.getY() - 5; tempCheckY > 0; tempCheckY -= 5)
+        boolean replaceFloor = params.get("replaceFloor").getAsBoolean();
+        IBlockState output = spawn.getBlocks().count() == 0
+                ? (replaceFloor ? firok.tiths.common.Blocks.oreTorrentialCrystal : firok.tiths.common.Blocks.blockSeaGrass).getDefaultState()
+                : spawn.getBlocks().getRandomBlock(random);
+        if (replaceFloor)
         {
-            IBlockState stateTempCheck = world.getBlockState(new BlockPos(posX, tempCheckY, posZ));
-            if (!isWater(stateTempCheck)) break;
-            // 只要break了说明现在的tempCheckY已经不是水了
-        }
-        // 向上寻找是水的方块
-        for (int tempCheckOffsetY = 1; tempCheckOffsetY <= 5; tempCheckOffsetY++)
-        {
-            IBlockState stateTempCheck = world.getBlockState(new BlockPos(posX, tempCheckY + tempCheckOffsetY, posZ));
-            if (isWater(stateTempCheck))
+            BlockPos floor = water.down();
+            Block host = world.getBlockState(floor).getBlock();
+            if (host == Blocks.SAND || host == Blocks.GRAVEL || host == Blocks.STONE || host == Blocks.CLAY || host == Blocks.DIRT)
             {
-                startY = tempCheckOffsetY + tempCheckY;
-                break;
+                world.setBlockState(floor, output, 2);
             }
         }
-
-        if (startY <= 0) return;
-
-        IBlockState stateOre = spawn.getBlocks().getRandomBlock(random);
-
-        BlockPos posTryGen = new BlockPos(posX, startY, posZ);
-        if (stateOre.getBlock().canPlaceBlockAt(world, posTryGen))
+        else if (output.getBlock().canPlaceBlockAt(world, water))
         {
-            world.setBlockState(posTryGen, stateOre);
+            world.setBlockState(water, output, 2);
         }
 
     }
@@ -102,6 +84,7 @@ public class SeabedFeatureGenerator extends FeatureBase implements IFeature
     {
         final JsonObject defParams = new JsonObject();
         defParams.addProperty("frequency", 0.08);
+        defParams.addProperty("replaceFloor", false);
         return defParams;
     }
 }

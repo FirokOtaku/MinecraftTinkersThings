@@ -139,6 +139,7 @@ public final class Craftings
         createBinding(Blocks.oreInertWitherium, Blocks.blockInertWitherium, Fluids.moltenInertWitherium, Items.ingotInertWitherium, Items.nuggetInertWitherium);
         createBinding(Blocks.oreWitherium, Blocks.blockWitherium, Fluids.moltenWitherium, Items.ingotWitherium, Items.nuggetWitherium);
         createBinding(Blocks.oreTitanium, Blocks.blockTitanium, Fluids.moltenTitanium, Items.ingotTitanium, Items.nuggetTitanium);
+        createBinding(Blocks.oreCinnabar, Blocks.blockCinnabar, Fluids.moltenCinnabar, Items.cinnabar, null);
         createBinding(Blocks.orePolarium, Blocks.blockPolarium, Fluids.moltenPolarium, Items.ingotPolarium, Items.nuggetPolarium);
         createBinding(Blocks.oreHalleium, Blocks.blockHalleium, Fluids.moltenHalleium, Items.ingotHalleium, Items.nuggetHalleium);
         createBinding(Blocks.oreAltairium, Blocks.blockAltairium, Fluids.moltenAltairium, Items.ingotAltairium, Items.nuggetAltairium);
@@ -274,6 +275,13 @@ public final class Craftings
                         new ItemStack(Blocks.blockCloud),
                         RecipeMatch.of(new ItemStack(net.minecraft.init.Blocks.ICE)),
                         new FluidStack(FluidRegistry.WATER, 1000),
+                        true, false));
+        // 气钢块：用一块量熔融铁浇筑云
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.blockSteamium),
+                        RecipeMatch.of(new ItemStack(Blocks.blockCloud)),
+                        new FluidStack(TinkerFluids.iron, Material.VALUE_Block),
                         true, false));
         // 空液体球
         registerBasinCasting(

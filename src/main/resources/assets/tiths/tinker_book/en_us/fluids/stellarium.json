@@ -1,0 +1,17 @@
+{
+    "title":"A little more fluids",
+    "text": [
+        {
+            "text": "§lMolten Stellarium§r"
+        },
+        {
+            "text": "Molten Stellarium source blocks and flowing Molten Stellarium both evaporate adjacent water sources and flowing water.",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:molten_stellarium"
+        }
+    ]
+}

@@ -3,6 +3,7 @@ package firok.tiths.common;
 import firok.tiths.block.fluid.BlockDirtyWater;
 import firok.tiths.block.fluid.BlockMoltenEnderTurbulence;
 import firok.tiths.block.fluid.BlockMoltenHothium;
+import firok.tiths.block.fluid.BlockMoltenStellarium;
 import firok.tiths.block.fluid.BlockShiningGel;
 import firok.tiths.util.reg.FluidBlock;
 import firok.tiths.util.reg.RegSmelteryFuel;
@@ -103,6 +104,7 @@ public final class Fluids
      * 温度提高后，作为燃料的内部热度会从 {@code 700} 提到 {@code 1000–1100}。
      * 同时核对普通熔岩能否熔化恒星矿和金属块，以及浇铸冷却时间是否符合预期。
      */
+    @FluidBlock(BlockMoltenStellarium.class)
     @RegSmelteryFuel(amount = 10, duration = 400)
     public static final FluidMolten moltenStellarium = $(nameStellarium, colorStellarium);
 
@@ -110,7 +112,7 @@ public final class Fluids
      * TODO 试将温度从 {@code 1000} 降到 {@code 250–270}，呼应材料的极寒特性和流体方块的接触减速效果。
      * 先为霍斯的熔炼配方保留显式的熔炼门槛，并为锭、粒、块和工具部件确认正值浇铸时间。
      * 匠魂会把低于 {@code 300} 的流体温度用于推导配方，默认熔炼门槛会降到底，较大体积的默认浇铸时间可能降到零以下。
-     * {@link BlockMoltenHothium} 负责接触减速。
+     * {@link BlockMoltenHothium} 负责接触减速，并将相邻的水冻结为浮冰或冰。
      */
     @FluidBlock(BlockMoltenHothium.class)
     public static final FluidMolten moltenHothium = $(nameHothium, colorHothium);
@@ -175,10 +177,10 @@ public final class Fluids
      * 当前活化史莱姆球用 {@code 250 mB} 浇铸，按匠魂的 {@code CastingRecipe#calcCooldownTime()} 算出的冷却时间为 {@code -7} ticks。
      * 调整后与蓝、紫史莱姆球对照熔炼和浇铸时间，并另行核对绿史莱姆液的世界方块材质。
      */
-    public static final FluidColored greenSlime = $$("tiths_green_slime", 0x77bb45, 100, 0, 1500, 1200);
-    public static final FluidMolten moltenAshenStone = $("tiths_ashen_stone", 0xb6b5b0, 800, 0, 10000, 2000);
-    public static final FluidMolten moltenCinderStone = $("tiths_cinder_stone", 0x57545a, 800, 0, 10000, 2000);
-    public static final FluidMolten moltenLuminousStone = $("tiths_luminous_stone", 0xd5c852, 800, 12, 10000, 2000);
+    public static final FluidColored greenSlime = $$(nameFluidGreenSlime, 0x77bb45, 100, 0, 1500, 1200);
+    public static final FluidMolten moltenAshenStone = $(nameFluidAshenStone, 0xb6b5b0, 800, 0, 10000, 2000);
+    public static final FluidMolten moltenCinderStone = $(nameFluidCinderStone, 0x57545a, 800, 0, 10000, 2000);
+    public static final FluidMolten moltenLuminousStone = $(nameFluidLuminousStone, 0xd5c852, 800, 12, 10000, 2000);
     private Fluids() {}
 
     static FluidMolten $(String name, int color)

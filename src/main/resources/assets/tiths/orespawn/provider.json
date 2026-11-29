@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "provider_modid": "tiths",
-  "provider_revision": 2,
+  "provider_revision": 3,
   "ores": {
     "tiths:legacy/altairium": {
       "block": "tiths:ore_altairium",
@@ -640,25 +640,6 @@
         }
       }
     },
-    "tiths:legacy/steamium": {
-      "block": "tiths:ore_steamium",
-      "enabled": true,
-      "retrogen": false,
-      "dimension_selectors": {
-        "orespawn:all_except_nether_end": {
-          "enabled": true,
-          "min_y": 1,
-          "max_y": 59,
-          "frequency": 6,
-          "pattern": "default",
-          "host_blocks": [
-            "minecraft:stone"
-          ],
-          "min_quantity": 4,
-          "max_quantity": 7
-        }
-      }
-    },
     "tiths:legacy/stellarium": {
       "block": "tiths:ore_stellarium",
       "enabled": true,
@@ -765,7 +746,7 @@
       }
     },
     "tiths:legacy/titanium": {
-      "block": "tiths:ore_titanium",
+      "block": "tiths:ore_rutile",
       "enabled": true,
       "retrogen": false,
       "dimension_selectors": {
@@ -883,6 +864,42 @@
           ],
           "min_quantity": 1,
           "max_quantity": 2
+        }
+      }
+    },
+    "tiths:ore_blackrock": {
+      "block": "tiths:ore_blackrock",
+      "enabled": true,
+      "retrogen": false,
+      "dimensions": {
+        "minecraft:overworld": {
+          "enabled": true,
+          "min_y": 40,
+          "max_y": 79,
+          "frequency": 0.25,
+          "pattern": "default",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "quantity": 4
+        }
+      }
+    },
+    "tiths:ore_broken_bedrock": {
+      "block": "tiths:ore_broken_bedrock",
+      "enabled": true,
+      "retrogen": false,
+      "dimensions": {
+        "minecraft:overworld": {
+          "enabled": true,
+          "min_y": 1,
+          "max_y": 5,
+          "frequency": 1.8,
+          "pattern": "default",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "quantity": 8
         }
       }
     }

@@ -14,6 +14,7 @@ import firok.tiths.item.ItemProfessionSpawnEgg;
 import firok.tiths.item.ItemTraitToken;
 import firok.tiths.entity.item.EntityItemSoul;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -24,6 +25,7 @@ import net.minecraft.client.renderer.ItemMeshDefinition;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.block.model.ModelBakery;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.renderer.block.statemap.StateMap;
 import net.minecraft.client.renderer.block.statemap.StateMapperBase;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.EntityLivingBase;
@@ -223,6 +225,7 @@ public class ClientRenderRegistry
                 e.printStackTrace();
             }
         }
+        ModelLoader.setCustomStateMapper(Blocks.blockFarmStoneWater, new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
         for (Field field : Fluids.class.getDeclaredFields())
         {
             try

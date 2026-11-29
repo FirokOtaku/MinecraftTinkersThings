@@ -2,6 +2,15 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.49.0 _2026-11-30 19:30_
+
+* fixed the MMD Ore Spawn configuration
+* filled in missing entries in some configuration files
+* adjusted how some materials are obtained
+* adjusted the behavior of some fluid blocks
+* added block
+  * Irrigation Bricks
+
 ## 0.3.48.0 _2026-11-29 01:00_
 
 * added multiple sets of Tinkers' Construct-style building materials

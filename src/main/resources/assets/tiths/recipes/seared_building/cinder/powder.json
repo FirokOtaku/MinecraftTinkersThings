@@ -14,7 +14,8 @@
       "item": "tiths:dust_stone_coal"
     },
     {
-      "item": "tiths:ink_powder"
+      "type": "forge:ore_dict",
+      "ore": "dyeBlack"
     }
   ],
   "result": {

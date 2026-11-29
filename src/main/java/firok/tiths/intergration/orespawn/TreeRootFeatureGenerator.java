@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import com.mcmoddev.orespawn.api.FeatureBase;
 import com.mcmoddev.orespawn.api.IFeature;
 import com.mcmoddev.orespawn.api.os3.ISpawnEntry;
-import com.mcmoddev.orespawn.api.os3.OreSpawnBlockMatcher;
 import firok.tiths.util.InnerActions;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -42,76 +41,53 @@ public class TreeRootFeatureGenerator extends FeatureBase implements IFeature
     {
         final JsonObject params = spawn.getFeature().getFeatureParameters();
 
-        // First, load cached blocks for neighboring chunk ore spawns
-        final int chunkX = pos.x;
-        final int chunkZ = pos.z;
-
         mergeDefaults(params, getDefaultParameters());
-
-        runCache(chunkX, chunkZ, world, spawn);
-
-        final float freq = params.get("frequency").getAsFloat();
-
-        if (!canTrigger(world.rand, freq)) return;
+        if (!canTrigger(random, params.get("frequency").getAsFloat())) return;
+        boolean useDefaultBlock = spawn.getBlocks().count() == 0;
 
         int depthBase = InnerActions.range(params.get("depthBase").getAsInt(), 0, 5);
         int depthExtra = InnerActions.range(params.get("depthExtra").getAsInt(), 0, 5);
+        int centerX = pos.getXStart() + 2 + random.nextInt(12);
+        int centerZ = pos.getZStart() + 2 + random.nextInt(12);
 
-        final int posX = pos.getXStart() + 5 + random.nextInt(6);
-        final int posY = 0;
-        final int posZ = pos.getZStart() + 5 + random.nextInt(6);
-        BlockPos posCenter = new BlockPos(posX, posY, posZ);
-        BlockPos posCenterTop = world.getTopSolidOrLiquidBlock(new BlockPos(posX, 0, posZ));
-
-        Biome.TempCategory tempCate = world.getBiome(posCenterTop).getTempCategory();
-        if (tempCate == Biome.TempCategory.COLD || tempCate == Biome.TempCategory.OCEAN || !spawn.biomeAllowed(world.getBiome(posCenter)))
-            return; // 不在寒冷和海洋生物群系生成
-
-        final OreSpawnBlockMatcher matcher = spawn.getMatcher();
-
-
-        for (int ox = -2; ox <= 2; ox++)
+        for (int x = centerX - 2; x <= centerX + 2; x++)
         {
-            for (int oz = -2; oz <= 2; oz++)
+            for (int z = centerZ - 2; z <= centerZ + 2; z++)
             {
-                int tryPosX = posCenterTop.getX() + ox;
-                int tryPosY = posCenterTop.getY();
-                int tryPosZ = posCenterTop.getZ() + oz;
+                BlockPos root = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z)).down();
+                if (!isVanillaLog(world.getBlockState(root))) continue;
 
-                int times = 0;
+                Biome biome = world.getBiome(root);
+                if (biome.getTempCategory() == Biome.TempCategory.OCEAN || !spawn.biomeAllowed(biome)) continue;
 
-                boolean canGen = false; // 找到第一块木头之后才开始生成
-
-                final int depth = depthBase + (depthExtra > 0 ? random.nextInt(depthExtra) : 0);
-
-                while (times < depth && tryPosY > 1)
+                // 树冠高度因树种而异，深度从树干底部算起。
+                do
                 {
-                    final BlockPos pos2get = new BlockPos(tryPosX, tryPosY, tryPosZ);
-                    final IBlockState state = world.getBlockState(pos2get);
-                    final Block block = state.getBlock();
-
-                    if (!matcher.test(state)) return; // 不再继续生成
-
-                    boolean isWood = block.isWood(world, pos2get);
-                    if (isWood)
-                    {
-                        canGen = true; // 找到第一块木头
-                    }
-                    else
-                    {
-                        if (canGen && (block == Blocks.DIRT || block == Blocks.STONE || block == Blocks.COBBLESTONE))
-                        {
-                            IBlockState stateOre = spawn.getBlocks().getRandomBlock(random);
-                            world.setBlockState(pos2get, stateOre);
-                        }
-                    }
-
-                    tryPosY--;
-                    times++;
+                    root = root.down();
                 }
+                while (root.getY() > 1 && isVanillaLog(world.getBlockState(root)));
+
+                Block ground = world.getBlockState(root).getBlock();
+                if (ground != Blocks.GRASS && ground != Blocks.DIRT && ground != Blocks.MYCELIUM) continue;
+
+                int depth = depthBase + (depthExtra > 0 ? random.nextInt(depthExtra) : 0);
+                for (int i = 0; i < depth && root.getY() > 1; i++, root = root.down())
+                {
+                    Block host = world.getBlockState(root).getBlock();
+                    if (host != Blocks.GRASS && host != Blocks.DIRT && host != Blocks.MYCELIUM && host != Blocks.STONE) break;
+                    IBlockState output = useDefaultBlock
+                            ? firok.tiths.common.Blocks.oreTreeRoot.getDefaultState()
+                            : spawn.getBlocks().getRandomBlock(random);
+                    world.setBlockState(root, output, 2);
+                }
+                return;
             }
         }
+    }
 
+    private static boolean isVanillaLog(IBlockState state)
+    {
+        return state.getBlock() == Blocks.LOG || state.getBlock() == Blocks.LOG2;
     }
 
     @Override

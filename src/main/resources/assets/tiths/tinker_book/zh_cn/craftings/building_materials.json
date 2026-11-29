@@ -1,0 +1,12 @@
+{
+    "title": "多一点合成 - 建材",
+    "text": [
+        { "text": "三种不同风格的建材" },
+        { "text": "不可用来搭建冶炼厂多结构", "paragraph": true, "italic": true }
+    ],
+    "stacks": [
+        { "item": "tiths:ashen_stone", "damage": 3 },
+        { "item": "tiths:cinder_stone", "damage": 3 },
+        { "item": "tiths:luminous_stone", "damage": 3 }
+    ]
+}

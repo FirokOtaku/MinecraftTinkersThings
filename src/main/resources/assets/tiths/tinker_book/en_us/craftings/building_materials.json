@@ -1,0 +1,12 @@
+{
+    "title": "More Crafting - Building Materials",
+    "text": [
+        { "text": "Three styles of building materials" },
+        { "text": "Cannot be used to build the Smeltery multiblock", "paragraph": true, "italic": true }
+    ],
+    "stacks": [
+        { "item": "tiths:ashen_stone", "damage": 3 },
+        { "item": "tiths:cinder_stone", "damage": 3 },
+        { "item": "tiths:luminous_stone", "damage": 3 }
+    ]
+}

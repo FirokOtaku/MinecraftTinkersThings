@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import firok.tiths.common.Keys;
 import org.apache.commons.io.IOUtils;
 
 import java.io.IOException;
@@ -88,7 +89,7 @@ public final class $Ignore_OreSpawnProviderGenerator
         JsonObject provider = new JsonObject();
         provider.addProperty("schema_version", 5);
         provider.addProperty("provider_modid", TinkersThings.MOD_ID);
-        provider.addProperty("provider_revision", 2);
+        provider.addProperty("provider_revision", 3);
         JsonObject ores = new JsonObject();
         provider.add("ores", ores);
 
@@ -97,6 +98,8 @@ public final class $Ignore_OreSpawnProviderGenerator
             String name = entry.getKey();
             // 高空云层由 TithsOreSpawnPlugin 单独注册。
             if ("test".equals(name)) continue;
+            // 气钢矿已废弃，气钢改用云方块浇筑获取。
+            if (Keys.nameSteamium.equals(name)) continue;
 
             JsonObject spawn = entry.getValue().getAsJsonObject();
             JsonObject parameters = spawn.getAsJsonObject("parameters");
@@ -123,7 +126,33 @@ public final class $Ignore_OreSpawnProviderGenerator
             // 保留迁移桥的规则 ID，避免给已有世界额外添加一套同种矿物的规则。
             ores.add(TinkersThings.MOD_ID + ":legacy/" + name, convertSpawn(spawn, parameters, updated, biomes));
         }
+        addOverworldOre(ores, Keys.oreBlackrock, 40, 79, 0.25, 4);
+        addOverworldOre(ores, Keys.oreBrokenBedrock, 1, 5, 1.8, 8);
         return provider;
+    }
+
+    private static void addOverworldOre(JsonObject ores, String block, int minY, int maxY, double frequency, int quantity)
+    {
+        JsonObject placement = new JsonObject();
+        placement.addProperty("enabled", true);
+        placement.addProperty("min_y", minY);
+        placement.addProperty("max_y", maxY);
+        placement.addProperty("frequency", frequency);
+        placement.addProperty("pattern", "default");
+        // 延续旧生成器的宿主规则，在基岩层内也只替换石头，保留原版基岩。
+        JsonArray hosts = new JsonArray();
+        hosts.add("minecraft:stone");
+        placement.add("host_blocks", hosts);
+        placement.addProperty("quantity", quantity);
+
+        JsonObject dimensions = new JsonObject();
+        dimensions.add("minecraft:overworld", placement);
+        JsonObject ore = new JsonObject();
+        ore.addProperty("block", TinkersThings.MOD_ID + ":" + block);
+        ore.addProperty("enabled", true);
+        ore.addProperty("retrogen", false);
+        ore.add("dimensions", dimensions);
+        ores.add(TinkersThings.MOD_ID + ":" + block, ore);
     }
 
     private static JsonObject convertSpawn(JsonObject spawn, JsonObject parameters, OreAmount amount, JsonObject biomes)
@@ -187,7 +216,9 @@ public final class $Ignore_OreSpawnProviderGenerator
         JsonObject dimensions = new JsonObject();
         dimensions.add(dimension, placement);
         JsonObject ore = new JsonObject();
-        ore.addProperty("block", blocks.get(0).getAsJsonObject().get("name").getAsString());
+        String block = blocks.get(0).getAsJsonObject().get("name").getAsString();
+        // 保留历史规则 ID，输出使用现有方块注册 ID。
+        ore.addProperty("block", "tiths:ore_titanium".equals(block) ? TinkersThings.MOD_ID + ":" + Keys.oreRutile : block);
         ore.addProperty("enabled", enabled);
         ore.addProperty("retrogen", spawn.get("retrogen").getAsBoolean());
         ore.add(dimensionField, dimensions);
@@ -239,7 +270,6 @@ public final class $Ignore_OreSpawnProviderGenerator
         amounts.put("pyrophyllite", new OreAmount(3.5, 4, 7));
         amounts.put("redins", new OreAmount(2.75, 2, 5));
         amounts.put("spinel", new OreAmount(4.5, 1, 2));
-        amounts.put("steamium", new OreAmount(6, 4, 7));
         amounts.put("sun_stone", new OreAmount(1.75, 1, 2));
         amounts.put("talcum", new OreAmount(9, 3, 8));
         amounts.put("tanatonium", new OreAmount(5.5, 1, 4));

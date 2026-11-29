@@ -36,7 +36,7 @@ public final class Items
     public static final Item amuletPerturbance = new ItemAmuletPerturbance().setRarity(EnumRarity.RARE); // 扰动护符
     @Reg(nameAmuletSoulStone)
     public static final Item amuletSoulStone = new ItemSoulStone().setRarity(EnumRarity.RARE); // 灵魂石护身符
-    @Reg(nameAmuletSoulStone + "_infinite")
+    @Reg(nameAmuletSoulStoneInfinite)
     public static final Item amuletSoulStoneCreative = new ItemSoulStoneCreative().setRarity(TithsRarity.CreativeOnly); // 创造模式灵魂石护身符
     @Reg(value = nameAncientBookIrisia, od = {"book"})
     public static final Item ancientBookIrisia = new ItemXP(true, 20); // 艾瑞西亚古籍
@@ -50,7 +50,7 @@ public final class Items
     public static final Item beltLeather = new ItemBauble(BaubleType.BELT); // 皮腰带
     @Reg(nameBeltOceanic)
     public static final Item beltOceanic = new ItemBeltOceanic(); // 远洋腰带
-    @Reg("belt_soul_watcher")
+    @Reg(nameBeltSoulWatcher)
     public static final Item beltSoulWatcher = new ItemSoulWatchBauble(BaubleType.BELT).setRarity(EnumRarity.UNCOMMON);
     @Reg(nameBeltStonePhasing)
     public static final Item beltStonePhasing = new ItemBauble(BaubleType.BELT).setRarity(EnumRarity.UNCOMMON); // 石之相变腰带
@@ -71,29 +71,29 @@ public final class Items
     public static final Item brokenIce = new ItemCustom(); // 碎冰
     @Reg(nameBuoy)
     public static final Item buoy = new ItemBuoy(); // 浮筒
-    @Reg("buoyant_light")
+    @Reg(nameBuoyantLight)
     public static final Item buoyantLight = new ItemBuoyantLight(); // 浮灯
     @Reg(nameCarrotStack)
     public static final Item carrotStack = new ItemBait(Blocks.blockBaitCarrot); // 萝卜捆
-    @Reg("charm_soul_watcher")
+    @Reg(nameCharmSoulWatcher)
     public static final Item charmSoulWatcher = new ItemSoulWatchBauble(BaubleType.CHARM).setRarity(EnumRarity.UNCOMMON);
     @Reg(nameActivatedClay)
     public static final Item activatedClay = new ItemCustom(); // 活化黏土
-    @Reg("activated_crystal")
+    @Reg(nameActivatedCrystal)
     public static final Item activatedCrystal = new ItemActivatedCrystal();
-    @Reg("activated_slime_ball_green")
+    @Reg(nameActivatedSlimeBallGreen)
     public static final Item activatedSlimeBallGreen = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.GREEN);
-    @Reg("activated_slime_ball_blue")
+    @Reg(nameActivatedSlimeBallBlue)
     public static final Item activatedSlimeBallBlue = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.BLUE);
-    @Reg("activated_slime_ball_purple")
+    @Reg(nameActivatedSlimeBallPurple)
     public static final Item activatedSlimeBallPurple = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.PURPLE);
-    @Reg("activated_slime_ball_blood")
+    @Reg(nameActivatedSlimeBallBlood)
     public static final Item activatedSlimeBallBlood = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.BLOOD);
-    @Reg("origin_seed")
+    @Reg(nameOriginSeed)
     public static final Item originSeed = new ItemCustom();
-    @Reg("silk_floss_seed")
+    @Reg(nameSilkFlossSeed)
     public static final Item silkFlossSeed = new net.minecraft.item.ItemSeeds(Blocks.blockSilkFlossGrass, FARMLAND);
-    @Reg("slime_corm_seed")
+    @Reg(nameSlimeCormSeed)
     public static final Item slimeCormSeed = new net.minecraft.item.ItemSeeds(Blocks.blockSlimeCorm, FARMLAND);
     @Reg(nameChloroplastDressing)
     public static final Item chloroplastDressing = new ItemCustom(); // 叶绿敷料
@@ -108,9 +108,9 @@ public final class Items
     public static final Item cordierite = new ItemCustom(); // 堇青石
     @Reg(value = nameCorundum, od = {"gem"})
     public static final Item corundum = new ItemCustom(); // 钢玉
-    @Reg("debug")
+    @Reg(nameDebug)
     public static final Item debug = new ItemDebug().setRarity(TithsRarity.CreativeOnly); // 调试工具
-    @Reg("debug_clear_stone")
+    @Reg(nameDebugClearStone)
     public static final Item debugClearStone = new ItemDebugClearStone().setRarity(TithsRarity.CreativeOnly); // 调试工具-清空石头
     @Reg(nameDisposableAirTank)
     public static final Item disposableAirTank = new ItemAirSupply(200).setAutoSupply().setMaxStackSize(32); // 一次性空气罐
@@ -224,7 +224,8 @@ public final class Items
     public static final Item levelingBelt = new ItemBeltLeveling(); // 地平腰带
     @Reg(value = nameLizanite, od = {"gem"})
     public static final Item lizanite = new ItemCustom(); // 丽辰石
-    @Reg(nameMercurySulfide)
+    // 废弃内容
+//    @Reg(nameMercurySulfide)
     public static final Item mercurySulfide = new ItemCustom(); // 汞红锭
     @Reg(value = nameMoonStone, od = {"gem", "gemMoonstone", "moonstone"})
     public static final Item moonStone = new ItemCustom(); // 月光石
@@ -278,9 +279,9 @@ public final class Items
     public static final Item opal = new ItemCustom(); // 欧珀
     @Reg(value = nameOrystal, od = {"gem", "gemOrystal", "orystal"})
     public static final Item orystal = new ItemCustom(); // 原晶
-    @Reg("oxygen_mask")
+    @Reg(nameOxygenMask)
     public static final Item oxygenMask = new ItemOxygenMask(); // 氧气面罩
-    @Reg(value = "page", od = {"paper"})
+    @Reg(value = namePage, od = {"paper"})
     public static final ItemLangPage page = new ItemLangPage();
     @Reg(value = namePhasingGem, od = {"gem"})
     public static final Item phasingGem = new ItemCustom(); // 相变之石
@@ -303,7 +304,7 @@ public final class Items
     public static final Item recordTinkersWill = new ItemRecord(Keys.recordTinkersWill, SoundEvents.recordTinkersWill);
     @Reg(value = nameRedins, od = {"gem"})
     public static final Item redins = new ItemCustom(); // 红辉石
-    @Reg("ring_soul_gather")
+    @Reg(nameRingSoulGather)
     public static final Item ringSoulGather = new ItemSoulGatherBauble(BaubleType.RING, 1, 0);
     public static final Item ringSoulGatherCreative = new ItemSoulGatherBauble(BaubleType.RING, 100, 0).setRarity(TithsRarity.CreativeOnly);
     @Reg(nameSeedStack)
@@ -349,13 +350,13 @@ public final class Items
     public static final Item witheringEssence = new ItemCustom().setRarity(EnumRarity.UNCOMMON); // 凋零精华
 
     /* ---- 村民职业刷怪蛋 (创造模式, 匠魂通用页) ---- */
-    @Reg("spawn_egg_tool_tinker")
+    @Reg(nameSpawnEggToolTinker)
     public static final Item spawnEggToolTinker = new ItemProfessionSpawnEgg(
             () -> Villagers.professionToolTinker,
             0xC69E3E,
             0x5A4020
     );
-    @Reg("spawn_egg_armor_tinker")
+    @Reg(nameSpawnEggArmorTinker)
     public static final Item spawnEggArmorTinker = new ItemProfessionSpawnEgg(
             () -> Villagers.professionArmorTinker,
             0x8A929A,
@@ -363,44 +364,44 @@ public final class Items
     );
 
     /* ---- 渠道词条道具 (灰度共用贴图 + 词条色染色, CreativeOnly) ---- */
-    @Reg("trait_token_masterwork")
+    @Reg(nameTraitTokenMasterwork)
     public static final Item traitTokenMasterwork = new ItemTraitToken(nameTraitMasterwork, colorTraitMasterwork);
 
     /* ---- 分级掉落袋 (袋身共用贴图, 稀有度染色) ---- */
-    @Reg("bag_tool_low")
+    @Reg(nameBagToolLow)
     public static final Item bagToolLow = new ItemLootBag(BagType.TOOL, ToolTier.LOW);
-    @Reg("bag_tool_mid")
+    @Reg(nameBagToolMid)
     public static final Item bagToolMid = new ItemLootBag(BagType.TOOL, ToolTier.MID);
-    @Reg("bag_tool_high")
+    @Reg(nameBagToolHigh)
     public static final Item bagToolHigh = new ItemLootBag(BagType.TOOL, ToolTier.HIGH);
-    @Reg("bag_tool_top")
+    @Reg(nameBagToolTop)
     public static final Item bagToolTop = new ItemLootBag(BagType.TOOL, ToolTier.TOP);
 
-    @Reg("bag_weapon_low")
+    @Reg(nameBagWeaponLow)
     public static final Item bagWeaponLow = new ItemLootBag(BagType.WEAPON, ToolTier.LOW);
-    @Reg("bag_weapon_mid")
+    @Reg(nameBagWeaponMid)
     public static final Item bagWeaponMid = new ItemLootBag(BagType.WEAPON, ToolTier.MID);
-    @Reg("bag_weapon_high")
+    @Reg(nameBagWeaponHigh)
     public static final Item bagWeaponHigh = new ItemLootBag(BagType.WEAPON, ToolTier.HIGH);
-    @Reg("bag_weapon_top")
+    @Reg(nameBagWeaponTop)
     public static final Item bagWeaponTop = new ItemLootBag(BagType.WEAPON, ToolTier.TOP);
 
-    @Reg("bag_armor_low")
+    @Reg(nameBagArmorLow)
     public static final Item bagArmorLow = new ItemLootBag(BagType.ARMOR, ToolTier.LOW);
-    @Reg("bag_armor_mid")
+    @Reg(nameBagArmorMid)
     public static final Item bagArmorMid = new ItemLootBag(BagType.ARMOR, ToolTier.MID);
-    @Reg("bag_armor_high")
+    @Reg(nameBagArmorHigh)
     public static final Item bagArmorHigh = new ItemLootBag(BagType.ARMOR, ToolTier.HIGH);
-    @Reg("bag_armor_top")
+    @Reg(nameBagArmorTop)
     public static final Item bagArmorTop = new ItemLootBag(BagType.ARMOR, ToolTier.TOP);
 
-    @Reg("bag_tinker_low")
+    @Reg(nameBagTinkerLow)
     public static final Item bagTinkerLow = new ItemLootBag(BagType.TINKER, ToolTier.LOW);
-    @Reg("bag_tinker_mid")
+    @Reg(nameBagTinkerMid)
     public static final Item bagTinkerMid = new ItemLootBag(BagType.TINKER, ToolTier.MID);
-    @Reg("bag_tinker_high")
+    @Reg(nameBagTinkerHigh)
     public static final Item bagTinkerHigh = new ItemLootBag(BagType.TINKER, ToolTier.HIGH);
-    @Reg("bag_tinker_top")
+    @Reg(nameBagTinkerTop)
     public static final Item bagTinkerTop = new ItemLootBag(BagType.TINKER, ToolTier.TOP);
 
     @Nullable

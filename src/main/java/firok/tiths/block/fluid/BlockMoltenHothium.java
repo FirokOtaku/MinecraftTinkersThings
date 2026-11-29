@@ -4,23 +4,29 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
-import slimeknights.tconstruct.smeltery.block.BlockTinkerFluid;
 
 import static firok.tiths.util.Predicates.canTick;
 
 /**
  * 熔融霍斯
  */
-public class BlockMoltenHothium extends BlockTinkerFluid
+public class BlockMoltenHothium extends BlockWaterReactiveFluid
 {
     public BlockMoltenHothium(Fluid fluid)
     {
         super(fluid, Material.WATER);
+    }
+
+    @Override
+    protected void reactWithWater(World world, BlockPos waterPos, boolean source)
+    {
+        world.setBlockState(waterPos, (source ? Blocks.PACKED_ICE : Blocks.ICE).getDefaultState());
     }
 
     @Override

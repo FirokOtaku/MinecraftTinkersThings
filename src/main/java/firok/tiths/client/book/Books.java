@@ -15,6 +15,7 @@ public class Books
     {
         BookLoader.registerPageType(ContentItem.ID, ContentItem.class);
         BookLoader.registerPageType(ContentPotion.ID, ContentPotion.class);
+        BookLoader.registerPageType(ContentRecipe.ID, ContentRecipe.class);
 
         initTool();
         if (TinkersThings.enableConarm()) initArmor();

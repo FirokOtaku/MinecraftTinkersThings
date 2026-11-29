@@ -1,9 +1,11 @@
 package firok.tiths.intergration.orespawn;
 
+import com.mcmoddev.orespawn.api.os3.IFeatureEntry;
 import com.mcmoddev.orespawn.api.os3.OS3API;
 import com.mcmoddev.orespawn.api.plugin.IOreSpawnPlugin;
 import com.mcmoddev.orespawn.api.plugin.OreSpawnPlugin;
 import firok.tiths.TinkersThings;
+import firok.tiths.common.Keys;
 import net.minecraftforge.fml.common.Loader;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * 注册 OreSpawn 兼容生成器和高空雾玉云层。
+ * 注册普通矿脉 provider 之外的 OreSpawn 兼容生成规则。
  * 调整地底矿物的世界生成规则时，请编辑
  * {@code src/main/resources/assets/tiths/orespawn/provider.json}。
  * 如需根据代码重新生成该文件，请运行 {@link firok.tiths.$Ignore_OreSpawnProviderGenerator}
@@ -50,6 +52,25 @@ public class TithsOreSpawnPlugin implements IOreSpawnPlugin
                         .setParameter("radiusY", 5)
                         .setParameter("radiusZ", 8)
                         .create())
+                .create());
+
+        addOverworldSpawn(api, "block_sea_grass", api.getFeatureBuilder().setFeature("tiths-seabed")
+                .setParameter("frequency", 0.4f).create());
+        addOverworldSpawn(api, Keys.oreTorrentialCrystal, api.getFeatureBuilder().setFeature("tiths-seabed")
+                .setParameter("replaceFloor", true).create());
+        addOverworldSpawn(api, Keys.oreTreeRoot, api.getFeatureBuilder().setFeature("tiths-tree-root").create());
+    }
+
+    private static void addOverworldSpawn(OS3API api, String block, IFeatureEntry feature)
+    {
+        String id = TinkersThings.MOD_ID + ":" + block;
+        api.addSpawn(api.getSpawnBuilder()
+                .setName(id)
+                .setEnabled(true)
+                .setDimensions(api.getDimensionBuilder().addWhitelistEntry(0).create())
+                .setBiomes(api.getBiomeBuilder().setAcceptAll().create())
+                .setFeature(feature)
+                // OreSpawn 在本 mod 注册方块前加载插件，默认输出由生成器在运行时取得。
                 .create());
     }
 

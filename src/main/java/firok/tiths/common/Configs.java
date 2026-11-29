@@ -835,9 +835,6 @@ public final class Configs
         @LangKey(pwg + nameSpinel) // 尖晶石矿 - 宝石
         public static String spinel = "type=common; time_chunk=1; rate_single=0.5; size=2; min_y=40; max_y=100; strategy_biome=ONLY_WHITELIST; biomes=$forest,$mesa,$hill";
 
-        @LangKey(pwg + nameSteamium) // 气钢 - 金属
-        public static String steamium = "type=common; time_chunk=2; rate_single=0.6; size=3; min_y=0; max_y=60";
-
         @LangKey(pwg + nameStellarium) // 恒星 - 金属
         public static String stellarium = "type=common; time_chunk=1; rate_single=0.1; size=3; min_y=20; max_y=60; strategy_biome=ONLY_WHITELIST; biomes=$desert";
 

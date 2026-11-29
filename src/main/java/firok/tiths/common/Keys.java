@@ -162,6 +162,50 @@ public interface Keys
     String nameMesh = "mesh";
     String nameBuoy = "buoy";
 
+    // 物品
+    String nameAmuletSoulStoneInfinite = nameAmuletSoulStone + "_infinite";
+    String nameBeltSoulWatcher = prefBelt + "soul_watcher";
+    String nameCharmSoulWatcher = prefCharm + "soul_watcher";
+    String nameRingSoulGather = prefRing + "soul_gather";
+    String nameBuoyantLight = "buoyant_light";
+    String nameActivatedCrystal = "activated_crystal";
+    String nameActivatedSlimeBallGreen = "activated_slime_ball_green";
+    String nameActivatedSlimeBallBlue = "activated_slime_ball_blue";
+    String nameActivatedSlimeBallPurple = "activated_slime_ball_purple";
+    String nameActivatedSlimeBallBlood = "activated_slime_ball_blood";
+    String nameOriginSeed = "origin_seed";
+    String nameSilkFlossSeed = "silk_floss_seed";
+    String nameSlimeCormSeed = "slime_corm_seed";
+    String nameDebug = "debug";
+    String nameDebugClearStone = "debug_clear_stone";
+    String nameOxygenMask = "oxygen_mask";
+    String namePage = "page";
+    String nameSpawnEggToolTinker = "spawn_egg_tool_tinker";
+    String nameSpawnEggArmorTinker = "spawn_egg_armor_tinker";
+    String nameTraitTokenMasterwork = "trait_token_" + Keys.nameTraitMasterwork;
+    String nameBagToolLow = "bag_tool_low";
+    String nameBagToolMid = "bag_tool_mid";
+    String nameBagToolHigh = "bag_tool_high";
+    String nameBagToolTop = "bag_tool_top";
+    String nameBagWeaponLow = "bag_weapon_low";
+    String nameBagWeaponMid = "bag_weapon_mid";
+    String nameBagWeaponHigh = "bag_weapon_high";
+    String nameBagWeaponTop = "bag_weapon_top";
+    String nameBagArmorLow = "bag_armor_low";
+    String nameBagArmorMid = "bag_armor_mid";
+    String nameBagArmorHigh = "bag_armor_high";
+    String nameBagArmorTop = "bag_armor_top";
+    String nameBagTinkerLow = "bag_tinker_low";
+    String nameBagTinkerMid = "bag_tinker_mid";
+    String nameBagTinkerHigh = "bag_tinker_high";
+    String nameBagTinkerTop = "bag_tinker_top";
+
+    // 流体
+    String nameFluidGreenSlime = "tiths_green_slime";
+    String nameFluidAshenStone = "tiths_ashen_stone";
+    String nameFluidCinderStone = "tiths_cinder_stone";
+    String nameFluidLuminousStone = "tiths_luminous_stone";
+
     // 植物
     String nameHura = "hura";
     String logHura = prefLog + nameHura;
@@ -254,6 +298,18 @@ public interface Keys
     String blockChannel = prefBlock + nameChannel;
 
     String blockRoyalEnchantmentTable = prefBlock + "royal_enchantment_table";
+    String blockActivatedPumpkin = prefBlock + "activated_pumpkin";
+    String blockActivatedFarmland = prefBlock + "activated_farmland";
+    String blockSolidCloud = prefBlock + "solid_cloud";
+    String blockSolidCloudPassageway = blockSolidCloud + "_passageway";
+    String blockSilkFlossGrass = prefBlock + "silk_floss_grass";
+    String blockSlimeCorm = prefBlock + "slime_corm";
+    String blockToughvine = prefBlock + "toughvine";
+    String blockBuoyantLight = prefBlock + nameBuoyantLight;
+    String blockFarmStoneWater = prefBlock + "farm_stone_water";
+    String blockIceLight = prefBlock + "ice_light";
+    String blockIcelitGlow = nameIcelit + "_glow";
+    String blockSeaGrass = prefBlock + "sea_grass";
 
     // 原矿
     String oreCinnabar = prefOre + nameCinnabar;

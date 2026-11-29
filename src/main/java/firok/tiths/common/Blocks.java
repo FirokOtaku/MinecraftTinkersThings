@@ -27,19 +27,19 @@ public final class Blocks
 {
     @Reg(Keys.prefBlock + Keys.nameActivatedClay)
     public static final Block blockActivatedClay = new BlockActivatedClay(); // 活化黏土块
-    @Reg("block_activated_pumpkin")
+    @Reg(Keys.blockActivatedPumpkin)
     public static final Block blockActivatedPumpkin = new BlockActivatedPumpkin();
-    @Reg("block_activated_farmland")
+    @Reg(Keys.blockActivatedFarmland)
     public static final Block blockActivatedFarmland = new BlockActivatedFarmland();
-    @Reg("block_solid_cloud")
+    @Reg(Keys.blockSolidCloud)
     public static final Block blockSolidCloud = new BlockSolidCloud();
-    @Reg("block_solid_cloud_passageway")
+    @Reg(Keys.blockSolidCloudPassageway)
     public static final Block blockSolidCloudPassageway = new BlockSolidCloudPassageway();
-    @Reg("block_silk_floss_grass")
+    @Reg(Keys.blockSilkFlossGrass)
     public static final Block blockSilkFlossGrass = new BlockHarvestCrop(() -> Items.silkFlossSeed, () -> net.minecraft.init.Items.STRING);
-    @Reg("block_slime_corm")
+    @Reg(Keys.blockSlimeCorm)
     public static final Block blockSlimeCorm = new BlockHarvestCrop(() -> Items.slimeCormSeed, () -> net.minecraft.init.Items.SLIME_BALL);
-    @Reg("block_toughvine")
+    @Reg(Keys.blockToughvine)
     public static final Block blockToughvine = new BlockToughvine();
     @Reg(Keys.blockAirPump)
     public static final Block blockAirPump = new BlockCompressed(); // 气泵
@@ -71,7 +71,7 @@ public final class Blocks
     public static final Block blockBloodyQuartz = new BlockCompressed(); // 血腥石英块
     @Reg(Keys.prefBlock + Keys.nameBuoy)
     public static final Block blockBuoy = new BlockBuoy(); // 浮筒
-    @Reg(Keys.prefBlock + "buoyant_light")
+    @Reg(Keys.blockBuoyantLight)
     public static final Block blockBuoyantLight = new BlockBuoyantLight(); // 浮灯
     @Reg(Keys.blockChannel)
     public static final Block blockChannel = new BlockChannel(); // 通道
@@ -109,8 +109,8 @@ public final class Blocks
     public static final Block blockDecurrium = new BlockCompressed(); // 深流钢块
     @Reg(Keys.prefBlock + "ender_interfered_block")
     public static final Block blockEnderInterferedBlock = new BlockEnderInterferedBlock();
-    @Reg("block_farm_stone_water")
-    public static final Block blockFarmStoneWater = new Block(Material.WATER);
+    @Reg(Keys.blockFarmStoneWater)
+    public static final Block blockFarmStoneWater = new BlockFarmStoneWater();
 //	@Reg("block_farm_stone")
 //	public static final Block blockFarmStone = new BlockFarmStone(Material.ROCK){};
     @Reg(Keys.blockFulgurite)
@@ -140,11 +140,11 @@ public final class Blocks
     public static final Block blockHothium = new BlockCompressed().setBeaconBase(); // 霍斯块
     @Reg(Keys.blockIcelandSpar)
     public static final Block blockIcelandSpar = new BlockCompressed(Material.ROCK); // 冰洲石块
-    @Reg("block_ice_light")
+    @Reg(Keys.blockIceLight)
     public static final Block blockIceLight = new BlockIceLight(); // 冻灯
     @Reg(Keys.blockIcelit)
     public static final Block blockIcelit = new BlockCompressed(Material.ROCK).setLightLevel(1); // 冰明玉块
-    @Reg("icelit_glow")
+    @Reg(Keys.blockIcelitGlow)
     public static final Block blockIcelitGlow = new BlockIcelitGlow(); // 灯明 光点
     @Reg(Keys.blockImitatium)
     public static final Block blockImitatium = new BlockCompressed().setBeaconBase(); // 拟素块
@@ -162,7 +162,8 @@ public final class Blocks
     public static final Block blockLizanite = new BlockCompressed(Material.ROCK).setBeaconBase(); // 坦桑石块
     @Reg(Keys.blockMagiga)
     public static final Block blockMagiga = new BlockCompressed().setBeaconBase(); // 伽钢块
-    @Reg(Keys.blockMercurySulfide)
+    // 废弃内容
+//    @Reg(Keys.blockMercurySulfide)
     public static final Block blockMercurySulfide = new BlockCompressed(); // 汞红块
     @Reg(value = Keys.blockMeteorolite, od = {"meteorolite"})
     @GenOre(times = 1, timeRate = 0.6f, size = 15, minY = 10, maxY = 70, biome = Strategy.ONLY_WHITELIST, biomeWL = {"$desert"})
@@ -210,7 +211,7 @@ public final class Blocks
     public static final Block blockRoyalAlloy = new BlockCompressed().setBeaconBase(); // 奢华合金块
     @Reg(Keys.blockRedins)
     public static final Block blockRuby = new BlockCompressed(Material.ROCK).setBeaconBase(); // 虹辉石块
-    @Reg("block_sea_grass")
+    @Reg(Keys.blockSeaGrass)
     public static final BlockSeaGrass blockSeaGrass = new BlockSeaGrass(); // 海草
     @Reg(Keys.prefBlock + "shacking_dispenser")
     public static final BlockShakingDispenser blockShackingDispenser = new BlockShakingDispenser(); // 振荡发射器
@@ -356,7 +357,6 @@ public final class Blocks
     @GenConfig(Keys.nameSpinel)
     public static final Block oreSpinel = new BlockOre(Items.spinel, 1, 1, 1, 3, 5).setVeryRareOre(); // 尖晶石矿
     @Reg(Keys.oreSteamium)
-    @GenConfig(Keys.nameSteamium)
     public static final Block oreSteamium = new BlockOre().setRareOre(); // 气钢矿
     @Reg(Keys.oreStellarium)
     @GenConfig(Keys.nameStellarium)
