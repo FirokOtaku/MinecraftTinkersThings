@@ -3,6 +3,7 @@ package firok.tiths.block.punji;
 import com.google.common.collect.ImmutableMap;
 import firok.tiths.block.BlockCompressed;
 import firok.tiths.common.DamageSources;
+import firok.tiths.common.RegistryHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -22,8 +23,6 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import slimeknights.tconstruct.library.TinkerRegistry;
-
 import javax.annotation.Nonnull;
 import java.util.Locale;
 
@@ -59,7 +58,7 @@ public abstract class BlockPunjiCustom extends BlockCompressed
     {
         super(material);
         this.setSoundType(soundType);
-        this.setCreativeTab(TinkerRegistry.tabGadgets);
+        this.setCreativeTab(RegistryHandler.tab);
         this.setHardness(3.0f);
 
         this.setDefaultState(getBlockState().getBaseState()

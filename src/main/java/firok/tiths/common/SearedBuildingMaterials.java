@@ -118,7 +118,7 @@ public enum SearedBuildingMaterials
     {
         item.setRegistryName(TinkersThings.resource(name));
         item.setTranslationKey(TinkersThings.MOD_ID + '.' + name);
-        item.setCreativeTab(TinkerRegistry.tabSmeltery);
+        item.setCreativeTab(RegistryHandler.tab);
         ForgeRegistries.ITEMS.register(item);
     }
 
@@ -127,7 +127,7 @@ public enum SearedBuildingMaterials
         block.setRegistryName(TinkersThings.resource(name));
         block.setTranslationKey(TinkersThings.MOD_ID + '.' + name);
         block.setLightLevel(light / 15f);
-        block.setCreativeTab(TinkerRegistry.tabSmeltery);
+        block.setCreativeTab(RegistryHandler.tab);
         ForgeRegistries.BLOCKS.register(block);
         item.setRegistryName(block.getRegistryName());
         ForgeRegistries.ITEMS.register(item);

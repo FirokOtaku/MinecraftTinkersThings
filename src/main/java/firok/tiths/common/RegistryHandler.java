@@ -13,6 +13,7 @@ import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -24,6 +25,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.registries.IForgeRegistry;
+import slimeknights.mantle.client.CreativeTab;
 import slimeknights.tconstruct.library.MaterialIntegration;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.*;
@@ -42,6 +44,7 @@ public final class RegistryHandler
     public static final Set<ITrait> traitsTiths = new HashSet<>();
     public static final List<Material> materialsTiths = new ArrayList<>();
     private static List<MaterialIntegration> listIntegration = new ArrayList<>(20);
+    public static final CreativeTab tab = new CreativeTab(TinkersThings.MOD_ID, ItemStack.EMPTY);
 
     private RegistryHandler() {}
 //	public static void registerModifiers()
@@ -105,6 +108,7 @@ public final class RegistryHandler
 
                     blockFluid.setTranslationKey(Keys.prefMolten + fluid.getName());
                     blockFluid.setRegistryName(TinkersThings.MOD_ID, Keys.prefMolten + fluid.getName());
+                    blockFluid.setCreativeTab(tab);
 
                     ItemBlock itemBlockMolten = new ItemBlock(blockFluid);
                     itemBlockMolten.setRegistryName(blockFluid.getRegistryName());
@@ -143,6 +147,7 @@ public final class RegistryHandler
 
     public static void registerItems(Class<?> classItems, Class<?> classBlocks, String modid)
     {
+        tab.setDisplayIcon(new ItemStack(Items.ingotStellarium));
         IForgeRegistry<Item> registry = ForgeRegistries.ITEMS;
 //		int countItem=0,countItemBlock=0;
         if (classItems != null)
@@ -164,7 +169,7 @@ public final class RegistryHandler
 
                         registry.register(item);
 
-                        item.setCreativeTab(TinkerRegistry.tabGeneral);
+                        item.setCreativeTab(tab);
 
                         registerOreDict(item, reg.od());// 矿物词典注册
                     }));
@@ -197,7 +202,7 @@ public final class RegistryHandler
 
                         registry.register(itemBlock);
 
-                        block.setCreativeTab(TinkerRegistry.tabWorld);
+                        block.setCreativeTab(tab);
                     });
 
 //		TinkersThings.log(String.format("register items: item[%d/%d] item_block[%d/%d]",countItem,fieldsItems.length,countItemBlock,fieldsBlocks.length) );

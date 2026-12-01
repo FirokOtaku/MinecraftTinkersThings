@@ -1482,3 +1482,7 @@ material.glass.name=Glass
 
 entity.Villager.tool_tinker=工具匠人
 entity.Villager.armor_tinker=盔甲匠人
+
+## itemGroup
+
+itemGroup.tiths=匠魂扩增

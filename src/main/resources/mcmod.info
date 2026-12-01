@@ -3,7 +3,7 @@
     "modid": "tiths",
     "name": "Tinkers' Things",
     "description": "A mod adding several things to Tinkers' Construct",
-    "version": "1.12.2-0.3.49.0",
+    "version": "1.12.2-0.3.50.0",
     "mcversion": "${mcversion}",
     "url": "https://github.com/FirokOtaku/MinecraftTinkersThings",
     "updateUrl": "",

@@ -2,6 +2,10 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.50.0 _2026-12-01 16:00_
+
+* added a creative mode inventory tab
+
 ## 0.3.49.0 _2026-11-30 19:30_
 
 * fixed the MMD Ore Spawn configuration

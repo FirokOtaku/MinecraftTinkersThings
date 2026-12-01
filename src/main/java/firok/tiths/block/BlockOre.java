@@ -1,10 +1,10 @@
 package firok.tiths.block;
 
 
+import firok.tiths.common.RegistryHandler;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -25,7 +25,7 @@ public class BlockOre extends BlockCompressed
     public BlockOre(Material material, MapColor color, Item itemDropped, int minDropped, int maxDropped, int luckBonus, int minExp, int maxExp)
     {
         super(material, color);
-        this.setCreativeTab(CreativeTabs.BUILDING_BLOCKS);
+        this.setCreativeTab(RegistryHandler.tab);
         this.itemDropped = itemDropped;
         this.minDropped = minDropped;
         this.maxDropped = maxDropped;

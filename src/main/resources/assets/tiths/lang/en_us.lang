@@ -1480,3 +1480,7 @@ warning.tiths.release=[Tinkers' Things] Welcome to use this mod! (This message c
 entity.Villager.tool_tinker=Tool Tinker
 entity.Villager.armor_tinker=Armor Tinker
 
+
+## itemGroup
+
+itemGroup.tiths=Tinkers' Things
