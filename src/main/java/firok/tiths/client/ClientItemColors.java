@@ -25,6 +25,15 @@ public final class ClientItemColors
     public static void onItemColors(ColorHandlerEvent.Item event)
     {
         event.getItemColors().registerItemColorHandler((stack, tintIndex) -> {
+            slimeknights.tconstruct.library.materials.Material shell = firok.tiths.grenade.GrenadeData.shell(stack);
+            slimeknights.tconstruct.library.materials.Material material = tintIndex >= 1 && tintIndex <= 4
+                    ? firok.tiths.grenade.GrenadeData.shardAt(stack, tintIndex - 1) : shell;
+            if (material == slimeknights.tconstruct.library.materials.Material.UNKNOWN) material = shell;
+            return material == slimeknights.tconstruct.library.materials.Material.UNKNOWN
+                    ? 0xFFFFFF : material.materialTextColor & 0xFFFFFF;
+        }, Items.fragmentationPack, Items.grenade);
+
+        event.getItemColors().registerItemColorHandler((stack, tintIndex) -> {
             if (tintIndex != 0) return 0xFFFFFF;
             Item item = stack.getItem();
             if (item instanceof ItemLootBag)

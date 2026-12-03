@@ -1,0 +1,10 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "tiths:items/grenade",
+    "layer1": "tiths:items/grenade_corner_0",
+    "layer2": "tiths:items/grenade_corner_1",
+    "layer3": "tiths:items/grenade_corner_2",
+    "layer4": "tiths:items/grenade_corner_3"
+  }
+}

@@ -24,6 +24,11 @@ import static net.minecraft.init.Blocks.FARMLAND;
 @SuppressWarnings("all")
 public final class Items
 {
+    @Reg("fragmentation_pack")
+    public static final Item fragmentationPack = firok.tiths.grenade.GrenadeContent.PACK;
+    @Reg("grenade")
+    public static final Item grenade = firok.tiths.grenade.GrenadeContent.GRENADE;
+
     @Reg(nameAirBomb)
     public static final Item airBomb = new ItemAirBomb(); // 空气弹
     //	@Reg(nameAirBubble)

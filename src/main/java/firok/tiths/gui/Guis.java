@@ -1,9 +1,12 @@
 package firok.tiths.gui;
 
+import firok.tiths.gui.client.GuiContainerFragmentationPackProcessor;
 import firok.tiths.gui.client.GuiContainerGemBrewingStand;
 import firok.tiths.gui.client.GuiContainerPage;
+import firok.tiths.tile.TEFragmentationPackProcessor;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.IGuiHandler;
@@ -14,6 +17,7 @@ public class Guis implements IGuiHandler
 {
     public static final int GUI_PAGE = 1;
     public static final int GUI_GEM_BREWING_STAND = 2;
+    public static final int GUI_FRAGMENTATION_PACK_PROCESSOR = 3;
 
     private static Guis instance;
 
@@ -37,6 +41,10 @@ public class Guis implements IGuiHandler
                 return new ContainerPage(player);
             case GUI_GEM_BREWING_STAND:
                 return new ContainerGemBrewingStand(player.inventory, (IInventory) world.getTileEntity(new BlockPos(x, y, z)));
+            case GUI_FRAGMENTATION_PACK_PROCESSOR:
+                TileEntity processor = world.getTileEntity(new BlockPos(x, y, z));
+                return processor instanceof TEFragmentationPackProcessor
+                        ? new ContainerFragmentationPackProcessor(player.inventory, (TEFragmentationPackProcessor) processor) : null;
             default:
                 return null;
         }
@@ -52,6 +60,10 @@ public class Guis implements IGuiHandler
                 return new GuiContainerPage(new ContainerPage(player));
             case GUI_GEM_BREWING_STAND:
                 return new GuiContainerGemBrewingStand(player.inventory, (IInventory) world.getTileEntity(new BlockPos(x, y, z)));
+            case GUI_FRAGMENTATION_PACK_PROCESSOR:
+                TileEntity processor = world.getTileEntity(new BlockPos(x, y, z));
+                return processor instanceof TEFragmentationPackProcessor
+                        ? new GuiContainerFragmentationPackProcessor(player.inventory, (TEFragmentationPackProcessor) processor) : null;
             default:
                 return null;
         }

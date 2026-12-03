@@ -156,6 +156,18 @@ public class ClientRenderRegistry
 
         RenderingRegistry.registerEntityRenderingHandler(EntityActivatedClayGolem.class, RenderActivatedClayGolem::new);
 
+        RenderingRegistry.registerEntityRenderingHandler(firok.tiths.grenade.GrenadeProjectile.class, manager ->
+                new net.minecraft.client.renderer.entity.RenderSnowball<firok.tiths.grenade.GrenadeProjectile>(
+                        manager, Items.grenade, Minecraft.getMinecraft().getRenderItem())
+                {
+                    @Override
+                    public ItemStack getStackToRender(firok.tiths.grenade.GrenadeProjectile entity)
+                    {
+                        return entity.getVisualStack();
+                    }
+                });
+
+        firok.tiths.grenade.FragmentationPackItem.registerClientGui(firok.tiths.grenade.GrenadeContent.PACK);
         registerFluidBallModels();
 
         for (Field field : Items.class.getDeclaredFields())

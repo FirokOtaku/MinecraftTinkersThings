@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "tiths:blocks/fragmentation_pack_processor_side",
+    "top": "tiths:blocks/fragmentation_pack_processor_top",
+    "bottom": "tiths:blocks/fragmentation_pack_processor_bottom"
+  }
+}

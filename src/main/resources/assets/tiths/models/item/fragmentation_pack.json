@@ -1,0 +1,10 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "tiths:items/fragmentation_pack",
+    "layer1": "tiths:items/fragmentation_pack_corner_0",
+    "layer2": "tiths:items/fragmentation_pack_corner_1",
+    "layer3": "tiths:items/fragmentation_pack_corner_2",
+    "layer4": "tiths:items/fragmentation_pack_corner_3"
+  }
+}

@@ -35,5 +35,8 @@ public final class Entities
     @RegEntity(network = 401, tracker = 80)
     public static EntityActivatedClayGolem activated_clay_golem;
 
+    @RegEntity(network = 402, tracker = 80, updateFrequency = 1)
+    public static firok.tiths.grenade.GrenadeProjectile grenade_projectile;
+
     private Entities() {}
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "B": { "item": "tconstruct:materials", "data": 0 },
+    "P": { "item": "minecraft:piston" }
+  },
+  "result": { "item": "tiths:fragmentation_pack_processor" }
+}

@@ -126,6 +126,8 @@ public class TinkersThings
         RegistryHandler.registerBlocks(Blocks.class, TinkersThings.MOD_ID);
         RegistryHandler.registerTileEntities();
         RegistryHandler.registerItems(Items.class, Blocks.class, TinkersThings.MOD_ID);
+        slimeknights.tconstruct.library.TinkerRegistry.registerTool(firok.tiths.grenade.GrenadeContent.PACK);
+        slimeknights.tconstruct.library.TinkerRegistry.registerToolCrafting(firok.tiths.grenade.GrenadeContent.PACK);
         SearedBuildingMaterials.register();
         RegistryHandler.registerEntities();
 //		RegistryHandler.registerVillagers();
@@ -175,6 +177,7 @@ public class TinkersThings
 
         proxy.init();
         ActivatedClayGolemSummoning.registerDispenserBehavior();
+        firok.tiths.grenade.GrenadeItem.registerDispenser();
 
         RegistryHandler.registerMaterialTraits();
         if (enableConarm())

@@ -25,6 +25,9 @@ import static firok.tiths.util.Selectors.*;
 @SuppressWarnings("all")
 public final class Blocks
 {
+    @Reg("fragmentation_pack_processor")
+    public static final Block fragmentationPackProcessor = new BlockFragmentationPackProcessor();
+
     @Reg(Keys.prefBlock + Keys.nameActivatedClay)
     public static final Block blockActivatedClay = new BlockActivatedClay(); // 活化黏土块
     @Reg(Keys.blockActivatedPumpkin)
