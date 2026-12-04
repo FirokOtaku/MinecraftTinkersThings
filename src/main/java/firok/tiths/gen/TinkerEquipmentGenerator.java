@@ -3,7 +3,8 @@ package firok.tiths.gen;
 import c4.conarm.lib.ArmoryRegistry;
 import c4.conarm.lib.armor.ArmorCore;
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import slimeknights.tconstruct.library.TinkerRegistry;
@@ -253,7 +254,7 @@ public final class TinkerEquipmentGenerator
     private static void tryApplyBonusModifier(ItemStack stack, EquipKind kind, Random random)
     {
         if (stack.isEmpty()) return;
-        if (random.nextDouble() >= Configs.Gameplay.bonus_modifier_chance) return;
+        if (random.nextDouble() >= GameplayConfigs.bonus_modifier_chance) return;
 
         String[] ids = kind.getBonusModifierIds();
         if (ids == null || ids.length == 0) return;

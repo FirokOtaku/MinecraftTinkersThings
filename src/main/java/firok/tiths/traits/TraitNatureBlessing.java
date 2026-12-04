@@ -1,6 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -31,13 +32,13 @@ public class TraitNatureBlessing extends AbstractTrait
         final int cx = (int) entity.posX, cy = (int) entity.posY, cz = (int) entity.posZ;
         int countNature = 0;
         FOR_X:
-        for (int ox = -Configs.Traits.range_nature_blessing_xz; ox <= Configs.Traits.range_nature_blessing_xz; ox++)
+        for (int ox = -TraitConfigs.range_nature_blessing_xz; ox <= TraitConfigs.range_nature_blessing_xz; ox++)
         {
             FOR_Y:
-            for (int oz = -Configs.Traits.range_nature_blessing_xz; oz <= Configs.Traits.range_nature_blessing_xz; oz++)
+            for (int oz = -TraitConfigs.range_nature_blessing_xz; oz <= TraitConfigs.range_nature_blessing_xz; oz++)
             {
                 FOR_Z:
-                for (int oy = Configs.Traits.range_nature_blessing_y; oy >= -Configs.Traits.range_nature_blessing_y; oy++)
+                for (int oy = TraitConfigs.range_nature_blessing_y; oy >= -TraitConfigs.range_nature_blessing_y; oy++)
                 {
                     BlockPos posTemp = new BlockPos(cx + ox, cy + oy, cz + oz);
                     IBlockState state = world.getBlockState(posTemp);
@@ -45,7 +46,7 @@ public class TraitNatureBlessing extends AbstractTrait
                     boolean isNature = block.isLeaves(state, world, posTemp) || block.isWood(world, posTemp);
                     if (isNature) countNature++;
 
-                    if (countNature >= Configs.Traits.count_nature_blessing)
+                    if (countNature >= TraitConfigs.count_nature_blessing)
                     {
                         return true;
                     }
@@ -58,7 +59,7 @@ public class TraitNatureBlessing extends AbstractTrait
 
     public static boolean check(Entity entity, World world)
     {
-        if (Configs.General.enable_single_thread_optimization)
+        if (GeneralConfigs.enable_single_thread_optimization)
         {
             long now = world.getTotalWorldTime();
             if (_entity == entity && _time == now)
@@ -82,7 +83,7 @@ public class TraitNatureBlessing extends AbstractTrait
         {
             if (check(entity, world))
             {
-                ToolHelper.healTool(tool, Configs.Traits.factor_nature_blessing_repair, (EntityLivingBase) entity);
+                ToolHelper.healTool(tool, TraitConfigs.factor_nature_blessing_repair, (EntityLivingBase) entity);
             }
         }
     }

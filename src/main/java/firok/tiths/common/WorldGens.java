@@ -1,6 +1,8 @@
 package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
+import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.config.WorldGenConfigs;
 import firok.tiths.util.InnerActions;
 import firok.tiths.util.reg.FieldStream;
 import firok.tiths.util.reg.GenConfig;
@@ -119,7 +121,7 @@ public class WorldGens implements IWorldGenerator
     public static void countChunk()
     {
         tempChunk++;
-        if (tempChunk >= Configs.General.log_chunk_generation_cache)
+        if (tempChunk >= GeneralConfigs.log_chunk_generation_cache)
         {
             flush();
             tempChunk = 0;
@@ -158,7 +160,7 @@ public class WorldGens implements IWorldGenerator
             os.print("======== ");
             os.print(total);
             os.print(" in ");
-            os.print(Configs.General.log_chunk_generation_cache);
+            os.print(GeneralConfigs.log_chunk_generation_cache);
             os.println(" chunk(s) ========");
             for (Map.Entry<IBlockState, Integer> entry : mapStateCount.entrySet())
             {
@@ -203,7 +205,7 @@ public class WorldGens implements IWorldGenerator
         if (isLoading) return;
         List<AbstractChunkGen> list = new ArrayList<>();
 
-        if (Configs.WorldGens.enable_world_gen) // 允许世界生成
+        if (WorldGenConfigs.enable_world_gen) // 允许世界生成
         {
             FieldStream.of(Blocks.class, null, Block.class, GenConfig.class)
                     .forEach(((field, annoConfig, block) -> {
@@ -211,7 +213,7 @@ public class WorldGens implements IWorldGenerator
                         {
                             IBlockState state = block.getDefaultState();
 
-                            Field fieldConfig = Configs.WorldGens.class.getDeclaredField(annoConfig.value());
+                            Field fieldConfig = WorldGenConfigs.class.getDeclaredField(annoConfig.value());
                             String fieldConfigValue = (String) fieldConfig.get(null);
 
                             AbstractChunkGen gen = WorldGeneratorFactory.create(fieldConfigValue, state);
@@ -311,14 +313,14 @@ public class WorldGens implements IWorldGenerator
         Biome biome = world.getBiome(new BlockPos(chunkVX + 8, 1, chunkVZ + 8));
         String targetBiomeName = String.valueOf(biome.getRegistryName());
 
-        if (InnerActions.has(Configs.General.blacklist_dim_generation, targetDimId) ||
-                InnerActions.has(Configs.General.blacklist_biome_generation, targetBiomeName)
+        if (InnerActions.has(GeneralConfigs.blacklist_dim_generation, targetDimId) ||
+                InnerActions.has(GeneralConfigs.blacklist_biome_generation, targetBiomeName)
         )
         {
             return; // 被全局黑名单禁用
         }
 
-        if (Configs.General.log_chunk_generation) // 启用世界生成日志
+        if (GeneralConfigs.log_chunk_generation) // 启用世界生成日志
         {
             for (AbstractChunkGen genWorld : generators) // 检查能不能生成在指定世界
             {

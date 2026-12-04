@@ -1,5 +1,8 @@
-package firok.tiths.grenade;
+package firok.tiths.entity.projectile;
 
+import firok.tiths.common.tool.GrenadeData;
+import firok.tiths.common.tool.GrenadeExplosion;
+import firok.tiths.item.GrenadeItem;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -44,7 +47,7 @@ public final class GrenadeProjectile extends Entity
         preventEntitySpawning = false;
     }
 
-    GrenadeProjectile(World world, @Nullable EntityLivingBase player, ItemStack stack, int afterShotRemaining,
+    public GrenadeProjectile(World world, @Nullable EntityLivingBase player, ItemStack stack, int afterShotRemaining,
                       Vec3d start, Vec3d direction)
     {
         this(world);
@@ -65,7 +68,19 @@ public final class GrenadeProjectile extends Entity
         double spread = 0.12 / Math.max(0.1, GrenadeData.accuracy(stack));
         direction = direction.normalize().add(rand.nextGaussian() * spread,
                 rand.nextGaussian() * spread, rand.nextGaussian() * spread).normalize();
-        setMotion(direction.scale(GrenadeData.speed(stack) / 20.0));
+        Vec3d motion = direction.scale(GrenadeData.speed(stack) / 20.0);
+        if (player instanceof EntityPlayer)
+        {
+            motion = motion.add(player.motionX, player.motionY, player.motionZ);
+        }
+        setMotion(motion);
+    }
+
+    @Override
+    public boolean isInRangeToRenderDist(double distanceSq)
+    {
+        // The item's small collision box otherwise reduces the default render radius to 16 blocks.
+        return distanceSq < 96.0 * 96.0 || super.isInRangeToRenderDist(distanceSq);
     }
 
     @Override
@@ -173,7 +188,7 @@ public final class GrenadeProjectile extends Entity
         motionZ = velocity.z;
     }
 
-    boolean hasPlayerOwner()
+    public boolean hasPlayerOwner()
     {
         return playerOwner;
     }

@@ -1,6 +1,7 @@
 package firok.tiths.common;
 
 import com.google.gson.JsonArray;
+import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.util.InnerActions;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
@@ -189,8 +190,8 @@ public class Commands implements ICommand
     public boolean checkPermission(MinecraftServer server, ICommandSender sender)
     {
         return sender instanceof EntityPlayer &&
-                (Configs.General.enable_command_survival ||
-                        InnerActions.has(Configs.General.whitelist_command_survival, sender.getName())
+                (GeneralConfigs.enable_command_survival ||
+                        InnerActions.has(GeneralConfigs.whitelist_command_survival, sender.getName())
                 );
     }
 

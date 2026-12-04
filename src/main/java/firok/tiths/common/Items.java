@@ -4,6 +4,8 @@ import baubles.api.BaubleType;
 import firok.tiths.TinkersThings;
 import firok.tiths.gen.BagType;
 import firok.tiths.gen.ToolTier;
+import firok.tiths.item.FragmentationPackItem;
+import firok.tiths.item.GrenadeItem;
 import firok.tiths.item.*;
 import firok.tiths.item.bauble.*;
 import firok.tiths.traits.TraitRadiant;
@@ -24,11 +26,6 @@ import static net.minecraft.init.Blocks.FARMLAND;
 @SuppressWarnings("all")
 public final class Items
 {
-    @Reg("fragmentation_pack")
-    public static final Item fragmentationPack = firok.tiths.grenade.GrenadeContent.PACK;
-    @Reg("grenade")
-    public static final Item grenade = firok.tiths.grenade.GrenadeContent.GRENADE;
-
     @Reg(nameAirBomb)
     public static final Item airBomb = new ItemAirBomb(); // 空气弹
     //	@Reg(nameAirBubble)
@@ -408,6 +405,12 @@ public final class Items
     public static final Item bagTinkerHigh = new ItemLootBag(BagType.TINKER, ToolTier.HIGH);
     @Reg(nameBagTinkerTop)
     public static final Item bagTinkerTop = new ItemLootBag(BagType.TINKER, ToolTier.TOP);
+
+    @Reg("fragmentation_pack")
+    public static final FragmentationPackItem fragmentationPack = new FragmentationPackItem();
+
+    @Reg("grenade")
+    public static final GrenadeItem grenade = new GrenadeItem();
 
     @Nullable
     public static Item getLootBag(BagType type, ToolTier tier)

@@ -1,6 +1,9 @@
-package firok.tiths.grenade;
+package firok.tiths.common.tool;
 
 import firok.tiths.TinkersThings;
+import firok.tiths.common.config.GrenadeConfig;
+import firok.tiths.entity.projectile.GrenadeProjectile;
+import firok.tiths.item.GrenadeItem;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -34,12 +37,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-final class GrenadeExplosion extends Explosion
+public final class GrenadeExplosion extends Explosion
 {
     private static final Logger LOGGER = LogManager.getLogger(TinkersThings.MOD_ID);
     private static final int RAY_GRID = 16;
     private static final float RAY_STEP = 0.3F;
-    private static final float RAY_DECAY = 0.22500001F;
+    private static final float MAX_EFFECT_SCALE = 2.0F;
 
     private final WorldServer world;
     private final GrenadeProjectile projectile;
@@ -47,6 +50,9 @@ final class GrenadeExplosion extends Explosion
     private final ItemStack snapshot;
     private final double damage;
     private final float strength;
+    private final float entityReach;
+    private final double blockReach;
+    private final double blockPenetration;
     private final boolean breaksBlocks;
 
     private GrenadeExplosion(WorldServer world, GrenadeProjectile projectile, @Nullable EntityLivingBase owner,
@@ -59,10 +65,19 @@ final class GrenadeExplosion extends Explosion
         this.snapshot = snapshot;
         this.damage = damage;
         this.strength = strength;
+        double scale = effectScale(damage);
+        this.entityReach = (float) (GrenadeConfig.entityReach * scale);
+        this.blockReach = GrenadeConfig.blockReach * scale;
+        this.blockPenetration = GrenadeConfig.blockPenetration * scale;
         this.breaksBlocks = breaksBlocks;
     }
 
-    static void detonate(GrenadeProjectile projectile, @Nullable EntityLivingBase owner, ItemStack snapshot,
+    static double effectScale(double damage)
+    {
+        return Math.min(MAX_EFFECT_SCALE, Math.sqrt(damage / GrenadeConfig.tntReferenceDamage));
+    }
+
+    public static void detonate(GrenadeProjectile projectile, @Nullable EntityLivingBase owner, ItemStack snapshot,
                          double damage, boolean soft)
     {
         if (!(projectile.world instanceof WorldServer) || !Double.isFinite(damage) || damage < 0) return;
@@ -96,20 +111,19 @@ final class GrenadeExplosion extends Explosion
     @Override
     public void doExplosionA()
     {
-        float diameter = strength * 2.0F;
         Vec3d center = getPosition();
-        if (breaksBlocks) affectedBlockPositions.addAll(traceBlockCandidates(center));
+        if (breaksBlocks && blockReach > 0 && blockPenetration > 0)
+            affectedBlockPositions.addAll(traceBlockCandidates(center));
 
-        List<Entity> targets = world.getEntitiesWithinAABBExcludingEntity(projectile, new AxisAlignedBB(
-                MathHelper.floor(center.x - diameter - 1), MathHelper.floor(center.y - diameter - 1),
-                MathHelper.floor(center.z - diameter - 1), MathHelper.floor(center.x + diameter + 1),
-                MathHelper.floor(center.y + diameter + 1), MathHelper.floor(center.z + diameter + 1)));
-        ForgeEventFactory.onExplosionDetonate(world, this, targets, diameter);
+        List<Entity> targets = entityReach > 0 ? world.getEntitiesWithinAABBExcludingEntity(projectile,
+                new AxisAlignedBB(center.x, center.y, center.z, center.x, center.y, center.z).grow(entityReach))
+                : new ArrayList<>();
+        ForgeEventFactory.onExplosionDetonate(world, this, targets, entityReach);
         Set<Entity> processed = new HashSet<>();
         for (Entity target : new ArrayList<>(targets))
         {
-            if (target != null && processed.add(target) && diameter > 0)
-                affectEntity(target, center, diameter);
+            if (target != null && processed.add(target) && entityReach > 0)
+                affectEntity(target, center);
         }
     }
 
@@ -119,7 +133,7 @@ final class GrenadeExplosion extends Explosion
         List<BlockPos> candidates = new ArrayList<>(affectedBlockPositions);
         affectedBlockPositions.clear();
         super.doExplosionB(spawnParticles);
-        if (!breaksBlocks || strength <= 0) return;
+        if (!breaksBlocks || blockReach <= 0 || blockPenetration <= 0 || strength <= 0) return;
 
         // Apply the Vanilla block callbacks one candidate at a time. Neighbor changes from
         // earlier destructions must be visible to the protection checks for later candidates.
@@ -153,15 +167,19 @@ final class GrenadeExplosion extends Explosion
                     if (ix != 0 && ix != edge && iy != 0 && iy != edge && iz != 0 && iz != edge) continue;
                     Vec3d direction = new Vec3d(ix / (float) edge * 2.0F - 1.0F,
                             iy / (float) edge * 2.0F - 1.0F, iz / (float) edge * 2.0F - 1.0F).normalize();
-                    Vec3d step = direction.scale(RAY_STEP);
-                    float energy = strength * (0.7F + world.rand.nextFloat() * 0.6F);
-                    for (Vec3d point = center; energy > 0; point = point.add(step), energy -= RAY_DECAY)
+                    double reach = blockReach * (0.85 + world.rand.nextDouble() * 0.15);
+                    float energy = (float) blockPenetration;
+                    BlockPos previous = null;
+                    for (double distance = 0; distance <= reach && energy > 0; distance += RAY_STEP)
                     {
-                        BlockPos pos = new BlockPos(point);
+                        BlockPos pos = new BlockPos(center.add(direction.scale(distance)));
+                        if (pos.equals(previous)) continue;
+                        previous = pos;
                         if (!world.isBlockLoaded(pos)) break;
                         IBlockState state = world.getBlockState(pos);
-                        if (state.getMaterial() != Material.AIR)
-                            energy -= (projectile.getExplosionResistance(this, world, pos, state) + 0.3F) * 0.3F;
+                        if (state.getMaterial() == Material.AIR) continue;
+                        if (state.getBlockHardness(world, pos) < 0) break;
+                        energy -= Math.max(0, projectile.getExplosionResistance(this, world, pos, state)) + 0.3F;
                         if (energy > 0 && projectile.canExplosionDestroyBlock(this, world, pos, state, energy))
                             result.add(pos);
                     }
@@ -181,7 +199,7 @@ final class GrenadeExplosion extends Explosion
                 || !player.canPlayerEdit(pos, EnumFacing.UP, projectile.getVisualStack())) return null;
         IBlockState state = world.getBlockState(pos);
         if (state.getMaterial() == Material.AIR || state.getBlockHardness(world, pos) < 0
-                || !state.getBlock().canHarvestBlock(world, pos, player)) return null;
+                || !GrenadeItem.canBlastHarvest(world, pos, state, player, projectile.getVisualStack())) return null;
         if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(world, pos, state, player))
                 || world.getBlockState(pos) != state) return null;
         return state;
@@ -193,16 +211,19 @@ final class GrenadeExplosion extends Explosion
         return offset >= Byte.MIN_VALUE && offset <= Byte.MAX_VALUE;
     }
 
-    private void affectEntity(Entity target, Vec3d center, float diameter)
+    private void affectEntity(Entity target, Vec3d center)
     {
         if (target == projectile || target.world != world || !target.isEntityAlive() || target.isImmuneToExplosions()) return;
         if (target instanceof EntityPlayer && projectile.hasPlayerOwner()
                 && (!(owner instanceof EntityPlayer) || !((EntityPlayer) target).canAttackPlayer((EntityPlayer) owner))) return;
-        double distance = target.getDistance(center.x, center.y, center.z) / diameter;
-        if (distance > 1) return;
+        AxisAlignedBB bounds = target.getEntityBoundingBox();
+        Vec3d closest = new Vec3d(MathHelper.clamp(center.x, bounds.minX, bounds.maxX),
+                MathHelper.clamp(center.y, bounds.minY, bounds.maxY), MathHelper.clamp(center.z, bounds.minZ, bounds.maxZ));
+        double distance = center.distanceTo(closest) / entityReach;
+        if (distance >= 1) return;
         Vec3d offset = new Vec3d(target.posX - center.x, target.posY + target.getEyeHeight() - center.y,
                 target.posZ - center.z);
-        double exposure = (1.0 - distance) * world.getBlockDensity(center, target.getEntityBoundingBox());
+        double exposure = (1.0 - distance * distance) * world.getBlockDensity(center, bounds);
         if (exposure <= 0) return;
 
         // Normalize the Vanilla explosion falloff so full exposure at the center deals the recipe's damage.
@@ -313,12 +334,14 @@ final class GrenadeExplosion extends Explosion
     private void sendPlayerPackets()
     {
         Vec3d center = getPosition();
+        GrenadeParticlesMessage particles = new GrenadeParticlesMessage(center, snapshot);
         for (EntityPlayer player : world.playerEntities)
         {
             if (player instanceof EntityPlayerMP && player.getDistanceSq(center.x, center.y, center.z) < 4096.0)
             {
                 ((EntityPlayerMP) player).connection.sendPacket(new SPacketExplosion(center.x, center.y, center.z,
                         strength, affectedBlockPositions, getPlayerKnockbackMap().get(player)));
+                particles.sendTo((EntityPlayerMP) player);
             }
         }
     }

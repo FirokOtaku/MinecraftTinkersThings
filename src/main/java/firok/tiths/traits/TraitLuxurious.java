@@ -2,7 +2,7 @@ package firok.tiths.traits;
 
 import firok.tiths.client.particle.ParticleBuilder;
 import firok.tiths.client.particle.ParticleType;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
@@ -45,7 +45,7 @@ public class TraitLuxurious extends AbstractTrait
     @Override
     public int onToolHeal(ItemStack tool, int amount, int newAmount, EntityLivingBase entity)
     {
-        return (int) (newAmount - amount * Configs.Traits.factor_luxurious_durability); // 降低20%的耐久恢复
+        return (int) (newAmount - amount * TraitConfigs.factor_luxurious_durability); // 降低20%的耐久恢复
     }
 
     @Override

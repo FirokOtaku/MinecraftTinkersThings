@@ -1,6 +1,9 @@
 package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
+
+import firok.tiths.common.config.GameplayConfigs;
+import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.gen.BagType;
 import firok.tiths.gen.EquipKind;
 import firok.tiths.gen.GenContext;
@@ -51,7 +54,7 @@ public final class Villagers
     {
         IForgeRegistry<VillagerRegistry.VillagerProfession> registry = event.getRegistry();
 
-        if (Configs.Gameplay.enable_tool_tinker_villager)
+        if (GameplayConfigs.enable_tool_tinker_villager)
         {
             // 构造函数首参即 registry name, 内部已 setRegistryName, 勿再调用
             professionToolTinker = new VillagerRegistry.VillagerProfession(
@@ -64,8 +67,8 @@ public final class Villagers
         }
 
         // RegistryEvent 时 enableConarm() 可能尚未初始化 hasConarm, 直接查 Loader + 配置
-        boolean conarmOk = Loader.isModLoaded(TinkersThings.CONARM_ID) && Configs.General.enable_conarm;
-        if (Configs.Gameplay.enable_armor_tinker_villager && conarmOk)
+        boolean conarmOk = Loader.isModLoaded(TinkersThings.CONARM_ID) && GeneralConfigs.enable_conarm;
+        if (GameplayConfigs.enable_armor_tinker_villager && conarmOk)
         {
             professionArmorTinker = new VillagerRegistry.VillagerProfession(
                     TinkersThings.MOD_ID + ":armor_tinker",

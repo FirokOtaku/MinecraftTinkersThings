@@ -1,6 +1,7 @@
 package firok.tiths.gen;
 
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
 
 /**
  * 生成成品类型: 工具 / 武器 / 护甲.
@@ -17,11 +18,11 @@ public enum EquipKind
         switch (this)
         {
             case TOOL:
-                return Configs.Gameplay.bonus_modifier_ids_tool;
+                return GameplayConfigs.bonus_modifier_ids_tool;
             case WEAPON:
-                return Configs.Gameplay.bonus_modifier_ids_weapon;
+                return GameplayConfigs.bonus_modifier_ids_weapon;
             case ARMOR:
-                return Configs.Gameplay.bonus_modifier_ids_armor;
+                return GameplayConfigs.bonus_modifier_ids_armor;
             default:
                 return new String[0];
         }

@@ -1,5 +1,6 @@
 package firok.tiths.common;
 
+import firok.tiths.common.config.GameplayConfigs;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import slimeknights.tconstruct.library.TinkerRegistry;
@@ -15,7 +16,7 @@ public final class Alloys
     {
 //		TinkersThings.log("register alloys...");
         // 奢华合金
-        if (Configs.Gameplay.enable_royal_alloy_easy_crafting) // 是否启用简易合成
+        if (GameplayConfigs.enable_royal_alloy_easy_crafting) // 是否启用简易合成
         {
             registerAlloy(
                     new FluidStack(Fluids.moltenRoyalAlloy, VALUE_Ingot * 3),

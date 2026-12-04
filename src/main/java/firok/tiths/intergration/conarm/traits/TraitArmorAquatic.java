@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
@@ -30,11 +30,11 @@ public class TraitArmorAquatic extends AbstractArmorTrait
             EntityLivingBase enlb = (EntityLivingBase) entity;
             if (entity.isInWater())
             {
-                ToolHelper.healTool(tool, Configs.ArmorTraits.factor_aquatic_heal, enlb);
+                ToolHelper.healTool(tool, ArmorTraitConfigs.factor_aquatic_heal, enlb);
             }
             else
             {
-                ToolHelper.damageTool(tool, Configs.ArmorTraits.factor_aquatic_damage, enlb);
+                ToolHelper.damageTool(tool, ArmorTraitConfigs.factor_aquatic_damage, enlb);
             }
         }
     }

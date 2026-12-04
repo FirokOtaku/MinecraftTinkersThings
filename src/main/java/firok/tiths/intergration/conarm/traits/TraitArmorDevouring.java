@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.common.SoundEvents;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -28,11 +28,11 @@ public class TraitArmorDevouring extends AbstractArmorTrait
     {
         if (source != null && source.isMagicDamage())
         {
-            if (!player.world.isRemote && newDamage > 0 && canTrigger(player.world, Configs.ArmorTraits.rate_devouring))
+            if (!player.world.isRemote && newDamage > 0 && canTrigger(player.world, ArmorTraitConfigs.rate_devouring))
             {
                 player.world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.effectTransforming, SoundCategory.PLAYERS, 2, 1);
-                if (Configs.ArmorTraits.factor_devouring > 0)
-                    player.heal(newDamage * (float) Configs.ArmorTraits.factor_devouring);
+                if (ArmorTraitConfigs.factor_devouring > 0)
+                    player.heal(newDamage * (float) ArmorTraitConfigs.factor_devouring);
             }
 
             return 0;

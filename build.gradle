@@ -33,15 +33,18 @@ minecraft {
     mappings channel: "stable", version: "39-1.12"
 
     // FG5 does not apply dependency FMLATs to the remapped Forge jar.
-    // tiths_at.cfg merges Mantle/TC/JEI/HammerLib ATs (run collectDependencyAts after dep changes).
+    // tiths_at.cfg merges Mantle/TC/JEI/HammerLib/CCL/Avaritia/Bedrock Ores/Lux ATs (run collectDependencyAts after dep changes).
     // Changing the AT changes the mapped jar hash — delete build/fg_cache if remap looks stale.
     accessTransformer = file("src/main/resources/META-INF/tiths_at.cfg")
 
     runs {
-        // The seared building materials core plugin is disabled for now.
-        // configureEach {
-        //     property "fml.coreMods.load", "firok.tiths.core.SearedStructurePlugin"
-        // }
+        // CCL 3.2.3's development remapper still reads FG2 GradleStart properties.
+        // Use the same stable mappings as FG5, for both Gradle and generated IDE runs.
+        all {
+            property "net.minecraftforge.gradle.GradleStart.srg.notch-srg", file("${buildDir}/legacyMappings/notch-srg.srg").absolutePath
+            property "net.minecraftforge.gradle.GradleStart.csvDir", file("${buildDir}/extractMappings").absolutePath
+        }
+
         client {
             workingDirectory project.file("run")
             property "forge.logging.markers", "SCAN,REGISTRIES,REGISTRYDUMP"
@@ -114,19 +117,64 @@ dependencies {
     // Soft-integration targets that are still imported at compile time
     implementation fg.deobf("com.azanor.baubles:Baubles:1.12-1.5.2")
     implementation fg.deobf("curse.maven:constructs-armory-287683:2882794") // ConArm 1.2.5.4
-    implementation fg.deobf("curse.maven:hammer-lib-247401:5655067") // HammerLib (ex-HammerCore)
+    implementation fg.deobf("curse.maven:hammer-lib-247401:8428179") // HammerLib 12.2.66 (hammercore; required by Colored Lux 12.6.38)
+
+    // Optional future-integration targets (soft deps in @Mod; no content hooks yet)
+    // Ore Reeds 1.12.2-1.1.1 — https://www.curseforge.com/minecraft/mc-mods/ore-reeds
+    implementation fg.deobf("curse.maven:ore-reeds-302688:2765073")
+    // Bedrock Ores 1.2.7.42 — https://www.curseforge.com/minecraft/mc-mods/bedrockores
+    implementation fg.deobf("curse.maven:bedrockores-275083:2602707")
+    // Oreberries 0.5.0 — https://www.curseforge.com/minecraft/mc-mods/oreberries
+    implementation fg.deobf("curse.maven:oreberries-275408:2578045")
+    // Colored Lux 12.6.38 (requires HammerLib above) — https://www.curseforge.com/minecraft/mc-mods/colored-lux
+    implementation fg.deobf("curse.maven:colored-lux-347912:8428208")
+    // Avaritia 3.3.0.37 + CodeChickenLib — https://www.curseforge.com/minecraft/mc-mods/avaritia-1-10
+    implementation fg.deobf("curse.maven:codechicken-lib-1-8-242818:2779848")
+    implementation fg.deobf("curse.maven:avaritia-1-10-261348:3143349")
 
     atSource "slimeknights.mantle:Mantle:1.12-1.3.3.55"
     atSource "slimeknights:TConstruct:1.12.2-2.13.0.183"
     atSource "mezz.jei:jei_1.12.2:4.15.0.293"
-    atSource "curse.maven:hammer-lib-247401:5655067"
+    atSource "curse.maven:hammer-lib-247401:8428179"
+    atSource "curse.maven:codechicken-lib-1-8-242818:2779848"
+    atSource "curse.maven:avaritia-1-10-261348:3143349"
+    atSource "curse.maven:bedrockores-275083:2602707"
+    atSource "curse.maven:colored-lux-347912:8428208"
     atSource "curse.maven:mmd-orespawn-245586:9527784"
+}
+
+// Keep generated mapping inputs outside the published mod and never patch CCL/cache jars.
+// extractSrg emits TSRG despite its filename; legacy consumers expect SRG format.
+def prepareLegacyMappings = tasks.register("prepareLegacyMappings") {
+    group = "forgegradle"
+    description = "Prepare FG2-compatible mapping files for CodeChickenLib development runs"
+    dependsOn "extractMappings", "extractSrg"
+    def srgInput = tasks.named("extractSrg").flatMap { it.output }
+    def srgOutput = layout.buildDirectory.file("legacyMappings/notch-srg.srg")
+    inputs.file(srgInput)
+    outputs.file(srgOutput)
+    doLast {
+        def target = srgOutput.get().asFile
+        target.parentFile.mkdirs()
+        net.minecraftforge.srgutils.IMappingFile.load(srgInput.get().asFile)
+            .write(target.toPath(), net.minecraftforge.srgutils.IMappingFile.Format.SRG, false)
+        ["fields.csv", "methods.csv"].each { name ->
+            if (!file("${buildDir}/extractMappings/${name}").isFile()) {
+                throw new GradleException("Missing MCP mapping input: ${name}")
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == "prepareRuns" || it.name.startsWith("run") || it.name in ["genIntellijRuns", "genEclipseRuns", "genVSCodeRuns"] }.configureEach {
+    dependsOn prepareLegacyMappings
 }
 
 task collectDependencyAts {
     group = "forgegradle"
     description = "Merge FMLAT files from atSource jars into src/main/resources/META-INF/tiths_at.cfg"
     def outFile = file("src/main/resources/META-INF/tiths_at.cfg")
+    inputs.files configurations.atSource
     outputs.file outFile
     doLast {
         def sb = new StringBuilder()
@@ -136,26 +184,32 @@ task collectDependencyAts {
             if (!jar.name.endsWith(".jar") || jar.name.contains("sources") || jar.name.contains("javadoc")) {
                 return
             }
-            ant.unzip(src: jar, dest: "${buildDir}/at_extract/${jar.name}", overwrite: true) {
-                patternset { include(name: "META-INF/**") }
-            }
-            def meta = file("${buildDir}/at_extract/${jar.name}/META-INF")
-            if (!meta.exists()) return
-            def manifestFile = new File(meta, "MANIFEST.MF")
-            def atNames = [] as LinkedHashSet
-            if (manifestFile.exists()) {
-                def m = manifestFile.getText("UTF-8")
-                def matcher = (m =~ /(?m)^FMLAT:\s*(\S+)/)
-                if (matcher.find()) atNames << matcher.group(1).trim()
-            }
-            if (atNames.isEmpty()) {
-                meta.listFiles()?.findAll { it.name.endsWith("_at.cfg") && !it.name.contains("deobf") }?.each { atNames << it.name }
-            }
-            atNames.each { atName ->
-                def cfg = new File(meta, atName)
-                if (!cfg.exists()) return
-                sb.append("# === ${jar.name} : ${atName} ===\n")
-                sb.append(cfg.getText("UTF-8").trim()).append("\n\n")
+            // Read directly from the jar: no stale extracted ATs or temporary files.
+            new java.util.zip.ZipFile(jar).withCloseable { zip ->
+                def atNames = [] as LinkedHashSet
+                def manifestEntry = zip.getEntry("META-INF/MANIFEST.MF")
+                if (manifestEntry != null) {
+                    zip.getInputStream(manifestEntry).withCloseable { stream ->
+                        def manifest = new java.util.jar.Manifest(stream)
+                        def names = manifest.mainAttributes.getValue("FMLAT")
+                        if (names) atNames.addAll(names.trim().split(/\s+/))
+                    }
+                }
+                if (atNames.isEmpty()) {
+                    zip.entries().each { entry ->
+                        if (entry.name.startsWith("META-INF/") && entry.name.endsWith("_at.cfg") && !entry.name.contains("deobf")) {
+                            atNames << entry.name.substring("META-INF/".length())
+                        }
+                    }
+                }
+                atNames.each { atName ->
+                    def entry = zip.getEntry("META-INF/${atName}")
+                    if (entry == null) throw new GradleException("Missing FMLAT ${atName} in ${jar.name}")
+                    sb.append("# === ${jar.name} : ${atName} ===\n")
+                    zip.getInputStream(entry).withCloseable { stream ->
+                        sb.append(stream.getText("UTF-8").trim()).append("\n\n")
+                    }
+                }
             }
         }
         outFile.parentFile.mkdirs()
@@ -200,9 +254,7 @@ jar {
             "Implementation-Vendor"   : "Firok",
             "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
             // Dev remapping uses accessTransformer above; FMLAT is for production consistency.
-            "FMLAT"                   : "tiths_at.cfg",
-            // "FMLCorePlugin"           : "firok.tiths.core.SearedStructurePlugin",
-            // "FMLCorePluginContainsFMLMod": "true"
+            "FMLAT"                   : "tiths_at.cfg"
         ])
     }
 }

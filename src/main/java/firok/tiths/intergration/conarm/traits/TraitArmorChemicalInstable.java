@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
@@ -26,7 +26,7 @@ public class TraitArmorChemicalInstable extends AbstractArmorTrait
     @Override
     public float onHurt(ItemStack armor, EntityPlayer player, DamageSource source, float damage, float newDamage, LivingHurtEvent evt)
     {
-        if (canDealWith(source, true, null, null, null, null) && canTrigger(player.world, Configs.ArmorTraits.rate_chemical_instable_hit))
+        if (canDealWith(source, true, null, null, null, null) && canTrigger(player.world, ArmorTraitConfigs.rate_chemical_instable_hit))
         {
             boom(player, player.posX, player.posY, player.posZ);
         }

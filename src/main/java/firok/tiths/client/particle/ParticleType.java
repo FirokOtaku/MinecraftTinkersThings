@@ -22,18 +22,25 @@ public final class ParticleType
     public static ParticleType STAR = new ParticleType("star", ParticleStar::new);
     public static ParticleType SMOKE_BALL = new ParticleType("smoke_ball", ParticleSmokeBall::new);
     public static ParticleType INKY_DRIP = new ParticleType("inky_drip", ParticleInkyDrip::new);
+    private static final ResourceLocation SOLID_TEXTURE = resource("particles/solid");
+    public static final ParticleType WAVE = new ParticleType("wave", SOLID_TEXTURE, ParticleShape::wave);
+    public static final ParticleType RING = new ParticleType("ring", ParticleShape::ring);
+    public static final ParticleType RECTANGLE = new ParticleType("rectangle", SOLID_TEXTURE, ParticleShape::rectangle);
+
     public final ResourceLocation rlMain; // 用于召唤粒子用的
-    public final ResourceLocation rlTexture; // 用于注册材质用的 // 暂时没用
+    public final ResourceLocation rlTexture; // 用于注册材质用的
     public final IParticleFactory factory;
 
     private ParticleType(String name, IParticleFactory factory)
     {
-        Objects.requireNonNull(name);
-        Objects.requireNonNull(factory);
+        this(name, resource("particles/" + name), factory);
+    }
 
-        this.rlMain = resource(name);
-        this.rlTexture = resource("particles/" + name);
-        this.factory = factory;
+    private ParticleType(String name, ResourceLocation texture, IParticleFactory factory)
+    {
+        this.rlMain = resource(Objects.requireNonNull(name));
+        this.rlTexture = Objects.requireNonNull(texture);
+        this.factory = Objects.requireNonNull(factory);
 
         ParticleFactory.addParticleFactory(this, this.factory);
         types.add(this);
@@ -41,14 +48,6 @@ public final class ParticleType
 
     public static void onTextureRegisterEvent(TextureStitchEvent.Pre event)
     {
-        for (ParticleType type : types)
-        {
-            type.onTextureRegister(event);
-        }
-    }
-
-    void onTextureRegister(TextureStitchEvent.Pre event)
-    {
-        event.getMap().registerSprite(this.rlTexture);
+        types.stream().map(type -> type.rlTexture).distinct().forEach(event.getMap()::registerSprite);
     }
 }

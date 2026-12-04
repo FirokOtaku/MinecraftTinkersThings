@@ -1,6 +1,8 @@
 package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
+import firok.tiths.common.config.ConfigJson;
+import firok.tiths.item.FragmentationPackItem;
 import firok.tiths.potion.BasePotion;
 import firok.tiths.tile.TECrystallizer;
 import firok.tiths.tile.TELavaCrystalBrewingStand;
@@ -169,7 +171,8 @@ public final class RegistryHandler
 
                         registry.register(item);
 
-                        item.setCreativeTab(tab);
+                        item.setCreativeTab(item instanceof FragmentationPackItem
+                                ? TinkerRegistry.tabTools : tab);
 
                         registerOreDict(item, reg.od());// 矿物词典注册
                     }));

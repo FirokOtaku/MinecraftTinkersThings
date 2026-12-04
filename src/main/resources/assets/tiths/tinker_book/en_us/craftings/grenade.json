@@ -1,0 +1,8 @@
+{
+    "title": "Grenade",
+    "text": [
+        {"text": "Combine one pack, 1–5 gunpowder and 1–3 string in any order. Right-click to throw. The materials affect weight, blast power and fuse length.", "paragraph": true},
+        {"text": "The blast can apply fragment traits to creatures. Durability traits do not affect the number of throws. The blast can break blocks where permitted unless the shell or any fragment is Squeaky.", "paragraph": true},
+        {"text": "Repair at the Tool Station with one matching shard per fragment to restore a quarter of maximum uses, rounded up. Use one matching sharpening kit per fragment instead to refill all uses. Kits give no change.", "paragraph": true}
+    ]
+}

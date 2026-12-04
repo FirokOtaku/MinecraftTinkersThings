@@ -1,9 +1,10 @@
 package firok.tiths.tile;
 
 import firok.tiths.block.BlockCrystallizer;
-import firok.tiths.common.Configs;
 import firok.tiths.common.Items;
 import firok.tiths.common.Keys;
+
+import firok.tiths.common.config.GameplayConfigs;
 import firok.tiths.recipe.crystallizer.CrystallizerFluidInput;
 import firok.tiths.recipe.crystallizer.CrystallizerRecipe;
 import firok.tiths.recipe.crystallizer.CrystallizerRecipes;
@@ -58,12 +59,12 @@ public class TECrystallizer extends TileEntity
 
     public static int getFluidCapacity()
     {
-        return Math.max(1, Configs.Gameplay.crystallizer_fluid_capacity);
+        return Math.max(1, GameplayConfigs.crystallizer_fluid_capacity);
     }
 
     public static float getShardDropChance()
     {
-        return (float) Configs.Gameplay.crystallizer_shard_drop_chance;
+        return (float) GameplayConfigs.crystallizer_shard_drop_chance;
     }
 
     public List<FluidTank> getTanks()

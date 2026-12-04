@@ -1,8 +1,13 @@
-package firok.tiths.common;
+package firok.tiths.common.event;
 
 
 import baubles.api.BaublesApi;
 import firok.tiths.TinkersThings;
+
+import firok.tiths.common.*;
+import firok.tiths.common.config.GameplayConfigs;
+import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.config.PotionConfigs;
 import firok.tiths.entity.EntityActivatedClayGolem;
 import firok.tiths.entity.special.EnderBeacon;
 import firok.tiths.intergration.conarm.ArmorEvents;
@@ -79,7 +84,7 @@ import slimeknights.tconstruct.smeltery.events.TinkerSmelteryEvent;
 
 import java.util.*;
 
-import static firok.tiths.common.Configs.Traits.enable_gluttonic_clear;
+import static firok.tiths.common.config.TraitConfigs.enable_gluttonic_clear;
 import static firok.tiths.common.Traits.thermalGathering;
 import static firok.tiths.item.ISoulStore.Common;
 import static firok.tiths.util.Predicates.*;
@@ -167,7 +172,7 @@ public class Events
     {
         World world = event.getWorld();
         Random rand = world.rand;
-        if (world.isRemote || !canTrigger(rand, Configs.Potion.rate_midas_vision_drop)) return;
+        if (world.isRemote || !canTrigger(rand, PotionConfigs.rate_midas_vision_drop)) return;
 
         EntityPlayer player = event.getPlayer();
         PotionEffect peMidasVision = player.getActivePotionEffect(Potions.midas_vision);
@@ -355,7 +360,7 @@ public class Events
         if (world.isRemote) return; // 只在服务端进行
 
         Entity en = event.getEntity();
-        if (en instanceof EntityLightningBolt && Configs.Gameplay.enable_fulgurite_generation)
+        if (en instanceof EntityLightningBolt && GameplayConfigs.enable_fulgurite_generation)
         {
             BlockPos pos = en.getPosition(); // 中心位置
 
@@ -730,7 +735,7 @@ public class Events
     @SubscribeEvent
     public static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event)
     {
-        if (Configs.General.isShowLoginWarning())
+        if (GeneralConfigs.isShowLoginWarning())
         {
             EntityPlayer player = event.player;
             String name = TinkersThings.version.name().toLowerCase();
@@ -793,7 +798,7 @@ public class Events
     @SubscribeEvent
     public static void onLoot(LootTableLoadEvent event)
     {
-        if (!Configs.Gameplay.enable_chest_random_loot) return;
+        if (!GameplayConfigs.enable_chest_random_loot) return;
 
         ResourceLocation name = event.getName();
         if (name == null) return;

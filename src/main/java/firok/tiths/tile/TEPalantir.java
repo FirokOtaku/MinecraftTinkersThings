@@ -1,6 +1,7 @@
 package firok.tiths.tile;
 
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
 import firok.tiths.util.PalantirData;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
@@ -119,7 +120,7 @@ public class TEPalantir extends TileEntity implements ITickable
     public void activateDisplay()
     {
         if (!hasTarget) return;
-        int duration = Math.max(1, Configs.Gameplay.palantir_display_duration);
+        int duration = Math.max(1, GameplayConfigs.palantir_display_duration);
 
         if (displayTicksRemaining <= 0)
         {

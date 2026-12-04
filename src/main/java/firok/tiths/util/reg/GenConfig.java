@@ -1,6 +1,8 @@
 package firok.tiths.util.reg;
 
 
+import firok.tiths.common.config.WorldGenConfigs;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -11,7 +13,7 @@ import java.lang.annotation.Target;
  * 通过这个注解的值, 读取Config内的数据, 创建世界生成器
  *
  * @see firok.tiths.common.Blocks
- * @see firok.tiths.common.Configs.WorldGens
+ * @see WorldGenConfigs
  * @see firok.tiths.common.WorldGens
  */
 @Retention(RetentionPolicy.RUNTIME)

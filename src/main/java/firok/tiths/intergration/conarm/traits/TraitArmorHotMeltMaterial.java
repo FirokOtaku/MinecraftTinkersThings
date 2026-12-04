@@ -2,8 +2,8 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.common.armor.utils.ArmorHelper;
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
 import firok.tiths.common.Potions;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,7 +22,7 @@ import static firok.tiths.common.Keys.nameTraitHotMeltMaterial;
  * 受到着火攻击者伤害时额外消耗 2 点耐久并给予攻击者热熔胶状态效果.
  * </p>
  *
- * @see Configs.Traits#duration_hot_melt_material
+ * @see TraitConfigs#duration_hot_melt_material
  */
 public class TraitArmorHotMeltMaterial extends AbstractArmorTrait
 {
@@ -43,7 +43,7 @@ public class TraitArmorHotMeltMaterial extends AbstractArmorTrait
         if (!attacker.isEntityAlive() || !attacker.isBurning()) return newDamage;
 
         ArmorHelper.damageArmor(armor, source, 2, player);
-        int duration = Math.max(1, Configs.Traits.duration_hot_melt_material) * 20;
+        int duration = Math.max(1, TraitConfigs.duration_hot_melt_material) * 20;
         attacker.addPotionEffect(new PotionEffect(Potions.hot_glued, duration, 0));
 
         return newDamage;

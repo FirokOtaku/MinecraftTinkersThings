@@ -1,7 +1,7 @@
 package firok.tiths.tile;
 
-import firok.tiths.grenade.GrenadeConfig;
-import firok.tiths.grenade.GrenadeData;
+import firok.tiths.common.config.GrenadeConfig;
+import firok.tiths.common.tool.GrenadeData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.ISidedInventory;
@@ -268,7 +268,7 @@ public class TEFragmentationPackProcessor extends TileEntity implements ISidedIn
     public boolean isItemValidForSlot(int slot, ItemStack stack)
     {
         if (slot == SHELL) return GrenadeData.isShell(stack);
-        return slot > SHELL && slot < OUTPUT && GrenadeData.isShard(stack);
+        return slot > SHELL && slot < OUTPUT && GrenadeData.isArrowhead(stack);
     }
 
     private static int slotForSide(EnumFacing side)

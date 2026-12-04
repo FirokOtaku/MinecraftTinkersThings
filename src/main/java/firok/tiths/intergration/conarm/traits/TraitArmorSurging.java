@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.util.Colors;
 import firok.tiths.util.EntityFinders;
 import net.minecraft.entity.Entity;
@@ -34,7 +34,7 @@ public class TraitArmorSurging extends AbstractArmorTrait
         {
             if (!player.isSprinting()) return;
 
-            List<Entity> list = EntityFinders.Nearby(player, Configs.ArmorTraits.range_surging, EntitySelectors.IS_ALIVE);
+            List<Entity> list = EntityFinders.Nearby(player, ArmorTraitConfigs.range_surging, EntitySelectors.IS_ALIVE);
             for (Entity en : list)
             {
                 if (en == null || en instanceof IProjectile) continue;

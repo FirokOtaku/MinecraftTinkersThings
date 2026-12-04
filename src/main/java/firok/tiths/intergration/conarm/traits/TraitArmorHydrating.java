@@ -2,7 +2,7 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
 import com.google.common.collect.ImmutableList;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.common.SoundEvents;
 import firok.tiths.util.ITraitData;
 import firok.tiths.util.TraitExtraData;
@@ -77,11 +77,11 @@ public class TraitArmorHydrating extends AbstractArmorTrait implements ITraitDat
         {
             if (player.isInWater())
             {
-                regen(tool, Configs.ArmorTraits.factor_hydrating_water, 500);
+                regen(tool, ArmorTraitConfigs.factor_hydrating_water, 500);
             }
             else if (world.isRainingAt(player.getPosition()))
             {
-                regen(tool, Configs.ArmorTraits.factor_hydrating_rain, 500);
+                regen(tool, ArmorTraitConfigs.factor_hydrating_rain, 500);
             }
         }
     }

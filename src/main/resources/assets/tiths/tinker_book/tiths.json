@@ -20,6 +20,22 @@
         "data": "craftings/farm_stone_water.json"
     },
     {
+        "type": "text",
+        "data": "craftings/fragmentation_pack.json"
+    },
+    {
+        "type": "tiths_recipe",
+        "data": "craftings/fragmentation_pack_example.json"
+    },
+    {
+        "type": "text",
+        "data": "craftings/grenade.json"
+    },
+    {
+        "type": "tiths_recipe",
+        "data": "craftings/grenade_example.json"
+    },
+    {
         "type": "tiths_item",
         "data": "baubles/baubles1.json"
     },

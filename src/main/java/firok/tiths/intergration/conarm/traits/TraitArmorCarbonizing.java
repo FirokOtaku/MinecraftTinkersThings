@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.common.Items;
 import firok.tiths.util.Actions;
 import net.minecraft.entity.player.EntityPlayer;
@@ -35,7 +35,7 @@ public class TraitArmorCarbonizing extends AbstractArmorTrait
     {
         if (canDealWith(source, true, null, null, null, null))
         {
-            if (!player.world.isRemote && canTrigger(player.world, Configs.ArmorTraits.rate_carbonizing_drop))
+            if (!player.world.isRemote && canTrigger(player.world, ArmorTraitConfigs.rate_carbonizing_drop))
             {
                 Actions.CauseSpawnItem(player, new ItemStack(Items.cinder));
             }

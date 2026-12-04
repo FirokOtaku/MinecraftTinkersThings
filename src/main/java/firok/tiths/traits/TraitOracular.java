@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.SoundEvents;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -33,7 +33,7 @@ public class TraitOracular extends AbstractTrait
             boolean playSound = false;
 
             // 移除目标的增益效果
-            if (Configs.Traits.enable_oracular_remove_target && target.isEntityAlive())
+            if (TraitConfigs.enable_oracular_remove_target && target.isEntityAlive())
             {
                 List<Potion> potion2removing = new ArrayList<>();
                 for (PotionEffect effect : target.getActivePotionEffects())
@@ -52,7 +52,7 @@ public class TraitOracular extends AbstractTrait
             }
 
             // 移除玩家的减益效果
-            if (Configs.Traits.enable_oracular_remove_player)
+            if (TraitConfigs.enable_oracular_remove_player)
             {
                 List<Potion> potion2removing = new ArrayList<>();
                 for (PotionEffect effect : player.getActivePotionEffects())
@@ -72,9 +72,9 @@ public class TraitOracular extends AbstractTrait
 
 
             // 几率回血
-            if (canTrigger(player.world, Configs.Traits.rate_oracular_heal))
+            if (canTrigger(player.world, TraitConfigs.rate_oracular_heal))
             {
-                player.heal((float) Configs.Traits.factor_oracular_heal);
+                player.heal((float) TraitConfigs.factor_oracular_heal);
                 playSound = true;
             }
 

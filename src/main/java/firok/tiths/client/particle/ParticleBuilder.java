@@ -1,5 +1,6 @@
 package firok.tiths.client.particle;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
@@ -83,6 +84,8 @@ public final class ParticleBuilder
     private Entity target;
     private long seed;
     private double length;
+    private double shapeWidth, shapeHeight, endShapeWidth, endShapeHeight;
+    private float endScale;
 
 
     private ParticleBuilder()
@@ -95,6 +98,81 @@ public final class ParticleBuilder
     public static ParticleBuilder create(ParticleType type)
     {
         return create(type.rlMain);
+    }
+
+    /** Creates an open square wave. Radius is the half-width in blocks. */
+    public static ParticleBuilder wave(double radius, double height, int rgb)
+    {
+        return create(ParticleType.WAVE).dimensions(radius, height).clr(rgb);
+    }
+
+    /** Creates a camera-facing ring with a one-block quad at scale 1. */
+    public static ParticleBuilder ring(int rgb)
+    {
+        return create(ParticleType.RING).clr(rgb);
+    }
+
+    /** Creates a camera-facing rectangle whose width and height are in blocks. */
+    public static ParticleBuilder rectangle(double width, double height, int rgb)
+    {
+        return create(ParticleType.RECTANGLE).dimensions(width, height).clr(rgb);
+    }
+
+    public static void spawnGrenadeParticles(Minecraft client, Vec3d center, int shellColor, int[] fragmentColors)
+    {
+        World world = client.world;
+        if (world == null) return;
+
+        wave(0.2, 0.45, shellColor).pos(center).vel(0, 0, 0).fade(shellColor)
+                .endRadius(3.0).endHeight(0).time(9).spawn(world);
+        if (fragmentColors.length == 0) return;
+
+        int setting = client.gameSettings.particleSetting;
+        int count = setting == 0 ? 120 : setting == 1 ? 60 : 20;
+        Random random = world.rand;
+        for (int i = 0; i < count; i++)
+        {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double speed = 0.10 + random.nextDouble() * 0.38;
+            double rise = 0.10 + random.nextDouble() * 0.34;
+            int color = fragmentColors[random.nextInt(fragmentColors.length)];
+            rectangle(1.0 / 16, 1.0 / 16, color).pos(center)
+                    .vel(Math.cos(angle) * speed, rise, Math.sin(angle) * speed)
+                    .fade(color).gravity(true).collide(true).time(12 + random.nextInt(10)).spawn(world);
+        }
+    }
+
+    private ParticleBuilder dimensions(double width, double height)
+    {
+        this.shapeWidth = width;
+        this.shapeHeight = height;
+        return this;
+    }
+
+    public ParticleBuilder endRadius(double radius)
+    {
+        return endWidth(radius);
+    }
+
+    public ParticleBuilder endWidth(double width)
+    {
+        if (!building) throw new IllegalStateException("Not building yet!");
+        this.endShapeWidth = ParticleShape.requireDimension(width, "end width/radius");
+        return this;
+    }
+
+    public ParticleBuilder endHeight(double height)
+    {
+        if (!building) throw new IllegalStateException("Not building yet!");
+        this.endShapeHeight = ParticleShape.requireDimension(height, "end height");
+        return this;
+    }
+
+    public ParticleBuilder endScale(float scale)
+    {
+        if (!building) throw new IllegalStateException("Not building yet!");
+        this.endScale = (float) ParticleShape.requireDimension(scale, "end scale");
+        return this;
     }
 
     /**
@@ -594,9 +672,29 @@ public final class ParticleBuilder
             return;
         }
 
+        boolean hasColour = r >= 0 && g >= 0 && b >= 0;
+        if (particle instanceof ParticleShape)
+        {
+            try
+            {
+                if (!hasColour) throw new IllegalArgumentException("A shape particle requires an initial colour");
+                if (lifetime != -1 && lifetime <= 0) throw new IllegalArgumentException("Lifetime must be positive");
+                ((ParticleShape) particle).setDimensions(shapeWidth, shapeHeight, endShapeWidth, endShapeHeight, scale, endScale);
+            }
+            catch (IllegalArgumentException e)
+            {
+                reset();
+                throw e;
+            }
+        }
+        else
+        {
+            particle.multipleParticleScaleBy(scale);
+        }
+
         // Anything with an if statement here allows default values to be set in particle constructors
         if (!Double.isNaN(vx) && !Double.isNaN(vy) && !Double.isNaN(vz)) particle.setVelocity(vx, vy, vz);
-        if (r >= 0 && g >= 0 && b >= 0) particle.setRBGColorF(r, g, b);
+        if (hasColour) particle.setRBGColorF(r, g, b);
         if (fr >= 0 && fg >= 0 && fb >= 0) particle.setFadeColour(fr, fg, fb);
         if (lifetime >= 0) particle.setMaxAge(lifetime);
         if (radius > 0) particle.setSpin(radius, rpt);
@@ -605,7 +703,6 @@ public final class ParticleBuilder
         if (!Double.isNaN(tvx) && !Double.isNaN(tvy) && !Double.isNaN(tvz)) particle.setTargetVelocity(tvx, tvy, tvz);
         if (length > 0) particle.setLength(length);
 
-        particle.multipleParticleScaleBy(scale);
         particle.setGravity(gravity);
         particle.setShaded(shaded);
         particle.setCollisions(collide);
@@ -658,6 +755,8 @@ public final class ParticleBuilder
         target = null;
         seed = 0;
         length = -1;
+        shapeWidth = shapeHeight = endShapeWidth = endShapeHeight = Double.NaN;
+        endScale = Float.NaN;
     }
 
 }

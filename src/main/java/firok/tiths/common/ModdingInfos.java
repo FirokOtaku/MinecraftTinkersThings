@@ -1,6 +1,7 @@
 package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
+import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.modding.ModdingInfo;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public final class ModdingInfos
 
     private ModdingInfos() {}
 
-    static void clearModdings()
+    public static void clearModdings()
     {
         moddings.clear();
     }
@@ -47,7 +48,7 @@ public final class ModdingInfos
                 break FOR_FIND_EQUALS_INFO;
             }
         }
-        if (!Configs.General.enable_strict_mode) // 禁用严格模式
+        if (!GeneralConfigs.enable_strict_mode) // 禁用严格模式
         {
             if (error != null)
             {
@@ -60,6 +61,4 @@ public final class ModdingInfos
         }
         moddings.add(info);
     }
-
-    ;
 }

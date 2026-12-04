@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.Potions;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
@@ -17,8 +17,8 @@ import static firok.tiths.common.Keys.nameTraitGravitomagnetism;
  * 已有则等级 +1 且持续时间重置; 已达配置层数上限时仅刷新持续时间.
  * </p>
  *
- * @see Configs.Traits#max_level_gravitomagnetism
- * @see Configs.Traits#duration_gravitomagnetism
+ * @see TraitConfigs#max_level_gravitomagnetism
+ * @see TraitConfigs#duration_gravitomagnetism
  * @see firok.tiths.intergration.conarm.traits.TraitArmorGravitomagnetism
  */
 public class TraitGravitomagnetism extends AbstractTrait
@@ -35,8 +35,8 @@ public class TraitGravitomagnetism extends AbstractTrait
     {
         if (target == null || !target.isServerWorld() || !target.isEntityAlive()) return;
 
-        int maxLevel = Math.max(1, Configs.Traits.max_level_gravitomagnetism);
-        int duration = Math.max(1, Configs.Traits.duration_gravitomagnetism) * 20;
+        int maxLevel = Math.max(1, TraitConfigs.max_level_gravitomagnetism);
+        int duration = Math.max(1, TraitConfigs.duration_gravitomagnetism) * 20;
 
         PotionEffect pe = target.getActivePotionEffect(Potions.staggering);
         int amplifier;

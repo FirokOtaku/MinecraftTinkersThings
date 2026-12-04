@@ -1,7 +1,8 @@
 package firok.tiths.gen;
 
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.HeadMaterialStats;
 import slimeknights.tconstruct.library.materials.Material;
@@ -96,7 +97,7 @@ public final class MaterialPoolResolver
         {
             return includeOwnHidden;
         }
-        return Configs.Gameplay.allow_foreign_hidden_materials;
+        return GameplayConfigs.allow_foreign_hidden_materials;
     }
 
     /**

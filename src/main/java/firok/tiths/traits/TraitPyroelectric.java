@@ -13,7 +13,7 @@ import slimeknights.tconstruct.library.traits.AbstractTrait;
 
 import java.util.List;
 
-import static firok.tiths.common.Configs.Traits.factor_pyroelectric_damage;
+import static firok.tiths.common.config.TraitConfigs.factor_pyroelectric_damage;
 import static firok.tiths.common.Keys.colorTraitPyroelectric;
 import static firok.tiths.common.Keys.nameTraitPyroelectric;
 import static firok.tiths.util.Selectors.mobAlive;

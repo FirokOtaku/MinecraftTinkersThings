@@ -1,9 +1,12 @@
 package firok.tiths;
 
 import firok.tiths.common.*;
+import firok.tiths.common.config.ConfigJson;
+import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.gui.Guis;
 import firok.tiths.intergration.conarm.ArmorModifiers;
 import firok.tiths.intergration.conarm.ArmorRegistryHandler;
+import firok.tiths.item.GrenadeItem;
 import firok.tiths.recipe.crystallizer.CrystallizerRecipes;
 import firok.tiths.util.VersionPhase;
 import net.minecraft.client.Minecraft;
@@ -25,21 +28,27 @@ import java.util.Random;
         modid = TinkersThings.MOD_ID,
         name = TinkersThings.MOD_NAME,
         version = TinkersThings.VERSION,
+        guiFactory = "firok.tiths.client.GrenadeConfigGuiFactory",
         dependencies = "required-after:tconstruct@[1.12.2-2.13.0.171,);" +
                 "required-after:mantle@[1.12-1.3.3.55,);" +
                 "required-after:baubles@[1.5.2,);" +
                 "after:conarm@[1.2.5,);" +
-                "after:hammercore@[1.12.2-2.0.6.17,);" +
+                "after:hammercore@[12.2.66,);" +
                 "after:lux@[1.12.2,);" +
                 "required-after:orespawn@[4.1.6.112021,);" +
                 "after:jei;" +
-                "after:waila;"
+                "after:waila;" +
+                // Soft deps for future optional integrations (see doc/integration/)
+                "after:ore_reeds;" +
+                "after:bedrockores;" +
+                "after:oreberries;" +
+                "after:avaritia;"
 )
 public class TinkersThings
 {
     public static final String MOD_ID = "tiths";
     public static final String MOD_NAME = "Tinkers' Things";
-    public static final String VERSION = "1.12.2-0.3.50.0";
+    public static final String VERSION = "1.12.2-0.3.51.0";
     public static final VersionPhase version = VersionPhase.Alpha;
 
     public static final String CONARM_ID = "conarm";
@@ -75,7 +84,7 @@ public class TinkersThings
 
     public static boolean enableConarm()
     {
-        return hasConarm && Configs.General.enable_conarm;
+        return hasConarm && GeneralConfigs.enable_conarm;
     }
 
     @SideOnly(Side.CLIENT)
@@ -103,14 +112,14 @@ public class TinkersThings
     {
         logger = event.getModLog();
 
-        if (Configs.General.enable_strict_mode)
+        if (GeneralConfigs.enable_strict_mode)
         {
             log("⚠ strict mode enabled");
         }
 
         ConfigJson.setConfigDir(Loader.instance().getConfigDir());
-        if (Configs.General.enable_material_customization) ConfigJson.readMats();
-        if (Configs.General.enable_tool_craft_functions) ConfigJson.readMFs();
+        if (GeneralConfigs.enable_material_customization) ConfigJson.readMats();
+        if (GeneralConfigs.enable_tool_craft_functions) ConfigJson.readMFs();
 
         hasConarm = Loader.isModLoaded(CONARM_ID);
         if (enableConarm())
@@ -126,8 +135,8 @@ public class TinkersThings
         RegistryHandler.registerBlocks(Blocks.class, TinkersThings.MOD_ID);
         RegistryHandler.registerTileEntities();
         RegistryHandler.registerItems(Items.class, Blocks.class, TinkersThings.MOD_ID);
-        slimeknights.tconstruct.library.TinkerRegistry.registerTool(firok.tiths.grenade.GrenadeContent.PACK);
-        slimeknights.tconstruct.library.TinkerRegistry.registerToolCrafting(firok.tiths.grenade.GrenadeContent.PACK);
+        slimeknights.tconstruct.library.TinkerRegistry.registerTool(Items.fragmentationPack);
+        slimeknights.tconstruct.library.TinkerRegistry.registerToolCrafting(Items.fragmentationPack);
         SearedBuildingMaterials.register();
         RegistryHandler.registerEntities();
 //		RegistryHandler.registerVillagers();
@@ -174,10 +183,11 @@ public class TinkersThings
         //  // GameRegistry.registerFuelHandler(new FuelHandler());  Registeres fuels' burn times
 
         NetworkRegistry.INSTANCE.registerGuiHandler(TinkersThings.INSTANCE, Guis.getInstance());
+        firok.tiths.common.tool.GrenadeParticlesMessage.register();
 
         proxy.init();
         ActivatedClayGolemSummoning.registerDispenserBehavior();
-        firok.tiths.grenade.GrenadeItem.registerDispenser();
+        GrenadeItem.registerDispenser();
 
         RegistryHandler.registerMaterialTraits();
         if (enableConarm())
@@ -231,7 +241,7 @@ public class TinkersThings
     {
         Datas.Server.uninit(); // 销毁服务端数据
 
-        if (Configs.General.log_chunk_generation)
+        if (GeneralConfigs.log_chunk_generation)
         {
             WorldGens.closeOutStream();
         }

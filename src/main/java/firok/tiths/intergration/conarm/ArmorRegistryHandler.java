@@ -5,7 +5,7 @@ import c4.conarm.lib.materials.CoreMaterialStats;
 import c4.conarm.lib.materials.PlatesMaterialStats;
 import c4.conarm.lib.materials.TrimMaterialStats;
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.ConfigJson;
+import firok.tiths.common.config.ConfigJson;
 import firok.tiths.common.RegistryHandler;
 import firok.tiths.common.TiCMaterials;
 import firok.tiths.intergration.conarm.util.CompoArmorCore;

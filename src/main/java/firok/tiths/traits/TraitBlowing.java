@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.SoundEvents;
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.Actions;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -26,13 +26,13 @@ public class TraitBlowing extends AbstractTrait
     @Override
     public void onHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, boolean isCritical)
     {
-        if (target instanceof EntityPlayer && !Configs.Traits.enable_blow_player) return;
+        if (target instanceof EntityPlayer && !TraitConfigs.enable_blow_player) return;
 
         World world = target.world;
-        if (!world.isRemote && canTrigger(world, Configs.Traits.rate_blowing))
+        if (!world.isRemote && canTrigger(world, TraitConfigs.rate_blowing))
         {
             String nameTarget = target.getName();
-            for (String blacklist_entity_id : Configs.Traits.blacklist_blowing_entity)
+            for (String blacklist_entity_id : TraitConfigs.blacklist_blowing_entity)
             {
                 if (nameTarget.equals(blacklist_entity_id)) // 实体类型在黑名单里
                     return;

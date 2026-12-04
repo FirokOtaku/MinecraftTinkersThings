@@ -2,7 +2,7 @@ package firok.tiths.modding;
 
 import com.google.gson.JsonObject;
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.GeneralConfigs;
 
 import static firok.tiths.util.InnerActions.getStr;
 import static firok.tiths.util.InnerActions.getStrs;
@@ -45,7 +45,7 @@ public class FunctionFactory
         {
             e.printStackTrace();
             String error = "error to create a modding function";
-            if (Configs.General.enable_strict_mode)
+            if (GeneralConfigs.enable_strict_mode)
             {
                 throw new RuntimeException(error, e);
             }

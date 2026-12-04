@@ -1,6 +1,6 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
@@ -34,11 +34,11 @@ public class TraitLifeInspiring extends AbstractTrait
 
 //			System.out.printf("xp: %d\n"+player.experienceTotal);
 
-            if (percent < Configs.Traits.factor_life_inspiring_low && player.experienceTotal >= 4)
+            if (percent < TraitConfigs.factor_life_inspiring_low && player.experienceTotal >= 4)
             {
                 player.addExperience(-4);
                 player.addPotionEffect(new PotionEffect(MobEffects.REGENERATION, 25,
-                        percent < Configs.Traits.factor_life_inspiring_danger ? 2 : 1));
+                        percent < TraitConfigs.factor_life_inspiring_danger ? 2 : 1));
             }
         }
     }

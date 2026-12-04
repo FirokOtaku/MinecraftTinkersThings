@@ -1,6 +1,7 @@
 package firok.tiths.gen;
 
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
 import net.minecraft.item.EnumRarity;
 
 import javax.annotation.Nullable;
@@ -51,13 +52,13 @@ public enum ToolTier
         switch (this)
         {
             case LOW:
-                return Configs.Gameplay.enable_tier_low;
+                return GameplayConfigs.enable_tier_low;
             case MID:
-                return Configs.Gameplay.enable_tier_mid;
+                return GameplayConfigs.enable_tier_mid;
             case HIGH:
-                return Configs.Gameplay.enable_tier_high;
+                return GameplayConfigs.enable_tier_high;
             case TOP:
-                return Configs.Gameplay.enable_tier_top;
+                return GameplayConfigs.enable_tier_top;
             default:
                 return false;
         }
@@ -69,16 +70,16 @@ public enum ToolTier
         switch (this)
         {
             case LOW:
-                raw = Configs.Gameplay.gen_mode_low;
+                raw = GameplayConfigs.gen_mode_low;
                 break;
             case MID:
-                raw = Configs.Gameplay.gen_mode_mid;
+                raw = GameplayConfigs.gen_mode_mid;
                 break;
             case HIGH:
-                raw = Configs.Gameplay.gen_mode_high;
+                raw = GameplayConfigs.gen_mode_high;
                 break;
             case TOP:
-                raw = Configs.Gameplay.gen_mode_top;
+                raw = GameplayConfigs.gen_mode_top;
                 break;
             default:
                 raw = "default";
@@ -91,13 +92,13 @@ public enum ToolTier
         switch (this)
         {
             case LOW:
-                return Configs.Gameplay.custom_materials_low;
+                return GameplayConfigs.custom_materials_low;
             case MID:
-                return Configs.Gameplay.custom_materials_mid;
+                return GameplayConfigs.custom_materials_mid;
             case HIGH:
-                return Configs.Gameplay.custom_materials_high;
+                return GameplayConfigs.custom_materials_high;
             case TOP:
-                return Configs.Gameplay.custom_materials_top;
+                return GameplayConfigs.custom_materials_top;
             default:
                 return new String[0];
         }
@@ -112,13 +113,13 @@ public enum ToolTier
         switch (this)
         {
             case LOW:
-                return harvestLevel <= Configs.Gameplay.tier_hl_low_max;
+                return harvestLevel <= GameplayConfigs.tier_hl_low_max;
             case MID:
-                return harvestLevel <= Configs.Gameplay.tier_hl_mid_max;
+                return harvestLevel <= GameplayConfigs.tier_hl_mid_max;
             case HIGH:
-                return harvestLevel <= Configs.Gameplay.tier_hl_high_max;
+                return harvestLevel <= GameplayConfigs.tier_hl_high_max;
             case TOP:
-                return harvestLevel >= Configs.Gameplay.tier_hl_top_min;
+                return harvestLevel >= GameplayConfigs.tier_hl_top_min;
             default:
                 return false;
         }

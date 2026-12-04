@@ -5,8 +5,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
 
-import static firok.tiths.common.Configs.Traits.factor_gorgeous_max;
-import static firok.tiths.common.Configs.Traits.factor_gorgeous_min;
+import static firok.tiths.common.config.TraitConfigs.factor_gorgeous_max;
+import static firok.tiths.common.config.TraitConfigs.factor_gorgeous_min;
 import static firok.tiths.common.Keys.colorTraitGorgeous;
 import static firok.tiths.common.Keys.nameTraitGorgeous;
 

@@ -2,7 +2,7 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.common.armor.utils.ArmorHelper;
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -26,7 +26,7 @@ public class TraitArmorMoonPower extends AbstractArmorTrait
     {
         if (checkHealMoon(world))
         {
-            ArmorHelper.healArmor(tool, Configs.Traits.factor_moon_power, player, 0);
+            ArmorHelper.healArmor(tool, TraitConfigs.factor_moon_power, player, 0);
         }
     }
 }

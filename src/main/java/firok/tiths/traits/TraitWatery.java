@@ -1,6 +1,6 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -20,18 +20,18 @@ public class TraitWatery extends AbstractTrait
     @Override
     public void miningSpeed(ItemStack tool, PlayerEvent.BreakSpeed event)
     {
-        event.setNewSpeed(event.getOriginalSpeed() * (float) (event.getEntityPlayer().isInWater() ? Configs.Traits.factor_watery_in : Configs.Traits.factor_watery_out));
+        event.setNewSpeed(event.getOriginalSpeed() * (float) (event.getEntityPlayer().isInWater() ? TraitConfigs.factor_watery_in : TraitConfigs.factor_watery_out));
     }
 
     @Override
     public float damage(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, float newDamage, boolean isCritical)
     {
-        return (float) (player.isInWater() ? newDamage * Configs.Traits.factor_watery_in : newDamage * Configs.Traits.factor_watery_out);
+        return (float) (player.isInWater() ? newDamage * TraitConfigs.factor_watery_in : newDamage * TraitConfigs.factor_watery_out);
     }
 
     @Override
     public float knockBack(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, float knockback, float newKnockback, boolean isCritical)
     {
-        return (float) (player.isInWater() ? newKnockback * Configs.Traits.factor_watery_in : newKnockback * Configs.Traits.factor_watery_out);
+        return (float) (player.isInWater() ? newKnockback * TraitConfigs.factor_watery_in : newKnockback * TraitConfigs.factor_watery_out);
     }
 }

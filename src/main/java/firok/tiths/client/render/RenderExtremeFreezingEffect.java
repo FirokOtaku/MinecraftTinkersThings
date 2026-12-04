@@ -1,7 +1,7 @@
 package firok.tiths.client.render;
 
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ClientConfigs;
 import firok.tiths.common.Potions;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLivingBase;
@@ -57,7 +57,7 @@ public final class RenderExtremeFreezingEffect
 
     private static boolean entityShaderEnabled()
     {
-        return Configs.Client.enable_extreme_freezing_entity_shader;
+        return ClientConfigs.enable_extreme_freezing_entity_shader;
     }
 
     /**
@@ -68,7 +68,7 @@ public final class RenderExtremeFreezingEffect
      */
     private static boolean yieldsToInky(EntityLivingBase entity)
     {
-        return Configs.Client.enable_inky_entity_shader && RenderInkyEffect.hasInky(entity);
+        return ClientConfigs.enable_inky_entity_shader && RenderInkyEffect.hasInky(entity);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

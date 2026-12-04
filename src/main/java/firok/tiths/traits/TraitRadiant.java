@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.SoundEvents;
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.Predicates;
 import firok.tiths.util.Selectors;
@@ -76,7 +76,7 @@ public class TraitRadiant extends AbstractTrait
      */
     public static void burn(World world, Entity source)
     {
-        List<Entity> ens = EntityFinders.Nearby(source, Configs.Traits.range_radiant, Selectors.mobAlive);
+        List<Entity> ens = EntityFinders.Nearby(source, TraitConfigs.range_radiant, Selectors.mobAlive);
         if (ens.size() > 0)
             for (Entity en : ens)
             {

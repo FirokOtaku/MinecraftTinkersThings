@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.SoundEvents;
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.Actions;
 import firok.tiths.util.Predicates;
 import net.minecraft.entity.player.EntityPlayer;
@@ -41,7 +41,7 @@ public class TraitCarbonizing extends AbstractTrait
         while (iter.hasNext())
         {
             ItemStack drop = iter.next();
-            if (Predicates.isAnyStone(drop) && canTrigger(rand, Configs.Traits.rate_carbonizing_transform * drop.getCount()))
+            if (Predicates.isAnyStone(drop) && canTrigger(rand, TraitConfigs.rate_carbonizing_transform * drop.getCount()))
             {
                 iter.remove();
                 countCoals += drop.getCount();

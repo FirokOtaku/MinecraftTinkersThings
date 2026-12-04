@@ -2,6 +2,7 @@ package firok.tiths.client;
 
 import firok.tiths.TinkersThings;
 import firok.tiths.common.Items;
+import firok.tiths.common.tool.GrenadeData;
 import firok.tiths.item.ItemLootBag;
 import firok.tiths.item.ItemProfessionSpawnEgg;
 import firok.tiths.item.ItemTraitToken;
@@ -25,9 +26,9 @@ public final class ClientItemColors
     public static void onItemColors(ColorHandlerEvent.Item event)
     {
         event.getItemColors().registerItemColorHandler((stack, tintIndex) -> {
-            slimeknights.tconstruct.library.materials.Material shell = firok.tiths.grenade.GrenadeData.shell(stack);
+            slimeknights.tconstruct.library.materials.Material shell = GrenadeData.shell(stack);
             slimeknights.tconstruct.library.materials.Material material = tintIndex >= 1 && tintIndex <= 4
-                    ? firok.tiths.grenade.GrenadeData.shardAt(stack, tintIndex - 1) : shell;
+                    ? GrenadeData.shardAt(stack, tintIndex - 1) : shell;
             if (material == slimeknights.tconstruct.library.materials.Material.UNKNOWN) material = shell;
             return material == slimeknights.tconstruct.library.materials.Material.UNKNOWN
                     ? 0xFFFFFF : material.materialTextColor & 0xFFFFFF;

@@ -1,6 +1,6 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
@@ -29,7 +29,7 @@ public class TraitPeaceEnergetic extends AbstractTrait
                 canTick(world, 20, 1) && entity instanceof EntityLivingBase)
         {
             EntityLivingBase enlb = (EntityLivingBase) entity;
-            enlb.heal(Configs.Traits.factor_peace_energetic_heal);
+            enlb.heal(TraitConfigs.factor_peace_energetic_heal);
         }
     }
 }

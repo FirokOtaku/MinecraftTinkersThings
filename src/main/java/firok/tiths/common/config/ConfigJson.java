@@ -1,9 +1,10 @@
-package firok.tiths.common;
+package firok.tiths.common.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import firok.tiths.TinkersThings;
+import firok.tiths.common.ModdingInfos;
 import firok.tiths.modding.ModdingFactory;
 import firok.tiths.modding.ModdingInfo;
 import firok.tiths.util.conf.MaterialInfo;
@@ -28,6 +29,7 @@ public final class ConfigJson
     /* ---- 自定义材料属性相关 ---- */
     private static final Map<String, MaterialInfo> mats = new HashMap<>();
     private static File configDir = null;
+
     private ConfigJson() {}
 
     /**

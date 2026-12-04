@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.util.Actions;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
@@ -27,9 +27,9 @@ public class TraitArmorHiding extends AbstractArmorTrait
     @Override
     public float onHurt(ItemStack armor, EntityPlayer player, DamageSource source, float damage, float newDamage, LivingHurtEvent evt)
     {
-        if (!player.world.isRemote && canTrigger(player.world, Configs.ArmorTraits.rate_hiding_hit))
+        if (!player.world.isRemote && canTrigger(player.world, ArmorTraitConfigs.rate_hiding_hit))
         {
-            Actions.CauseAccumEffect(player, new PotionEffect(MobEffects.INVISIBILITY, Configs.ArmorTraits.factor_hiding_hit, 0));
+            Actions.CauseAccumEffect(player, new PotionEffect(MobEffects.INVISIBILITY, ArmorTraitConfigs.factor_hiding_hit, 0));
         }
         return newDamage;
     }

@@ -9,6 +9,8 @@ import firok.tiths.common.Blocks;
 import firok.tiths.common.Fluids;
 import firok.tiths.common.Items;
 import firok.tiths.common.Potions;
+import firok.tiths.entity.projectile.GrenadeProjectile;
+import firok.tiths.item.FragmentationPackItem;
 import firok.tiths.item.ItemLootBag;
 import firok.tiths.item.ItemProfessionSpawnEgg;
 import firok.tiths.item.ItemTraitToken;
@@ -156,18 +158,18 @@ public class ClientRenderRegistry
 
         RenderingRegistry.registerEntityRenderingHandler(EntityActivatedClayGolem.class, RenderActivatedClayGolem::new);
 
-        RenderingRegistry.registerEntityRenderingHandler(firok.tiths.grenade.GrenadeProjectile.class, manager ->
-                new net.minecraft.client.renderer.entity.RenderSnowball<firok.tiths.grenade.GrenadeProjectile>(
+        RenderingRegistry.registerEntityRenderingHandler(GrenadeProjectile.class, manager ->
+                new net.minecraft.client.renderer.entity.RenderSnowball<GrenadeProjectile>(
                         manager, Items.grenade, Minecraft.getMinecraft().getRenderItem())
                 {
                     @Override
-                    public ItemStack getStackToRender(firok.tiths.grenade.GrenadeProjectile entity)
+                    public ItemStack getStackToRender(GrenadeProjectile entity)
                     {
                         return entity.getVisualStack();
                     }
                 });
 
-        firok.tiths.grenade.FragmentationPackItem.registerClientGui(firok.tiths.grenade.GrenadeContent.PACK);
+        FragmentationPackItem.registerClientGui(Items.fragmentationPack);
         registerFluidBallModels();
 
         for (Field field : Items.class.getDeclaredFields())

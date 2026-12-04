@@ -1,7 +1,7 @@
 package firok.tiths.client.render.tile;
 
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.GameplayConfigs;
 import firok.tiths.tile.TEPalantir;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -202,8 +202,8 @@ public class TESRPalantir extends TileEntitySpecialRenderer<TEPalantir>
         BlockPos target = te.getTargetPos();
         if (target == null) return;
 
-        int horiz = Math.max(0, Configs.Gameplay.palantir_range_horizontal);
-        int vert = Math.max(0, Configs.Gameplay.palantir_range_vertical);
+        int horiz = Math.max(0, GameplayConfigs.palantir_range_horizontal);
+        int vert = Math.max(0, GameplayConfigs.palantir_range_vertical);
 
         boolean sameDim = world.provider.getDimension() == te.getTargetDim();
         boolean loaded = sameDim && world.isBlockLoaded(target)

@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.Potions;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
@@ -17,7 +17,7 @@ import static firok.tiths.common.Keys.nameTraitHotMeltMaterial;
  * 击中着火的敌人时额外消耗 2 点耐久并给予热熔胶状态效果.
  * </p>
  *
- * @see Configs.Traits#duration_hot_melt_material
+ * @see TraitConfigs#duration_hot_melt_material
  */
 public class TraitHotMeltMaterial extends AbstractTrait
 {
@@ -33,7 +33,7 @@ public class TraitHotMeltMaterial extends AbstractTrait
         if (!target.isBurning()) return;
 
         ToolHelper.damageTool(tool, 2, player);
-        int duration = Math.max(1, Configs.Traits.duration_hot_melt_material) * 20;
+        int duration = Math.max(1, TraitConfigs.duration_hot_melt_material) * 20;
         target.addPotionEffect(new PotionEffect(Potions.hot_glued, duration, 0));
     }
 }

@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.Potions;
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.Selectors;
 import net.minecraft.enchantment.Enchantment;
@@ -38,7 +38,7 @@ public class TraitExtremeFreezing extends AbstractTrait
 
     public static void freeze(Entity center)
     {
-        List<Entity> ens = EntityFinders.Nearby(center, Configs.Traits.range_extreme_freezing, Selectors.mobAlive);
+        List<Entity> ens = EntityFinders.Nearby(center, TraitConfigs.range_extreme_freezing, Selectors.mobAlive);
         if (ens.size() > 0)
             for (Entity en : ens)
             {

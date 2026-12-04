@@ -1,5 +1,7 @@
 package firok.tiths.potion;
 
+import firok.tiths.common.event.Events;
+
 import static firok.tiths.common.Keys.colorPotionStaggering;
 
 /**
@@ -10,7 +12,7 @@ import static firok.tiths.common.Keys.colorPotionStaggering;
  * 摔落伤害 ×2, 并降低一层本效果等级.
  * </p>
  *
- * @see firok.tiths.common.Events#onStaggeringFall
+ * @see Events#onStaggeringFall
  */
 public class PotionStaggering extends BasePotion
 {

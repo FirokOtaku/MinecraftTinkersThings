@@ -2,6 +2,13 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.51.0 _2026-12-03 22:00_
+
+* added new fragmentation pack tinker equipment and related grenade item
+* added more particle types
+* rearranged some code modules
+* added some mods as dependencies
+
 ## 0.3.50.0 _2026-12-01 16:00_
 
 * added a creative mode inventory tab

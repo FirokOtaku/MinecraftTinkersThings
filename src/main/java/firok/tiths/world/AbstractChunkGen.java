@@ -1,6 +1,6 @@
 package firok.tiths.world;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.GeneralConfigs;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
@@ -67,7 +67,7 @@ public abstract class AbstractChunkGen
      */
     static IBlockState getState(World world, BlockPos pos, int chunkVX, int chunkVZ)
     {
-        return Configs.General.block_cross_chunk_generation && crossChunk(pos, chunkVX, chunkVZ) ?
+        return GeneralConfigs.block_cross_chunk_generation && crossChunk(pos, chunkVX, chunkVZ) ?
                 Blocks.AIR.getDefaultState() :
                 world.getBlockState(pos);
     }
@@ -82,7 +82,7 @@ public abstract class AbstractChunkGen
 
     static void setState(World world, BlockPos pos, IBlockState state, int flag, int chunkVX, int chunkVZ)
     {
-        if (!Configs.General.block_cross_chunk_generation || !crossChunk(pos, chunkVX, chunkVZ))
+        if (!GeneralConfigs.block_cross_chunk_generation || !crossChunk(pos, chunkVX, chunkVZ))
         {
             world.setBlockState(pos, state, flag);
         }

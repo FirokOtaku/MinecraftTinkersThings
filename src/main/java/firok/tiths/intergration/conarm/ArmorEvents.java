@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm;
 
 import c4.conarm.lib.capabilities.ArmorAbilityHandler;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.intergration.conarm.traits.TraitArmorWidening;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.InnerActions;
@@ -68,7 +68,7 @@ public class ArmorEvents
             if (canDealWith(source, true, null, null, null, null))
             {
                 float rate = (float) (player.motionX * player.motionX + player.motionY * player.motionY + player.motionZ * player.motionZ > 0 ?
-                        Configs.ArmorTraits.rate_smooth_moving : Configs.ArmorTraits.rate_smooth_standing);
+                        ArmorTraitConfigs.rate_smooth_moving : ArmorTraitConfigs.rate_smooth_standing);
                 if (canTrigger(player.world, rate))
                 {
                     event.setAmount(0);

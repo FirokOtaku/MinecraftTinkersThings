@@ -1,7 +1,8 @@
-package firok.tiths.grenade;
+package firok.tiths.item;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import firok.tiths.common.tool.GrenadeData;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -53,7 +54,6 @@ public final class FragmentationPackItem extends ToolCore
         TinkerRegistryClient.addToolBuilding(info);
     }
 
-    /** The station's sparse-grid adapter calls the same constructor as the processor. */
     @Override
     public ItemStack buildItemFromStacks(NonNullList<ItemStack> inputs)
     {
@@ -68,21 +68,11 @@ public final class FragmentationPackItem extends ToolCore
     @Override
     public ItemStack buildItem(List<Material> materials)
     {
-        if (materials.size() != 5 || !isHead(materials.get(0))) return ItemStack.EMPTY;
-        NonNullList<ItemStack> shards = NonNullList.withSize(4, ItemStack.EMPTY);
-        for (int i = 1; i < materials.size(); i++)
-        {
-            Material material = materials.get(i);
-            if (material == Material.UNKNOWN) continue;
-            if (!isHead(material)) return ItemStack.EMPTY;
-            shards.set(i - 1, TinkerTools.shard.getItemstackWithMaterial(material));
-        }
-        return GrenadeData.buildPack(TinkerTools.largePlate.getItemstackWithMaterial(materials.get(0)), shards);
-    }
-
-    ItemStack buildWithCorners(List<Material> materials)
-    {
-        return super.buildItem(materials);
+        if (materials.size() != 5 || !materials.stream().allMatch(FragmentationPackItem::isHead))
+            return ItemStack.EMPTY;
+        ItemStack pack = super.buildItem(materials);
+        if (!pack.isEmpty()) GrenadeData.setPackMaterials(pack, materials);
+        return pack;
     }
 
     @Override
@@ -99,6 +89,45 @@ public final class FragmentationPackItem extends ToolCore
             occupied = true;
         }
         return occupied;
+    }
+
+    @Override
+    public String getItemStackDisplayName(ItemStack stack)
+    {
+        Material shell = GrenadeData.shell(stack);
+        return isHead(shell) ? getLocalizedToolName(shell) : getLocalizedToolName();
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, @javax.annotation.Nullable World world, List<String> tooltip,
+                               net.minecraft.client.util.ITooltipFlag flag)
+    {
+        if (slimeknights.tconstruct.library.Util.isShiftKeyDown() || slimeknights.tconstruct.library.Util.isCtrlKeyDown())
+        {
+            super.addInformation(stack, world, tooltip, flag);
+            return;
+        }
+        getTooltip(stack, tooltip);
+        tooltip.add("");
+        tooltip.add(slimeknights.tconstruct.library.Util.translate("tooltip.tool.holdShift"));
+        tooltip.add(slimeknights.tconstruct.library.Util.translate("tooltip.tool.holdCtrl"));
+        tooltip.add(attackTooltip(stack));
+    }
+
+    private static String attackTooltip(ItemStack stack)
+    {
+        return HeadMaterialStats.formatAttack((float) GrenadeData.shardAttack(stack));
+    }
+
+    @Override
+    public List<String> getInformation(ItemStack stack, boolean detailed)
+    {
+        slimeknights.tconstruct.library.utils.TooltipBuilder tooltip =
+                new slimeknights.tconstruct.library.utils.TooltipBuilder(stack).addDurability(!detailed)
+                        .add(attackTooltip(stack));
+        if (detailed) tooltip.addModifierInfo();
+        return tooltip.getTooltip();
     }
 
     @Override
@@ -213,7 +242,7 @@ public final class FragmentationPackItem extends ToolCore
 
         private slimeknights.tconstruct.library.tools.IToolPart part()
         {
-            return corner ? TinkerTools.shard : TinkerTools.largePlate;
+            return corner ? TinkerTools.arrowHead : TinkerTools.largePlate;
         }
 
         @Override

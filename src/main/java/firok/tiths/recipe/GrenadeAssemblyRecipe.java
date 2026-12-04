@@ -1,5 +1,6 @@
-package firok.tiths.grenade;
+package firok.tiths.recipe;
 
+import firok.tiths.common.tool.GrenadeData;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;

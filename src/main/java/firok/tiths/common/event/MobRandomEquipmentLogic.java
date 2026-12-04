@@ -1,7 +1,9 @@
-package firok.tiths.gen;
+package firok.tiths.common.event;
 
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+
+import firok.tiths.common.config.GameplayConfigs;
+import firok.tiths.gen.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
@@ -37,7 +39,7 @@ import static firok.tiths.util.Predicates.canTrigger;
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = TinkersThings.MOD_ID)
-public final class MobRandomEquipment
+public final class MobRandomEquipmentLogic
 {
     /** 永久标记: 已对该实体执行过一次随机装备判定 (随实体 NBT / ForgeData 持久化). */
     private static final String NBT_ROLLED = "tiths_mob_gear_rolled";
@@ -51,7 +53,7 @@ public final class MobRandomEquipment
     private static String[] cachedEntitySource;
     private static Set<String> cachedEntityIds = Collections.emptySet();
 
-    private MobRandomEquipment() {}
+    private MobRandomEquipmentLogic() {}
 
     /**
      * 自然刷新 / 刷怪笼等会走 SpecialSpawn; 在原版 onInitialSpawn 之前打上 pending.
@@ -106,10 +108,10 @@ public final class MobRandomEquipment
 
         Random random = world.rand;
         tryEquipMainhand(living, random);
-        tryEquipArmor(living, EntityEquipmentSlot.HEAD, Configs.Gameplay.mob_random_equip_armor_chance_helmet, random);
-        tryEquipArmor(living, EntityEquipmentSlot.CHEST, Configs.Gameplay.mob_random_equip_armor_chance_chest, random);
-        tryEquipArmor(living, EntityEquipmentSlot.LEGS, Configs.Gameplay.mob_random_equip_armor_chance_legs, random);
-        tryEquipArmor(living, EntityEquipmentSlot.FEET, Configs.Gameplay.mob_random_equip_armor_chance_boots, random);
+        tryEquipArmor(living, EntityEquipmentSlot.HEAD, GameplayConfigs.mob_random_equip_armor_chance_helmet, random);
+        tryEquipArmor(living, EntityEquipmentSlot.CHEST, GameplayConfigs.mob_random_equip_armor_chance_chest, random);
+        tryEquipArmor(living, EntityEquipmentSlot.LEGS, GameplayConfigs.mob_random_equip_armor_chance_legs, random);
+        tryEquipArmor(living, EntityEquipmentSlot.FEET, GameplayConfigs.mob_random_equip_armor_chance_boots, random);
     }
 
     private static void tryEquipMainhand(EntityLiving living, Random random)
@@ -120,7 +122,7 @@ public final class MobRandomEquipment
         if (stack.isEmpty()) return;
 
         living.setItemStackToSlot(EntityEquipmentSlot.MAINHAND, stack);
-        living.setDropChance(EntityEquipmentSlot.MAINHAND, (float) Configs.Gameplay.mob_random_equip_drop_chance_hand);
+        living.setDropChance(EntityEquipmentSlot.MAINHAND, (float) GameplayConfigs.mob_random_equip_drop_chance_hand);
     }
 
     private static void tryEquipArmor(EntityLiving living, EntityEquipmentSlot slot, double slotChance, Random random)
@@ -133,7 +135,7 @@ public final class MobRandomEquipment
         if (stack.isEmpty()) return;
 
         living.setItemStackToSlot(slot, stack);
-        living.setDropChance(slot, (float) Configs.Gameplay.mob_random_equip_drop_chance_armor);
+        living.setDropChance(slot, (float) GameplayConfigs.mob_random_equip_drop_chance_armor);
     }
 
     private static ItemStack rollAndGenerateHand(Random random)
@@ -177,14 +179,14 @@ public final class MobRandomEquipment
         switch (tier)
         {
             case TOP:
-                return Configs.Gameplay.mob_random_equip_tier_chance_top;
+                return GameplayConfigs.mob_random_equip_tier_chance_top;
             case HIGH:
-                return Configs.Gameplay.mob_random_equip_tier_chance_high;
+                return GameplayConfigs.mob_random_equip_tier_chance_high;
             case MID:
-                return Configs.Gameplay.mob_random_equip_tier_chance_mid;
+                return GameplayConfigs.mob_random_equip_tier_chance_mid;
             case LOW:
             default:
-                return Configs.Gameplay.mob_random_equip_tier_chance_low;
+                return GameplayConfigs.mob_random_equip_tier_chance_low;
         }
     }
 
@@ -203,7 +205,7 @@ public final class MobRandomEquipment
 
     private static Set<String> allowedEntityIds()
     {
-        String[] source = Configs.Gameplay.mob_random_equip_entities;
+        String[] source = GameplayConfigs.mob_random_equip_entities;
         if (source != cachedEntitySource)
         {
             cachedEntitySource = source;

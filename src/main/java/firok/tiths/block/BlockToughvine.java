@@ -1,7 +1,6 @@
 package firok.tiths.block;
 
-import firok.tiths.common.Configs;
-import firok.tiths.util.Predicates;
+import firok.tiths.common.config.GameplayConfigs;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -67,7 +66,7 @@ public class BlockToughvine extends Block
     {
         if (world.isRemote || canTrigger(world.rand, 0.35f)) return;
 
-        int maxHeight = Configs.Gameplay.toughvine_max_height;
+        int maxHeight = GameplayConfigs.toughvine_max_height;
         int height = 1;
         BlockPos bottom = pos;
         BlockPos top = pos;

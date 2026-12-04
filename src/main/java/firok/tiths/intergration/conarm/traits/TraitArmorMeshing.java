@@ -2,7 +2,7 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
 import firok.tiths.TinkersThings;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.util.Actions;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -32,7 +32,7 @@ public class TraitArmorMeshing extends AbstractArmorTrait
     @Override
     public void onArmorTick(ItemStack tool, World world, EntityPlayer player)
     {
-        if (!world.isRemote && player.isInWater() && canTick(world, 80, 0) && canTrigger(world, Configs.ArmorTraits.rate_meshing))
+        if (!world.isRemote && player.isInWater() && canTick(world, 80, 0) && canTrigger(world, ArmorTraitConfigs.rate_meshing))
         {
             try
             {
@@ -47,7 +47,7 @@ public class TraitArmorMeshing extends AbstractArmorTrait
                     Actions.CauseSpawnItem(player, itemstack);
                 }
 
-                ToolHelper.damageTool(tool, result.size() * Configs.ArmorTraits.factor_meshing, player);
+                ToolHelper.damageTool(tool, result.size() * ArmorTraitConfigs.factor_meshing, player);
             }
             catch (Exception e)
             {

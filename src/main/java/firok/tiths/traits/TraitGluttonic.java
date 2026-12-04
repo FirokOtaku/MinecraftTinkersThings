@@ -1,6 +1,6 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
@@ -36,7 +36,7 @@ public class TraitGluttonic extends AbstractTrait
 //				float saturationLevel=stats.getSaturationLevel();
 
                 // 增加饱食度
-                stats.setFoodLevel(foodLevel + Configs.Traits.factor_gluttonic_food);
+                stats.setFoodLevel(foodLevel + TraitConfigs.factor_gluttonic_food);
 //				stats.setFoodSaturationLevel(saturationLevel + Configs.Traits.factor_gluttonic_food);
             }
         }

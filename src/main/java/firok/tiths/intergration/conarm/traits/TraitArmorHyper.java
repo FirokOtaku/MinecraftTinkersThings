@@ -1,7 +1,7 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.common.Potions;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.Selectors;
@@ -30,7 +30,7 @@ public class TraitArmorHyper extends AbstractArmorTrait
     {
         if (!world.isRemote && canTick(world, 60, 4))
         {
-            int size = EntityFinders.Nearby(player, Configs.ArmorTraits.range_hyper, Selectors.mobAlive).size();
+            int size = EntityFinders.Nearby(player, ArmorTraitConfigs.range_hyper, Selectors.mobAlive).size();
             int level = MathHelper.log2DeBruijn(size) - 1;
             if (level >= 0)
             {

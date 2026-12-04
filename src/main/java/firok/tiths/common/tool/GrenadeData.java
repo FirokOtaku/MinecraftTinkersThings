@@ -1,5 +1,7 @@
-package firok.tiths.grenade;
+package firok.tiths.common.tool;
 
+import firok.tiths.common.Items;
+import firok.tiths.common.config.GrenadeConfig;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.MathHelper;
@@ -11,7 +13,11 @@ import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.materials.MaterialTypes;
 import slimeknights.tconstruct.library.traits.ITrait;
 import slimeknights.tconstruct.library.utils.TagUtil;
-import slimeknights.tconstruct.library.utils.ToolHelper;
+import slimeknights.tconstruct.library.utils.TooltipBuilder;
+import slimeknights.tconstruct.library.Util;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 import slimeknights.tconstruct.tools.TinkerTools;
 
 import java.util.ArrayList;
@@ -42,14 +48,20 @@ public final class GrenadeData
                 && head(TinkerTools.shard.getMaterial(stack)) != null;
     }
 
+    public static boolean isArrowhead(ItemStack stack)
+    {
+        return !stack.isEmpty() && stack.getItem() == TinkerTools.arrowHead
+                && head(TinkerTools.arrowHead.getMaterial(stack)) != null;
+    }
+
     public static boolean isPack(ItemStack stack)
     {
-        return !stack.isEmpty() && stack.getItem() == GrenadeContent.PACK && validMaterials(stack);
+        return !stack.isEmpty() && stack.getItem() == Items.fragmentationPack && validMaterials(stack);
     }
 
     public static boolean isGrenade(ItemStack stack)
     {
-        if (stack.isEmpty() || stack.getItem() != GrenadeContent.GRENADE || !validMaterials(stack)) return false;
+        if (stack.isEmpty() || stack.getItem() != Items.grenade || !validMaterials(stack)) return false;
         NBTTagCompound data = data(stack);
         return data.getInteger(CAPACITY) > 0 && data.getInteger(POWDER) >= 1 && data.getInteger(POWDER) <= 5
                 && data.getInteger(STRING) >= 1 && data.getInteger(STRING) <= 3;
@@ -71,34 +83,29 @@ public final class GrenadeData
     public static ItemStack buildPack(ItemStack shellStack, List<ItemStack> corners)
     {
         if (!isShell(shellStack) || corners.size() != 4) return ItemStack.EMPTY;
-        Material shell = TinkerTools.largePlate.getMaterial(shellStack);
         List<Material> materials = new ArrayList<>(5);
-        materials.add(shell);
-        NBTTagCompound data = new NBTTagCompound();
-        data.setString(SHELL, shell.getIdentifier());
-        for (int corner = 0; corner < corners.size(); corner++)
+        materials.add(TinkerTools.largePlate.getMaterial(shellStack));
+        for (ItemStack arrowhead : corners)
         {
-            ItemStack shardStack = corners.get(corner);
-            if (shardStack.isEmpty())
-            {
-                materials.add(Material.UNKNOWN);
-                continue;
-            }
-            if (!isShard(shardStack)) return ItemStack.EMPTY;
-            Material shard = TinkerTools.shard.getMaterial(shardStack);
-            materials.add(shard);
-            data.setString(CORNER + corner, shard.getIdentifier());
+            if (!isArrowhead(arrowhead)) return ItemStack.EMPTY;
+            materials.add(TinkerTools.arrowHead.getMaterial(arrowhead));
         }
-        if (materials.subList(1, 5).stream().allMatch(material -> material == Material.UNKNOWN)) return ItemStack.EMPTY;
-        ItemStack pack = GrenadeContent.PACK.buildWithCorners(materials);
-        if (!pack.isEmpty()) TagUtil.getTagSafe(pack).setTag(DATA, data);
-        return pack;
+        return Items.fragmentationPack.buildItem(materials);
+    }
+
+    public static void setPackMaterials(ItemStack pack, List<Material> materials)
+    {
+        NBTTagCompound data = new NBTTagCompound();
+        data.setString(SHELL, materials.get(0).getIdentifier());
+        for (int corner = 0; corner < 4; corner++)
+            data.setString(CORNER + corner, materials.get(corner + 1).getIdentifier());
+        TagUtil.getTagSafe(pack).setTag(DATA, data);
     }
 
     public static ItemStack createGrenade(ItemStack pack, int powder, int string)
     {
         if (!isPack(pack) || powder < 1 || powder > 5 || string < 1 || string > 3) return ItemStack.EMPTY;
-        ItemStack stack = new ItemStack(GrenadeContent.GRENADE);
+        ItemStack stack = new ItemStack(Items.grenade);
         stack.setTagCompound(TagUtil.getTagSafe(pack).copy());
         NBTTagCompound data = data(stack);
         int durability = hiddenDurability(stack);
@@ -227,11 +234,27 @@ public final class GrenadeData
 
     public static float damage(ItemStack stack)
     {
-        double attack = 0;
-        for (Material shard : shards(stack)) attack += head(shard).attack;
         double base = data(stack).getInteger(POWDER) * GrenadeConfig.powderDamage;
-        double damage = base + attack * GrenadeConfig.shardDamage;
+        double damage = base + shardAttack(stack) * GrenadeConfig.shardDamage;
         return (float) MathHelper.clamp(Double.isFinite(damage) ? damage : base, 0, 10000);
+    }
+
+    public static double shardAttack(ItemStack stack)
+    {
+        double attack = 0;
+        for (Material shard : shards(stack))
+        {
+            HeadMaterialStats stats = head(shard);
+            if (stats != null) attack += stats.attack;
+        }
+        return attack;
+    }
+
+    public static int harvestLevel(ItemStack stack)
+    {
+        int level = head(shell(stack)).harvestLevel;
+        for (Material shard : shards(stack)) level = Math.max(level, head(shard).harvestLevel);
+        return level;
     }
 
     public static boolean soft(ItemStack stack)
@@ -250,21 +273,73 @@ public final class GrenadeData
         return false;
     }
 
-    public static void addTooltip(ItemStack stack, List<String> tooltip)
+    public static List<String> repairInformation(ItemStack stack)
+    {
+        List<String> lines = new ArrayList<>();
+        if (!isGrenade(stack)) return lines;
+        lines.add(text("rounds", remaining(stack), capacity(stack)));
+        if (remaining(stack) < capacity(stack))
+            shardCounts(stack).forEach((material, count) -> lines.add(text("shard", material.getLocalizedNameColored(), count)));
+        return lines;
+    }
+
+    public static Map<Material, Integer> shardCounts(ItemStack stack)
+    {
+        Map<Material, Integer> counts = new LinkedHashMap<>();
+        for (Material shard : shards(stack)) counts.merge(shard, 1, Integer::sum);
+        return counts;
+    }
+
+    @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+    public static void addTooltip(ItemStack stack, List<String> tooltip, boolean shift, boolean ctrl)
     {
         if (!isGrenade(stack)) return;
-        tooltip.add(text("shell", shell(stack).getLocalizedNameColored()));
-        List<String> materials = new ArrayList<>();
-        for (Material shard : shards(stack)) materials.add(shard.getLocalizedNameColored());
-        tooltip.add(text("shards", String.join(", ", materials)));
-        tooltip.add(text("rounds", remaining(stack), capacity(stack)));
-        tooltip.add(text("weight", decimal(weight(stack))));
+        if (!shift && ctrl)
+        {
+            Material shell = shell(stack);
+            tooltip.add(text("shell", shell.getLocalizedNameColored()));
+            tooltip.addAll(head(shell).getLocalizedInfo());
+            FletchingMaterialStats fletching = shell.getStats(MaterialTypes.FLETCHING);
+            if (fletching != null) tooltip.addAll(fletching.getLocalizedInfo());
+
+            for (Map.Entry<Material, Integer> entry : shardCounts(stack).entrySet())
+            {
+                tooltip.add("");
+                tooltip.add(text("shard", entry.getKey().getLocalizedNameColored(), entry.getValue()));
+                tooltip.addAll(head(entry.getKey()).getLocalizedInfo());
+            }
+            return;
+        }
+
+        double damage = damage(stack);
+        tooltip.add(text("power", decimal(damage)));
         tooltip.add(text("speed", decimal(speed(stack))));
+        if (!shift)
+        {
+            TooltipBuilder.addModifierTooltips(stack, tooltip);
+            tooltip.add("");
+            tooltip.add(Util.translate("tooltip.tool.holdShift"));
+            tooltip.add(Util.translate("tooltip.tool.holdCtrl"));
+            return;
+        }
+
+        tooltip.add(text("rounds", remaining(stack), capacity(stack)));
+        tooltip.add(text("durability", effectiveDurability(stack), hiddenDurability(stack)));
+        tooltip.add(text("weight", decimal(weight(stack))));
         tooltip.add(text("accuracy", decimal(accuracy(stack) * 100)));
+        tooltip.add(text("range_multiplier", decimal(range(stack))));
+        tooltip.add(text("fuse", fuse(stack)));
         tooltip.add(text("cooldown", cooldown(stack)));
-        List<String> traits = new ArrayList<>();
-        for (ITrait trait : ToolHelper.getTraits(stack)) traits.add(trait.getLocalizedName());
-        if (!traits.isEmpty()) tooltip.add(text("traits", String.join(", ", traits)));
+        tooltip.add(text("ingredients", data(stack).getInteger(POWDER), data(stack).getInteger(STRING)));
+        double scale = GrenadeExplosion.effectScale(damage);
+        tooltip.add(text("blast_entities", decimal(GrenadeConfig.entityReach * scale)));
+        if (soft(stack)) tooltip.add(text("soft"));
+        else
+        {
+            tooltip.add(text("blast_blocks", decimal(GrenadeConfig.blockReach * scale)));
+            tooltip.add(text("penetration", decimal(GrenadeConfig.blockPenetration * scale)));
+            tooltip.add(HeadMaterialStats.formatHarvestLevel(harvestLevel(stack)));
+        }
     }
 
     private static String text(String key, Object... arguments)

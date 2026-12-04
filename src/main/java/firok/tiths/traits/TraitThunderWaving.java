@@ -1,7 +1,7 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.DamageSources;
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.EntityFinders;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -39,7 +39,7 @@ public class TraitThunderWaving extends AbstractTrait
                 target.attackEntityFrom(DamageSources.Thundering(player), 4.5f);
             }
 
-            if (canTrigger(world, Configs.Traits.rate_thunder_waving))
+            if (canTrigger(world, TraitConfigs.rate_thunder_waving))
             {
                 if (!world.isRemote)
                 {
@@ -58,7 +58,7 @@ public class TraitThunderWaving extends AbstractTrait
                     en.addVelocity(vx, 0.1f, vz);
 
                     en.hurtResistantTime = 0;
-                    en.attackEntityFrom(DamageSources.Thundering(player), (float) Configs.Traits.factor_thunder_waving_damage);
+                    en.attackEntityFrom(DamageSources.Thundering(player), (float) TraitConfigs.factor_thunder_waving_damage);
                 }
             }
         }

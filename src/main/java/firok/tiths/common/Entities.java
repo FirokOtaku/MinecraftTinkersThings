@@ -2,6 +2,7 @@ package firok.tiths.common;
 
 import firok.tiths.entity.EntityActivatedClayGolem;
 import firok.tiths.entity.item.EntityItemSoul;
+import firok.tiths.entity.projectile.GrenadeProjectile;
 import firok.tiths.entity.projectile.ProjectileDashingStar;
 import firok.tiths.entity.projectile.ProjectileLightBall;
 import firok.tiths.entity.special.EnderBeacon;
@@ -35,8 +36,8 @@ public final class Entities
     @RegEntity(network = 401, tracker = 80)
     public static EntityActivatedClayGolem activated_clay_golem;
 
-    @RegEntity(network = 402, tracker = 80, updateFrequency = 1)
-    public static firok.tiths.grenade.GrenadeProjectile grenade_projectile;
+    @RegEntity(network = 402, tracker = 128, updateFrequency = 1)
+    public static GrenadeProjectile grenade_projectile;
 
     private Entities() {}
 }

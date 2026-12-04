@@ -1,7 +1,7 @@
 package firok.tiths.util;
 
-import firok.tiths.common.Configs;
 import firok.tiths.common.Potions;
+import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.entity.ai.EntityAIAvoidEntityFear;
 import firok.tiths.entity.projectile.ProjectileDashingStar;
 import firok.tiths.tile.logic.TEEnderInterferedBlock;
@@ -757,7 +757,7 @@ public final class Actions
      */
     public static int getLight(World world, BlockPos pos)
     {
-        if (Configs.General.enable_single_thread_optimization)
+        if (GeneralConfigs.enable_single_thread_optimization)
         {
             if (world == _get_light_world && _get_light_pos_x == pos.getX() && _get_light_pos_y == pos.getY() && _get_light_pos_z == pos.getZ())
             {

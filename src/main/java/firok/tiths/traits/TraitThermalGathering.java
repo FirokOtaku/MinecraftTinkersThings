@@ -1,6 +1,6 @@
 package firok.tiths.traits;
 
-import firok.tiths.common.Configs;
+import firok.tiths.common.config.GeneralConfigs;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -86,7 +86,7 @@ public class TraitThermalGathering extends AbstractTrait
     {
         World world = entity.world;
 
-        if (Configs.General.enable_single_thread_optimization)
+        if (GeneralConfigs.enable_single_thread_optimization)
         {
             long timeNow = world.getTotalWorldTime();
             if (entity != _entity || timeNow != _tickTime)
