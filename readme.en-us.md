@@ -12,7 +12,7 @@ An addon of Tinkers' Construct.
   [link](doc/doc_customize_materials.en-us.md)
 * How to customize world generations:
   [link](doc/doc_world_generations.en-us.md)
-* (For dev) Some information and guidelines about mod integration:
+* (Document archives for dev) Some information and guidelines about mod integration:
   [link](doc/integration/readme.en-us.md)
 
 > All world generations depend on **MMD Ore Spawn** after 0.3.25.0.

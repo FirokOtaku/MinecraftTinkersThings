@@ -12,7 +12,7 @@
   [链接](doc/doc_customize_materials.zh-hans.md)
 * 如何自定义世界生成:
   [链接](doc/doc_world_generations.zh-hans.md)
-* (面向开发者) 一些联动内容的记录和操作指引:
+* (面向开发者的文档存档) 一些联动内容的记录和操作指引:
   [链接](doc/integration/readme.zh-hans.md)
 
 > 0.3.25.0版本之后的世界生成功能基于**MMD Ore Spawn**,
