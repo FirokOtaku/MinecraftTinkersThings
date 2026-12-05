@@ -124,7 +124,7 @@ public final class ParticleBuilder
         if (world == null) return;
 
         wave(0.2, 0.45, shellColor).pos(center).vel(0, 0, 0).fade(shellColor)
-                .endRadius(3.0).endHeight(0).time(9).spawn(world);
+                .endRadius(4.0).endHeight(0).time(15).spawn(world);
         if (fragmentColors.length == 0) return;
 
         int setting = client.gameSettings.particleSetting;

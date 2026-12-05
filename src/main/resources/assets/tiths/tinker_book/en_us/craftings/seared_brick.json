@@ -1,15 +1,15 @@
 {
-    "title":"A little more recipes - seared brick",
+    "title": "More Crafting - Seared Brick",
     "text": [
-      {
-        "text": "你是否厌烦了四处收集粘土制作水泥烧制焦黑砖? 来试试另一条合成路线吧."
-      },
-      {
-        "text": "将§l石粉§r和§l煤粉§r混合然后§l烧制§r, 崭新出厂的焦黑砖就做好了.",
-        "paragraph": true
-      }
+        {
+            "text": "Tired of digging clay for grout just to smelt Seared Bricks? Try this alternative recipe instead."
+        },
+        {
+            "text": "Mix §lStone Dust§r with §lCinder§r or §lBlackrock Dust§r, then §lsmelt§r the mixture, and you have fresh Seared Bricks straight from the kiln. Either combination works.",
+            "paragraph": true
+        }
     ],
-    "stacks":[
+    "stacks": [
         {
             "item": "tiths:dust_stone"
         },
@@ -24,4 +24,4 @@
             "damage": 0
         }
     ]
-  }
+}

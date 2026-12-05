@@ -17,9 +17,9 @@ import java.nio.file.Path;
 
 /**
  * 注册普通矿脉 provider 之外的 OreSpawn 兼容生成规则。
- * 调整地底矿物的世界生成规则时，请编辑
+ * 调整地底矿物的世界生成规则时, 请编辑
  * {@code src/main/resources/assets/tiths/orespawn/provider.json}。
- * 如需根据代码重新生成该文件，请运行 {@link firok.tiths.$Ignore_OreSpawnProviderGenerator}
+ * 如需根据代码重新生成该文件, 请运行 {@link firok.tiths.$Ignore_OreSpawnProviderGenerator}
  * 或 Gradle 任务 {@code generateOreSpawnProvider}。
  */
 @SuppressWarnings("unused")
@@ -70,7 +70,7 @@ public class TithsOreSpawnPlugin implements IOreSpawnPlugin
                 .setDimensions(api.getDimensionBuilder().addWhitelistEntry(0).create())
                 .setBiomes(api.getBiomeBuilder().setAcceptAll().create())
                 .setFeature(feature)
-                // OreSpawn 在本 mod 注册方块前加载插件，默认输出由生成器在运行时取得。
+                // OreSpawn 在本 mod 注册方块前加载插件, 默认输出由生成器在运行时取得。
                 .create());
     }
 

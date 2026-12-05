@@ -3,6 +3,7 @@ package firok.tiths;
 import firok.tiths.common.*;
 import firok.tiths.common.config.ConfigJson;
 import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.tool.GrenadeParticlesMessage;
 import firok.tiths.gui.Guis;
 import firok.tiths.intergration.conarm.ArmorModifiers;
 import firok.tiths.intergration.conarm.ArmorRegistryHandler;
@@ -37,6 +38,7 @@ import java.util.Random;
                 "after:lux@[1.12.2,);" +
                 "required-after:orespawn@[4.1.6.112021,);" +
                 "after:jei;" +
+                "after:jeresources;" +
                 "after:waila;" +
                 // Soft deps for future optional integrations (see doc/integration/)
                 "after:ore_reeds;" +
@@ -112,6 +114,9 @@ public class TinkersThings
     {
         logger = event.getModLog();
 
+        // 接收端为客户端, 但服务端发送时也需要消息类型与编号的映射。
+        GrenadeParticlesMessage.register();
+
         if (GeneralConfigs.enable_strict_mode)
         {
             log("⚠ strict mode enabled");
@@ -183,7 +188,6 @@ public class TinkersThings
         //  // GameRegistry.registerFuelHandler(new FuelHandler());  Registeres fuels' burn times
 
         NetworkRegistry.INSTANCE.registerGuiHandler(TinkersThings.INSTANCE, Guis.getInstance());
-        firok.tiths.common.tool.GrenadeParticlesMessage.register();
 
         proxy.init();
         ActivatedClayGolemSummoning.registerDispenserBehavior();

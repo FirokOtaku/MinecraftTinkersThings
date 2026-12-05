@@ -9,7 +9,7 @@ import static firok.tiths.potion.BasePotion.icon;
 /*
 关于实体属性修饰符operation
 
-若该值为0：将X的增量设为Amount的值，
+若该值为0：将X的增量设为Amount的值, 
 例如：{Amount:2,Operation:0}和{Amount:4,Operation:0}与基础值3的结果是：9 (3 + 2 + 4 = 9)。
 
 若该值为1：将Y的增量设为X×Amount的值；
@@ -20,8 +20,8 @@ import static firok.tiths.potion.BasePotion.icon;
 之后再执行所有Operation值为1的修饰符, 最后才执行所有Operation的值为2的修饰符。
 例如：{Amount:2,Operation:2}和{Amount:4,Operation:2}与3的基础值结果是45（3 *（1 + 2）*（1 + 4）= 45）。[3]
 
-数学行为如下：Operation0：按数量增加X，操作1：增加Y×X *数量，Operation2：Y = Y *（1 +数量）（相当于增量Y减去Y *数量）。
-游戏首先设置X = Base，然后执行所有Operation 0修饰符，然后设置Y = X，然后执行所有Operation 1修饰符，最后执行所有Operation 2修饰符。
+数学行为如下：Operation0：按数量增加X, 操作1：增加Y×X *数量, Operation2：Y = Y *（1 +数量）（相当于增量Y减去Y *数量）。
+游戏首先设置X = Base, 然后执行所有Operation 0修饰符, 然后设置Y = X, 然后执行所有Operation 1修饰符, 最后执行所有Operation 2修饰符。
 */
 
 // 状态效果的注册 reg_name是直接读取field名称

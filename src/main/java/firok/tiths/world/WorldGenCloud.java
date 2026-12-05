@@ -125,7 +125,7 @@ public class WorldGenCloud extends AbstractChunkGen
     @Override
     public List<BlockPos> genAtRealPos(World world, final int posX, final int posY, final int posZ, int chunkVertexX, int chunkVertexZ, Random rand)
     {
-        // 一种二次曲面，是椭圆在三维空间的推广。
+        // 一种二次曲面, 是椭圆在三维空间的推广。
         // 椭球在xyz-笛卡尔坐标系中的方程是：x2 / a2+y2 / b2+z2 / c2=1。
 
         List<BlockPos> ret = new ArrayList<>();

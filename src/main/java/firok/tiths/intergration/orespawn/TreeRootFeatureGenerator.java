@@ -60,7 +60,7 @@ public class TreeRootFeatureGenerator extends FeatureBase implements IFeature
                 Biome biome = world.getBiome(root);
                 if (biome.getTempCategory() == Biome.TempCategory.OCEAN || !spawn.biomeAllowed(biome)) continue;
 
-                // 树冠高度因树种而异，深度从树干底部算起。
+                // 树冠高度因树种而异, 深度从树干底部算起。
                 do
                 {
                     root = root.down();

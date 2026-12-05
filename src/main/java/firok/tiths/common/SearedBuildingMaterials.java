@@ -179,7 +179,7 @@ public enum SearedBuildingMaterials
     }
 
     // These slots compare block identity in TConstruct 1.12 instead of consulting its public sets.
-    // 暂停 ASM 补丁的入口，与 core 包中的补丁一起保留。
+    // 暂停 ASM 补丁的入口, 与 core 包中的补丁一起保留。
     /*
     public static boolean matchesStructureBlock(Block actual, Block original)
     {

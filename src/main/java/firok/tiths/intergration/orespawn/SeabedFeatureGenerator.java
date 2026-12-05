@@ -47,7 +47,7 @@ public class SeabedFeatureGenerator extends FeatureBase implements IFeature
 
         int x = pos.getXStart() + random.nextInt(16);
         int z = pos.getZStart() + random.nextInt(16);
-        // 该方法跳过水，返回海床上方的第一格。
+        // 该方法跳过水, 返回海床上方的第一格。
         BlockPos water = world.getTopSolidOrLiquidBlock(new BlockPos(x, 0, z));
         if (water.getY() <= 0 || !isWater(world.getBlockState(water))) return;
         Biome biome = world.getBiome(water);

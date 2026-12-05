@@ -40,7 +40,7 @@ abstract class BlockWaterReactiveFluid extends BlockTinkerFluid
     @Override
     public void updateTick(World world, BlockPos pos, IBlockState state, Random rand)
     {
-        // 先处理已有的接触，避免 Forge 在流动更新时直接置换水。
+        // 先处理已有的接触, 避免 Forge 在流动更新时直接置换水。
         reactWithAdjacentWater(world, pos, state);
         super.updateTick(world, pos, state, rand);
     }

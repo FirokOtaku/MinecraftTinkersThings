@@ -31,10 +31,10 @@ public class TraitIcy extends AbstractTrait
         World world = entity.world;
         float temp = world.getBiome(pos).getTemperature(pos);
         if (temp == 0.15f) return 0;
-        // 每个生物群系均有一个温度数值来决定该位置是下雪还是下雨，或者是什么都不下。
-        // 该数值低于0.15即下雪，0.15-0.95即下雨，高于1.0的话将会使区域保持干旱。
+        // 每个生物群系均有一个温度数值来决定该位置是下雪还是下雨, 或者是什么都不下。
+        // 该数值低于0.15即下雪, 0.15-0.95即下雨, 高于1.0的话将会使区域保持干旱。
         // 这些数值也用于决定不同群系中积雪的高度。
-        // 每从默认海平面（Y=64）向上升高1米，温度将会降低0.00166667（1⁄600）。
+        // 每从默认海平面（Y=64）向上升高1米, 温度将会降低0.00166667（1⁄600）。
         // 海平面以下不会有温度变化。
         // ———————— minecraft wiki
         // https://minecraft-zh.gamepedia.com/%E7%94%9F%E7%89%A9%E7%BE%A4%E7%B3%BB
@@ -56,7 +56,7 @@ public class TraitIcy extends AbstractTrait
         return (int) calcAmount(entity) != 0;
     }
 
-    /** 客户端：正在触发耐久变化时，约每 6 秒播放一次冰裂音效 */
+    /** 客户端：正在触发耐久变化时, 约每 6 秒播放一次冰裂音效 */
     public static void tryPlayIceCrackSound(Entity entity)
     {
         if (entity == null || entity.world == null || !entity.world.isRemote) return;

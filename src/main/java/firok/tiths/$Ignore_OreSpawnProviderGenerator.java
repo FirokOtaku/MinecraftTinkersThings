@@ -24,7 +24,7 @@ import java.util.Set;
 
 /**
  * 从两份历史 OreSpawn 3 配置和回调参数重建 OreSpawn 4 的内置矿物配置。
- * 在项目根目录运行 {@code gradlew generateOreSpawnProvider}，或在 IDEA 中运行本类的
+ * 在项目根目录运行 {@code gradlew generateOreSpawnProvider}, 或在 IDEA 中运行本类的
  * {@code main} 并传入 {@code --write}。省略参数时只校验当前文件。
  * 需要本机的 Git 和包含 {@code e2c5a05} 及其父提交的仓库历史。
  * 日常调整请直接编辑 {@code src/main/resources/assets/tiths/orespawn/provider.json}。
@@ -98,7 +98,7 @@ public final class $Ignore_OreSpawnProviderGenerator
             String name = entry.getKey();
             // 高空云层由 TithsOreSpawnPlugin 单独注册。
             if ("test".equals(name)) continue;
-            // 气钢矿已废弃，气钢改用云方块浇筑获取。
+            // 气钢矿已废弃, 气钢改用云方块浇筑获取。
             if (Keys.nameSteamium.equals(name)) continue;
 
             JsonObject spawn = entry.getValue().getAsJsonObject();
@@ -123,7 +123,7 @@ public final class $Ignore_OreSpawnProviderGenerator
             // 欧珀矿采用早期 Configs.WorldGens 中的沙漠群系白名单。
             JsonObject biomes = ("opal".equals(name) ? lowered.getAsJsonObject("altairium") : spawn)
                     .getAsJsonObject("biomes");
-            // 保留迁移桥的规则 ID，避免给已有世界额外添加一套同种矿物的规则。
+            // 保留迁移桥的规则 ID, 避免给已有世界额外添加一套同种矿物的规则。
             ores.add(TinkersThings.MOD_ID + ":legacy/" + name, convertSpawn(spawn, parameters, updated, biomes));
         }
         addOverworldOre(ores, Keys.oreBlackrock, 40, 79, 0.25, 4);
@@ -139,7 +139,7 @@ public final class $Ignore_OreSpawnProviderGenerator
         placement.addProperty("max_y", maxY);
         placement.addProperty("frequency", frequency);
         placement.addProperty("pattern", "default");
-        // 延续旧生成器的宿主规则，在基岩层内也只替换石头，保留原版基岩。
+        // 延续旧生成器的宿主规则, 在基岩层内也只替换石头, 保留原版基岩。
         JsonArray hosts = new JsonArray();
         hosts.add("minecraft:stone");
         placement.add("host_blocks", hosts);
@@ -217,7 +217,7 @@ public final class $Ignore_OreSpawnProviderGenerator
         dimensions.add(dimension, placement);
         JsonObject ore = new JsonObject();
         String block = blocks.get(0).getAsJsonObject().get("name").getAsString();
-        // 保留历史规则 ID，输出使用现有方块注册 ID。
+        // 保留历史规则 ID, 输出使用现有方块注册 ID。
         ore.addProperty("block", "tiths:ore_titanium".equals(block) ? TinkersThings.MOD_ID + ":" + Keys.oreRutile : block);
         ore.addProperty("enabled", enabled);
         ore.addProperty("retrogen", spawn.get("retrogen").getAsBoolean());
@@ -315,7 +315,7 @@ public final class $Ignore_OreSpawnProviderGenerator
             maximum = variation == 0 ? size : size + variation - 1;
         }
 
-        // OS3 的非正数量等于空尝试。OS4 只接受正数数量，通过降低频率保留其期望值。
+        // OS3 的非正数量等于空尝试。OS4 只接受正数数量, 通过降低频率保留其期望值。
         private OreAmount toPositiveRange()
         {
             int positiveMinimum = Math.max(1, minimum);

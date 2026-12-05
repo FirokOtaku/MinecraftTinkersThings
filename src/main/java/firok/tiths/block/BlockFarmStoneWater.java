@@ -20,7 +20,7 @@ public class BlockFarmStoneWater extends BlockCompressed
     public BlockFarmStoneWater()
     {
         super(Material.WATER, MapColor.STONE);
-        // 相邻的原版水会读取同材质方块的 LEVEL，使用非源头等级以免参与无限水生成。
+        // 相邻的原版水会读取同材质方块的 LEVEL, 使用非源头等级以免参与无限水生成。
         setDefaultState(blockState.getBaseState().withProperty(BlockLiquid.LEVEL, 7));
         setSoundType(SoundType.STONE);
         setHardness(1.5F);
