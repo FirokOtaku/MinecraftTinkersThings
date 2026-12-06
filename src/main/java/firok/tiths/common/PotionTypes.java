@@ -1,6 +1,7 @@
 package firok.tiths.common;
 
 import firok.tiths.util.reg.FieldStream;
+import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.PotionType;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
@@ -14,6 +15,10 @@ import static net.minecraft.potion.PotionHelper.addMix;
  */
 public final class PotionTypes
 {
+    public static final PotionType wither = new PotionType("wither",
+            new PotionEffect(MobEffects.WITHER, 1800, 1));
+    public static final PotionType long_wither = new PotionType("wither",
+            new PotionEffect(MobEffects.WITHER, 4800, 1));
     public static final PotionType heavy = new PotionType("heavy",
             new PotionEffect(Potions.heavy, 3600, 0));
     public static final PotionType estrous = new PotionType("estrous",
@@ -73,6 +78,10 @@ public final class PotionTypes
 //			new PotionEffect(MobEffects.STRENGTH,3600,0));
     static
     {
+        // 凋零精尘 -> 凋零 II, 红石只延长持续时间, 不再额外提升等级
+        addMix(WATER, Items.witheringEssence, wither);
+        addMix(wither, net.minecraft.init.Items.REDSTONE, long_wither);
+
         addMix(WATER, Items.brokenBedrock, void_infected);
 
         addMix(WATER, Items.treeRoot, rooted);

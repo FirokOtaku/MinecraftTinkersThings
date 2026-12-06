@@ -89,6 +89,7 @@ import static firok.tiths.common.Traits.thermalGathering;
 import static firok.tiths.item.ISoulStore.Common;
 import static firok.tiths.util.Predicates.*;
 import static net.minecraftforge.fml.common.eventhandler.EventPriority.HIGHEST;
+import static net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST;
 
 @Mod.EventBusSubscriber(modid = TinkersThings.MOD_ID)
 public class Events
@@ -617,6 +618,29 @@ public class Events
                     pe.doesShowParticles()
             ));
         }
+    }
+
+    /**
+     * 油浸: 受到火焰伤害时在原地爆炸, 强度为内部等级 ×4+4, 不破坏方块, 随后移除油浸.
+     */
+    @SubscribeEvent(priority = LOWEST)
+    public static void onOilImmersedDamage(LivingDamageEvent event)
+    {
+        EntityLivingBase living = event.getEntityLiving();
+        if (living.world.isRemote || event.getAmount() <= 0) return;
+        if (!event.getSource().isFireDamage()) return;
+
+        PotionEffect pe = living.getActivePotionEffect(Potions.oil_immersed);
+        if (pe == null) return;
+
+        // 原版爆炸伤害不是火焰伤害, 不会递归触发油浸; 不指定爆炸源以免排除自身.
+        living.world.newExplosion(
+                null,
+                living.posX, living.posY, living.posZ,
+                pe.getAmplifier() * 4.0f + 4.0f,
+                false, false
+        );
+        living.removePotionEffect(Potions.oil_immersed);
     }
 
     @SubscribeEvent(priority = HIGHEST)

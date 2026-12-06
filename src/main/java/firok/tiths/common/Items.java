@@ -155,7 +155,8 @@ public final class Items
     // 消耗品
 //	@Reg(nameGatewayGem)
     public static final Item gatewayGem = new ItemGatewayGem(4); // 折跃之石
-    @Reg(nameHardSpiderLeg)
+    // 暂时移除
+    // @Reg(nameHardSpiderLeg)
     public static final Item hardSpiderLeg = new ItemCustom(); // 坚硬蛛腿
     @Reg(nameHardener)
     public static final Item hardener = new ItemCustom(); // 硬化剂
@@ -322,7 +323,8 @@ public final class Items
     @Reg(nameSoulBeacon)
     public static final Item soulBeacon = new ItemSoulBeacon().setRarity(EnumRarity.RARE); // 灵魂信标
     // 原材料 - 怪物掉落
-    @Reg(nameSpiderLeg)
+    // 暂时移除
+    // @Reg(nameSpiderLeg)
     public static final Item spiderLeg = new ItemCustom(); // 蛛腿
     @Reg(value = nameSpinel, od = {"gem", "gemSpinel", "spinel"})
     public static final Item spinel = new ItemCustom(); // 尖晶石

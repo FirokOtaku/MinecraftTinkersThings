@@ -17,17 +17,11 @@ import java.nio.FloatBuffer;
 import java.nio.charset.StandardCharsets;
 
 /**
- * 极寒 - 生物实体染色着色器.
+ * 统一生物实体染色着色器 (保留原极寒类名).
  * <p>
- * 结构与 {@link ShaderInkyEntity} 相同: 兼容剖面顶点 + 片元程序,
- * 顶点复刻固定管线, 片元按 贴图 * 顶点色 * 光照 采样后往淡蓝色混合.
- * <p>
- * 按实体本地高度做从下往上的渐变, 需要把模型空间 Y 传进片元着色器;
- * 在当前 1.12.2 实体渲染管线下冲突风险与成本都偏高, 因此改为整体发蓝.
- * <p>
- * 本类同样是过渡实现 (独立 program). 扩展更多整模染色效果前见
- * {@link EntityTintShaderGuard} 的改造结论: 应与墨染合并为单一 program + TintState,
- * 仅在顶点阶段显著不同或多 pass 需求时才保留独立 program.
+ * 墨染 / 极寒 / 油浸共用一个 program, 顺序混合后统一补上受击红闪与雾.
+ * 顶点复刻固定管线, 保留原版模型、贴图与光照细节.
+ * GL 生命周期集中在本类, 各效果不再独立绑定 program.
  * <p>
  * 任何一步失败都只做降级处理, 绝不抛出异常.
  */
@@ -52,6 +46,8 @@ public final class ShaderExtremeFreezingEntity
     private static int program;
     private static int locTexture = -1;
     private static int locLightmap = -1;
+    private static int locInkAmount = -1;
+    private static int locOilAmount = -1;
     private static int locFreezeAmount = -1;
     private static int locFreezeColor = -1;
     private static int locHurt = -1;
@@ -88,7 +84,7 @@ public final class ShaderExtremeFreezingEntity
         {
             if (!OpenGlHelper.areShadersSupported())
             {
-                TinkersThings.log("[extreme_freezing] shaders not supported, entity effect disabled");
+                TinkersThings.log("[entity_tint] shaders not supported, entity effect disabled");
                 return;
             }
 
@@ -110,7 +106,7 @@ public final class ShaderExtremeFreezingEntity
 
             if (OpenGlHelper.glGetProgrami(prog, OpenGlHelper.GL_LINK_STATUS) == 0)
             {
-                TinkersThings.log("[extreme_freezing] failed to link program: "
+                TinkersThings.log("[entity_tint] failed to link program: "
                         + OpenGlHelper.glGetProgramInfoLog(prog, 32768));
                 OpenGlHelper.glDeleteProgram(prog);
                 return;
@@ -121,6 +117,8 @@ public final class ShaderExtremeFreezingEntity
 
             locTexture = OpenGlHelper.glGetUniformLocation(prog, "uTexture");
             locLightmap = OpenGlHelper.glGetUniformLocation(prog, "uLightmap");
+            locInkAmount = OpenGlHelper.glGetUniformLocation(prog, "uInkAmount");
+            locOilAmount = OpenGlHelper.glGetUniformLocation(prog, "uOilAmount");
             locFreezeAmount = OpenGlHelper.glGetUniformLocation(prog, "uFreezeAmount");
             locFreezeColor = OpenGlHelper.glGetUniformLocation(prog, "uFreezeColor");
             locHurt = OpenGlHelper.glGetUniformLocation(prog, "uHurt");
@@ -141,12 +139,12 @@ public final class ShaderExtremeFreezingEntity
 
             program = prog;
             available = true;
-            EntityTintShaderGuard.registerFreezeProgram(program);
-            TinkersThings.log("[extreme_freezing] freeze shader ready, program=" + program);
+            EntityTintShaderGuard.registerTintProgram(program);
+            TinkersThings.log("[entity_tint] freeze shader ready, program=" + program);
         }
         catch (Throwable e)
         {
-            TinkersThings.log("[extreme_freezing] failed to initialise freeze shader");
+            TinkersThings.log("[entity_tint] failed to initialise freeze shader");
             TinkersThings.log(e);
             program = 0;
             available = false;
@@ -168,7 +166,7 @@ public final class ShaderExtremeFreezingEntity
         OpenGlHelper.glCompileShader(shader);
         if (OpenGlHelper.glGetShaderi(shader, OpenGlHelper.GL_COMPILE_STATUS) == 0)
         {
-            TinkersThings.log("[extreme_freezing] failed to compile " + location + ": "
+            TinkersThings.log("[entity_tint] failed to compile " + location + ": "
                     + OpenGlHelper.glGetShaderInfoLog(shader, 32768));
             OpenGlHelper.glDeleteShader(shader);
             return 0;
@@ -189,7 +187,7 @@ public final class ShaderExtremeFreezingEntity
         }
         catch (Throwable e)
         {
-            TinkersThings.log("[extreme_freezing] failed to read shader source " + location);
+            TinkersThings.log("[entity_tint] failed to read shader source " + location);
             TinkersThings.log(e);
             return null;
         }
@@ -202,6 +200,11 @@ public final class ShaderExtremeFreezingEntity
      * @param hurt   受击闪烁程度 (0 - 1)
      */
     public static void begin(float amount, float hurt)
+    {
+        begin(0, amount, 0, hurt);
+    }
+
+    public static void begin(float ink, float freeze, float oil, float hurt)
     {
         if (!isAvailable()) return;
 
@@ -220,8 +223,16 @@ public final class ShaderExtremeFreezingEntity
             OpenGlHelper.glUseProgram(program);
 
             BUF1.clear();
-            BUF1.put(clamp01(amount)).flip();
+            BUF1.put(clamp01(ink)).flip();
+            OpenGlHelper.glUniform1(locInkAmount, BUF1);
+
+            BUF1.clear();
+            BUF1.put(clamp01(freeze)).flip();
             OpenGlHelper.glUniform1(locFreezeAmount, BUF1);
+
+            BUF1.clear();
+            BUF1.put(clamp01(oil)).flip();
+            OpenGlHelper.glUniform1(locOilAmount, BUF1);
 
             BUF1.clear();
             BUF1.put(clamp01(hurt)).flip();
@@ -234,7 +245,7 @@ public final class ShaderExtremeFreezingEntity
             available = false;
             depth = 0;
             suspended = false;
-            TinkersThings.log("[extreme_freezing] freeze shader disabled after a render error");
+            TinkersThings.log("[entity_tint] freeze shader disabled after a render error");
             TinkersThings.log(e);
             try
             {
@@ -299,7 +310,7 @@ public final class ShaderExtremeFreezingEntity
             depth = 0;
             suspended = false;
             available = false;
-            TinkersThings.log("[extreme_freezing] freeze shader disabled after a render error");
+            TinkersThings.log("[entity_tint] freeze shader disabled after a render error");
             TinkersThings.log(e);
         }
     }

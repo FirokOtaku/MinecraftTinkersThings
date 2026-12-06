@@ -12,6 +12,10 @@ public final class DamageSources
     public static final DamageSource SanDamage = new DamageSource(TypeSan)
             .setMagicDamage()
             .setDamageBypassesArmor();
+    // 割裂伤害 // 无视护甲的物理伤害
+    public static final String TypeRuptured = "ruptured";
+    public static final DamageSource RupturedDamage = new DamageSource(TypeRuptured)
+            .setDamageBypassesArmor();
     // 测试伤害 // 仅能使用指令给予
     public static final String TypeTest = "test";
     public static final String TypePunji = "punji";
@@ -19,6 +23,8 @@ public final class DamageSources
     public static final String TypeShadowFire = "shadow_fire";
     // 双折伤害
     public static final String TypeBirefringent = "birefringent";
+    // 利刃伤害
+    public static final String TypeSharpBlade = "sharp_blade";
     // 热释电伤害
     public static final String TypePyroelectric = "pyroelectric";
     // 星绽伤害
@@ -44,6 +50,13 @@ public final class DamageSources
         EntityDamageSource ret = new EntityDamageSource(TypeBirefringent, source);
         ret.setDifficultyScaled();
         ret.setMagicDamage();
+        return ret;
+    }
+
+    public static EntityDamageSource SharpBlade(Entity source)
+    {
+        EntityDamageSource ret = new EntityDamageSource(TypeSharpBlade, source);
+        ret.setDamageBypassesArmor();
         return ret;
     }
 

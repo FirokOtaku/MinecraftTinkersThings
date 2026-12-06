@@ -1,0 +1,20 @@
+{
+    "title":"A little more fluids",
+    "text": [
+        {
+            "text": "§lWithering Fluids§r"
+        },
+        {
+            "text": "Molten Witherium and Molten Inert Witherium inflict Wither II on creatures that touch them.",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:molten_witherium"
+        },
+        {
+            "item": "tiths:molten_inert_witherium"
+        }
+    ]
+}

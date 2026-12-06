@@ -32,6 +32,8 @@ public final class Blocks
     public static final Block blockActivatedClay = new BlockActivatedClay(); // 活化黏土块
     @Reg(Keys.blockActivatedPumpkin)
     public static final Block blockActivatedPumpkin = new BlockActivatedPumpkin();
+    @Reg(Keys.blockBloodyPumpkin)
+    public static final Block blockBloodyPumpkin = new BlockActivatedPumpkin();
     @Reg(Keys.blockActivatedFarmland)
     public static final Block blockActivatedFarmland = new BlockActivatedFarmland();
     @Reg(Keys.blockSolidCloud)
@@ -89,7 +91,8 @@ public final class Blocks
     public static final Block blockCloud = new BlockCloud(); // 云
     @Reg(Keys.blockCloud + "_brick")
     public static final Block blockCloudBrick = new BlockCloudBrick(); // 云砖
-    @Reg(Keys.blockCoagulatedBloodSand)
+    // 暂时移除
+    // @Reg(Keys.blockCoagulatedBloodSand)
     public static final Block blockCoagulatedBloodSand = new BlockCompressed(Material.SAND); // 凝结血沙
     @Reg(Keys.blockCocoa)
     public static final Block blockCocoa = new BlockCompressed(Material.ROCK); // 可可块

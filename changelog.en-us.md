@@ -2,6 +2,32 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.52.0 _2026-12-06 22:00_
+
+* added block
+  * bloody pumpkin
+* added entity
+  * bloody clay golem
+* added potion effects
+  * oil immersed
+  * ruptured
+* added traits
+  * sharp blade
+  * solid armor
+  * super solid
+  * super solid (armor)
+* removed items
+  * spider leg
+  * hard spider leg
+  * coagulated blood sand
+* removed materials
+  * spider leg
+  * hard spider leg
+  * shell
+  * coagulated blood sand
+* adjusted the behavior of some fluid blocks
+* dirty water is now renamed to muddy water
+
 ## 0.3.51.0 _2026-12-03 22:00_
 
 * added new fragmentation pack tinker equipment and related grenade item

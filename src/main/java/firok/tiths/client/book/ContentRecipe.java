@@ -33,6 +33,8 @@ public class ContentRecipe extends ContentBase
 {
     public static final String ID = "tiths_recipe";
     private static final int SLOT_STEP = 24;
+    // Leave room for the book's page number below the recipe diagram.
+    private static final int RECIPE_BOTTOM_MARGIN = 24;
     private String recipe;
     private String grenadeExample;
     private String description;
@@ -53,7 +55,7 @@ public class ContentRecipe extends ContentBase
         int width = shaped.getRecipeWidth();
         int height = shaped.getRecipeHeight();
         int left = (GuiBook.PAGE_WIDTH - (width + 2) * SLOT_STEP) / 2;
-        int top = GuiBook.PAGE_HEIGHT - height * SLOT_STEP - 4;
+        int top = GuiBook.PAGE_HEIGHT - height * SLOT_STEP - RECIPE_BOTTOM_MARGIN;
 
         ItemStack output = crafting.getRecipeOutput();
         ArrayList<String> tooltip = new ArrayList<>();
@@ -110,7 +112,7 @@ public class ContentRecipe extends ContentBase
         }
 
         int left = (GuiBook.PAGE_WIDTH - 5 * SLOT_STEP) / 2;
-        int top = GuiBook.PAGE_HEIGHT - 3 * SLOT_STEP - 4;
+        int top = GuiBook.PAGE_HEIGHT - 3 * SLOT_STEP - RECIPE_BOTTOM_MARGIN;
         if (description != null)
             list.add(new ElementText(0, 20, GuiBook.PAGE_WIDTH, top - 20, new TextData(description)));
         for (int slot = 0; slot < grid.size(); slot++)

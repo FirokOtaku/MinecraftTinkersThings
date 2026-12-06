@@ -4,6 +4,7 @@ import firok.tiths.block.fluid.BlockDirtyWater;
 import firok.tiths.block.fluid.BlockMoltenEnderTurbulence;
 import firok.tiths.block.fluid.BlockMoltenHothium;
 import firok.tiths.block.fluid.BlockMoltenStellarium;
+import firok.tiths.block.fluid.BlockMoltenWitherium;
 import firok.tiths.block.fluid.BlockShiningGel;
 import firok.tiths.util.reg.FluidBlock;
 import firok.tiths.util.reg.RegSmelteryFuel;
@@ -120,7 +121,9 @@ public final class Fluids
     public static final FluidMolten moltenImmersedSilver = $(nameImmersedSilver, colorImmersedSilver);
     public static final FluidMolten moltenSolita = $(nameSolita, colorSolita);
     public static final FluidMolten moltenMagiga = $(nameMagiga, colorMagiga);
+    @FluidBlock(BlockMoltenWitherium.class)
     public static final FluidMolten moltenInertWitherium = $(nameInertWitherium, colorInertWitherium);
+    @FluidBlock(BlockMoltenWitherium.class)
     public static final FluidMolten moltenWitherium = $(nameWitherium, colorWitherium);
     public static final FluidMolten moltenPolarium = $(namePolarium, colorPolarium);
     public static final FluidMolten moltenHalleium = $(nameHalleium, colorHalleium);
@@ -159,7 +162,7 @@ public final class Fluids
     /**
      * TODO 按混有泥土的水配值, 试用温度 {@code 300–330}、发光等级 {@code 0}、
      * 密度 {@code 1100–1300}、黏度 {@code 1400–2000}。现有配值来自熔融金属模板。
-     * 较低的黏度会让污水更快扩散, 且它仍可能置换原版水。试放时检查虚弱效果覆盖的范围。
+     * 较低的黏度会让泥水更快扩散, 且它仍可能置换原版水。试放时检查虚弱效果覆盖的范围。
      */
     @FluidBlock(BlockDirtyWater.class)
     public static final FluidColored dirtyWater = $$(nameDirtyWater, colorDirtyWater);

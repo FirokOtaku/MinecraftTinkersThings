@@ -61,5 +61,7 @@ public final class Potions
     public static BasePotion extreme_freezing = new PotionExtremeFreezing(); // 极寒
     public static BasePotion staggering = new PotionStaggering(); // 踉跄
     public static BasePotion hot_glued = new PotionHotGlued(); // 热熔胶
+    public static BasePotion oil_immersed = new BasePotion(icon("oil_immersed"), true, colorPotionOilImmersed); // 油浸
+    public static BasePotion ruptured = new PotionRuptured(); // 割裂
     private Potions() {}
 }

@@ -14,13 +14,14 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.VillagerRegistry;
@@ -94,12 +95,29 @@ public final class Villagers
         tag.setString("ProfessionName", profession.getRegistryName().toString());
         tag.setInteger("Career", 0);
         tag.setInteger("CareerLevel", 0);
-        // 空 Offers -> read 后 buyingList 为空表; Career 0/0 使下次 populate 走「初始级」分支
-        NBTTagCompound offers = new NBTTagCompound();
-        offers.setTag("Recipes", new NBTTagList());
-        tag.setTag("Offers", offers);
+        tag.removeTag("Offers");
         villager.readEntityFromNBT(tag);
         villager.setProfession(profession);
+        // 1.12 仅在 buyingList == null 时生成初始交易; 空表会直接阻止打开 GUI.
+        // readEntityFromNBT 在没有 Offers 时不会清除已有列表, 转职时必须显式清空.
+        ObfuscationReflectionHelper.setPrivateValue(EntityVillager.class, villager, null, "field_70963_i");
+    }
+
+    /** 修复旧刷怪蛋留下的未初始化空交易, 不影响已经生成的交易或升级进度. */
+    @SubscribeEvent
+    public static void repairUninitializedTrades(PlayerInteractEvent.EntityInteract event)
+    {
+        if (event.getWorld().isRemote || !(event.getTarget() instanceof EntityVillager)) return;
+        EntityVillager villager = (EntityVillager) event.getTarget();
+        VillagerRegistry.VillagerProfession profession = villager.getProfessionForge();
+        if (profession == null || (profession != professionToolTinker && profession != professionArmorTinker)) return;
+
+        NBTTagCompound tag = new NBTTagCompound();
+        villager.writeEntityToNBT(tag);
+        if (tag.getInteger("Career") != 0 || tag.getInteger("CareerLevel") != 0) return;
+        if (!tag.hasKey("Offers", 10)) return;
+        if (tag.getCompoundTag("Offers").getTagList("Recipes", 10).tagCount() != 0) return;
+        applyProfessionFresh(villager, profession);
     }
 
     private static void buildToolCareer(VillagerRegistry.VillagerProfession profession)

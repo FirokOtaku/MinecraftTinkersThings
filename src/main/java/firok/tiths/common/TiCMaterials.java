@@ -44,12 +44,14 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 4.6, traits = {})
     public static final Material treeRoot = new $Material(nameTreeRoot, colorTreeRoot)
             .addItemAsIngot(Items.treeRoot);
-    @Compo(value = nameSpiderLeg, traitsTool = {nameTraitSharp, nameTraitArsenicPoisonous}, traitsArmor = {nameTraitRough, nameTraitArsenicPoisonous})
+    // 暂时移除
+    // @Compo(value = nameSpiderLeg, traitsTool = {nameTraitSharp, nameTraitArsenicPoisonous}, traitsArmor = {nameTraitRough, nameTraitArsenicPoisonous})
     @CompoHead(durability = 45, miningspeed = 0.55, attack = 3, harvestLevel = 0, traits = {})
     @CompoArrowShaft(modifier = 0.5, bonusAmmo = 0, traits = {nameTraitNetting})
     public static final Material spiderLeg = new $Material(nameSpiderLeg, colorSpiderLeg)
             .addItemAsIngot(Items.spiderLeg);
-    @Compo(value = nameHardSpiderLeg, traitsTool = {nameTraitSharp}, traitsArmor = {nameTraitRough})
+    // 暂时移除
+    // @Compo(value = nameHardSpiderLeg, traitsTool = {nameTraitSharp}, traitsArmor = {nameTraitRough})
     @CompoHead(durability = 280, miningspeed = 0.9, attack = 4, harvestLevel = 0, traits = {})
     @CompoHandle(modifier = 0.25, durability = 30, traits = {})
     @CompoArrowShaft(modifier = 0.65, bonusAmmo = 0, traits = {})
@@ -75,7 +77,8 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 1.2, traits = {})
     public static final Material consolidatedGlass = new $Material(nameConsolidatedGlass, colorConsolidatedGlass)
             .addItemAsIngot(Blocks.blockConsolidatedGlass);
-    @Compo(value = nameCoagulatedBloodSand, traitsTool = nameTraitHemolytic, traitsArmor = nameTraitHemolytic)
+    // 暂时移除
+    // @Compo(value = nameCoagulatedBloodSand, traitsTool = nameTraitHemolytic, traitsArmor = nameTraitHemolytic)
     @CompoHead(durability = 45, miningspeed = 2.43, attack = 6, harvestLevel = 0, traits = {})
     @CompoExtra(extraDurability = -95, traits = {})
     @CompoArrowShaft(modifier = 0.4, bonusAmmo = 0, traits = {})
@@ -112,7 +115,8 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 3, traits = {})
     public static final Material nitre = new $Material(nameNitre, colorNitre)
             .addItemAsIngot(Items.nitre);
-    @Compo(value = nameShell, traitsTool = {})
+    // 暂时移除
+    // @Compo(value = nameShell, traitsTool = {})
     @CompoHead(durability = 64, miningspeed = 4.2, attack = 3.9, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.69, durability = 40, traits = {})
     @CompoExtra(extraDurability = 23, traits = {})
@@ -193,13 +197,12 @@ public final class TiCMaterials
     public static final Material titanium = new $Material(nameTitanium, colorTitanium)
             .addItemAsIngot(Items.ingotTitanium)
             .setFluid(Fluids.moltenTitanium);
-    @Compo(value = nameSolita, traitsTool = {nameTraitLightweight}, traitsBow = {nameTraitLightweight}, traitsArmor = {nameTraitSmooth})
-    @CompoHead(durability = 550, miningspeed = 7, attack = 7, harvestLevel = 4, traits = {})
+    @Compo(value = nameSolita, traitsTool = {nameTraitSuperSolid}, traitsBow = {}, traitsArmor = {nameTraitSuperSolid})
+    @CompoHead(durability = 550, miningspeed = 7, attack = 7, harvestLevel = 4, traits = {nameTraitSharpBlade})
     @CompoHandle(modifier = 0.9, durability = -70, traits = {})
     @CompoExtra(extraDurability = 250, traits = {})
-    @CompoBow(drawSpeed = 0.95, range = 1.35, bonusDamage = 2.5, traits = {})
     @CompoArrowShaft(modifier = 1.3, bonusAmmo = 30, traits = {})
-    @CompoArmorCore(durability = 22, defense = 17.2, traits = {})
+    @CompoArmorCore(durability = 22, defense = 17.2, traits = {nameTraitSolidArmor})
     @CompoArmorPlate(modifier = 1.25, durability = 3, toughness = 3, traits = {})
     @CompoArmorTrim(extraDurability = 13.4, traits = {})
     public static final Material solita = new $Material(nameSolita, colorSolita)

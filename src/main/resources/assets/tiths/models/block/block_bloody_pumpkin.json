@@ -1,0 +1,6 @@
+{
+  "parent": "tiths:block/block_activated_pumpkin",
+  "textures": {
+    "front": "tiths:blocks/block_bloody_pumpkin_face"
+  }
+}

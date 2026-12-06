@@ -324,13 +324,11 @@ public final class GrenadeData
         }
 
         tooltip.add(text("rounds", remaining(stack), capacity(stack)));
-        tooltip.add(text("durability", effectiveDurability(stack), hiddenDurability(stack)));
         tooltip.add(text("weight", decimal(weight(stack))));
         tooltip.add(text("accuracy", decimal(accuracy(stack) * 100)));
         tooltip.add(text("range_multiplier", decimal(range(stack))));
-        tooltip.add(text("fuse", fuse(stack)));
-        tooltip.add(text("cooldown", cooldown(stack)));
-        tooltip.add(text("ingredients", data(stack).getInteger(POWDER), data(stack).getInteger(STRING)));
+        tooltip.add(text("fuse", decimal(fuse(stack) / 20.0)));
+        tooltip.add(text("cooldown", decimal(cooldown(stack) / 20.0)));
         double scale = GrenadeExplosion.effectScale(damage);
         tooltip.add(text("blast_entities", decimal(GrenadeConfig.entityReach * scale)));
         if (soft(stack)) tooltip.add(text("soft"));

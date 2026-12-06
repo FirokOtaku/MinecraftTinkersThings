@@ -75,12 +75,14 @@ public final class Traits
     public static AbstractTrait repressing; // 压制
     public static AbstractTrait retrospective; // 后知
     public static AbstractTrait shaking; // 撼击
+    public static AbstractTrait sharpBlade; // 利刃
     public static AbstractTrait soluble; // 可溶
     public static AbstractTrait sovereign; // 君临
     public static AbstractTrait staminaFocusing; // 精力汇聚
     public static AbstractTrait starDashing; // 星绽
     public static AbstractTrait steamy; // 气动
     public static AbstractTrait stonePhasing; // 石之相变
+    public static AbstractTrait superSolid; // 超级坚固
     public static AbstractTrait sunPower; // 日之力量
     public static AbstractTrait switching; // 换位
     public static AbstractTrait terrifying; // 恐吓
@@ -166,12 +168,14 @@ public final class Traits
         repressing = new TraitRepressing();
         retrospective = new TraitRetrospective();
         shaking = new TraitShaking();
+        sharpBlade = new TraitSharpBlade();
         soluble = new TraitSoluble();
         sovereign = new TraitSovereign();
         staminaFocusing = new TraitStaminaFocusing();
         starDashing = new TraitStarDashing();
         steamy = new TraitSteamy();
 //		stonePhasing = new TraitStonePhasing();
+        superSolid = new TraitSuperSolid();
         sunPower = new TraitSunPower();
         switching = new TraitSwitching();
         terrifying = new TraitTerrifying();

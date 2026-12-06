@@ -14,7 +14,7 @@ import slimeknights.tconstruct.smeltery.block.BlockTinkerFluid;
 import static firok.tiths.util.Predicates.canTick;
 
 /**
- * 污水
+ * 泥水
  */
 public class BlockDirtyWater extends BlockTinkerFluid
 {

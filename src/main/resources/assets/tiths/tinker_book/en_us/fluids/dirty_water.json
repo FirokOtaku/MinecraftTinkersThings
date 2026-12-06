@@ -2,10 +2,14 @@
     "title":"A little more fluids",
     "text": [
         {
-            "text": "§l末影乱流§r\n将末影裂隙碎片熔融可以得到."
+            "text": "§lMuddy Water§r\nObtained by mixing water and dirt."
         },
         {
-            "text": "这种液体会将所有接触到的生物随机传送到附近某处.",
+            "text": "This fluid weakens creatures that come into contact with it.",
+            "paragraph": true
+        },
+        {
+            "text": "Can be used in a casting basin to make grass blocks.",
             "paragraph": true
         }
     ],

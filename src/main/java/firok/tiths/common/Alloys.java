@@ -45,7 +45,7 @@ public final class Alloys
                 new FluidStack(Fluids.moltenAltairium, VALUE_Ingot),
                 new FluidStack(Fluids.moltenPolarium, VALUE_Ingot)
         );
-        // 污水
+        // 泥水
         registerAlloy(
                 new FluidStack(Fluids.dirtyWater, VALUE_Ingot * 2),
                 new FluidStack(TinkerFluids.dirt, VALUE_Ingot),

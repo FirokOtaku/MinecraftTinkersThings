@@ -1,0 +1,20 @@
+{
+    "title":"多一点液体",
+    "text": [
+        {
+            "text": "§l凋零液体§r"
+        },
+        {
+            "text": "熔融凋零和熔融惰性凋零会给予接触到的生物凋零 II 状态效果。",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:molten_witherium"
+        },
+        {
+            "item": "tiths:molten_inert_witherium"
+        }
+    ]
+}

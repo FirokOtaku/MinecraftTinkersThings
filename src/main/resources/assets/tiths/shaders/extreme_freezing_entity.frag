@@ -7,8 +7,8 @@
 // models can keep submitting raw vertex arrays / display lists without
 // manual attribute binding.
 //
-// Transitional: one program per tint effect. Before adding more whole-model
-// tints, merge into a single fragment pipeline (see EntityTintShaderGuard).
+// Shared tint pipeline: Inky -> Extreme Freezing -> Oil Immersed -> hurt -> fog.
+// All effects use one program and one render lifecycle.
 //
 // NOTE: keep this file ASCII-only. Some drivers silently mis-parse shader
 // sources containing non-ASCII bytes (even inside comments), producing a
@@ -20,6 +20,8 @@
 
 uniform sampler2D uTexture;   // texture unit 0: entity texture
 uniform sampler2D uLightmap;  // texture unit 1: lightmap
+uniform float uInkAmount;     // 0 - 1, ink coverage
+uniform float uOilAmount;     // 0 - 1, brown oil coverage
 uniform float uFreezeAmount;  // 0 - 1, freeze coverage
 uniform vec3 uFreezeColor;    // pale blue freeze color
 uniform float uHurt;          // 0 - 1, hurt flash amount
@@ -59,13 +61,24 @@ void main()
     vec4 light = texture2D(uLightmap, gl_TexCoord[1].st);
     vec4 color = tex * gl_Color * light;
 
-    // keep some body detail so the mob does not become a flat blue blob
+    // Preserve the existing ink look when ink is the only active effect.
     float luma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 inked = vec3(0.10, 0.09, 0.16) * (0.30 + 1.10 * luma);
+    color.rgb = mix(color.rgb, inked, uInkAmount);
+    color.rgb *= 1.0 - 0.35 * uInkAmount;
+
+    // Keep body detail rather than painting a flat blue silhouette.
+    luma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
     vec3 frozen = uFreezeColor * (0.45 + 0.90 * luma);
 
     // blend towards pale blue, then slightly brighten the cold look
     color.rgb = mix(color.rgb, frozen, uFreezeAmount);
     color.rgb = mix(color.rgb, color.rgb * vec3(0.85, 0.95, 1.15), uFreezeAmount * 0.35);
+
+    // Warm brown oil coating, retaining texture and lighting contrast.
+    luma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 oiled = vec3(0.52, 0.30, 0.10) * (0.35 + 1.05 * luma);
+    color.rgb = mix(color.rgb, oiled, uOilAmount);
 
     // keep the vanilla hurt red flash
     color.rgb = mix(color.rgb, vec3(1.0, 0.05, 0.05), uHurt * 0.6);

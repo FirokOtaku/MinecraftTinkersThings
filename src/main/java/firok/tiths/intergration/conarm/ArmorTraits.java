@@ -68,10 +68,12 @@ public class ArmorTraits
     public static AbstractArmorTrait sliding; // 软滑
     public static AbstractArmorTrait smooth; // 光滑
     public static AbstractArmorTrait softMetal; // 软金属
+    public static AbstractArmorTrait solidArmor; // 坚甲
     public static AbstractArmorTrait soluble; // 可溶
     public static AbstractArmorTrait staminaFocusing; // 精力汇聚
     public static AbstractArmorTrait starDashing; // 星绽
     public static AbstractArmorTrait structuralWeakness; // 结构弱点
+    public static AbstractArmorTrait superSolid; // 超级坚固
     public static AbstractArmorTrait sunPower; // 日之力量
     public static AbstractArmorTrait surging; // 浪涌
     public static AbstractArmorTrait switching; // 换位
@@ -152,10 +154,12 @@ public class ArmorTraits
         sliding = new TraitArmorSliding();
         smooth = new TraitArmorSmooth();
         softMetal = new TraitArmorSoftMetal();
+        solidArmor = new TraitArmorSolidArmor();
         soluble = new TraitArmorSoluble();
         staminaFocusing = new TraitArmorStaminaFocusing();
         starDashing = new TraitArmorStarDashing();
         structuralWeakness = new TraitArmorStructuralWeakness();
+        superSolid = new TraitArmorSuperSolid();
         sunPower = new TraitArmorSunPower();
         surging = new TraitArmorSurging();
         switching = new TraitArmorSwitching();

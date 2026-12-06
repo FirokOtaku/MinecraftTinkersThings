@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * 对已经在视野里的怪物后来才挂上的效果, 客户端 {@code activePotionsMap} 里根本没有它,
  * 于是基于 {@code getActivePotionEffect} 的渲染 / 粒子都不会触发.
  * <p>
- * 这里把墨染 / 极寒的添加和移除主动同步给正在追踪该实体的玩家.
+ * 这里把墨染 / 极寒 / 油浸的添加和移除主动同步给正在追踪该实体的玩家.
  * 玩家自己拿到效果时原版本来就会发给自己, {@code sendToTracking} 不会发给自己,
  * 因此不会重复.
  * <p>
@@ -35,7 +35,7 @@ public final class ClientPotionEffectSync
 
     private static boolean shouldSync(Potion potion)
     {
-        return potion == Potions.inky || potion == Potions.extreme_freezing;
+        return potion == Potions.inky || potion == Potions.extreme_freezing || potion == Potions.oil_immersed;
     }
 
     @SubscribeEvent

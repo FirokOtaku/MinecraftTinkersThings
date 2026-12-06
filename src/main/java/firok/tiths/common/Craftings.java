@@ -35,6 +35,8 @@ import static slimeknights.tconstruct.library.TinkerRegistry.registerTableCastin
 @SuppressWarnings("all")
 public final class Craftings
 {
+    // TConstruct 2.13: one coagulated blood ball, also used by the activated blood slime recipe.
+    private static final int BLOOD_BALL_VOLUME = 160;
     private static boolean hasRegistered = false;
     private static ItemStack[] stacksSharpeningKitAll = null;
     private static ItemStack[] stacksSharpeningKitGreaterIron = null;
@@ -213,6 +215,13 @@ public final class Craftings
     // 铸造盆合成表
     private static void registerBasinCastings()
     {
+        // 泥水 -> 草方块
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(net.minecraft.init.Blocks.GRASS),
+                        null,
+                        new FluidStack(Fluids.dirtyWater, Material.VALUE_Block),
+                        false, false));
         // 恒星黑曜石
         registerBasinCasting(
                 new CastingRecipe(
@@ -227,6 +236,13 @@ public final class Craftings
 //						RecipeMatch.of(new ItemStack(net.minecraft.init.Blocks.PUMPKIN)),
 //						new FluidStack(TinkerFluids.blood, Material.VALUE_Ingot*8),
 //						true, false));
+        // 血腥南瓜：一颗凝血黏液球对应 160 mB 血，而非普通黏液球的 250 mB。
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.blockBloodyPumpkin),
+                        RecipeMatch.of(new ItemStack(Blocks.blockActivatedPumpkin)),
+                        new FluidStack(TinkerFluids.blood, BLOOD_BALL_VOLUME),
+                        true, false));
         // 血沙
         registerBasinCasting(
                 new CastingRecipe(
@@ -235,12 +251,12 @@ public final class Craftings
                         new FluidStack(TinkerFluids.blood, Material.VALUE_Ingot * 4),
                         true, false));
         // 凝结血沙
-        registerBasinCasting(
-                new CastingRecipe(
-                        new ItemStack(Blocks.blockCoagulatedBloodSand),
-                        RecipeMatch.of(new ItemStack(Blocks.blockBloodSand)),
-                        new FluidStack(TinkerFluids.glass, Material.VALUE_Block),
-                        true, false));
+//        registerBasinCasting(
+//                new CastingRecipe(
+//                        new ItemStack(Blocks.blockCoagulatedBloodSand),
+//                        RecipeMatch.of(new ItemStack(Blocks.blockBloodSand)),
+//                        new FluidStack(TinkerFluids.glass, Material.VALUE_Block),
+//                        true, false));
         // 强化玻璃
         registerBasinCasting(
                 new CastingRecipe(
@@ -424,7 +440,7 @@ public final class Craftings
         registerActivatedSlime(Items.activatedSlimeBallGreen, Fluids.greenSlime, slimeBallVolume);
         registerActivatedSlime(Items.activatedSlimeBallBlue, TinkerFluids.blueslime, slimeBallVolume);
         registerActivatedSlime(Items.activatedSlimeBallPurple, TinkerFluids.purpleSlime, slimeBallVolume);
-        registerActivatedSlime(Items.activatedSlimeBallBlood, TinkerFluids.blood, 160);
+        registerActivatedSlime(Items.activatedSlimeBallBlood, TinkerFluids.blood, BLOOD_BALL_VOLUME);
 
         // 活化黏土：消耗浇筑台上的黏土
         registerTableCasting(

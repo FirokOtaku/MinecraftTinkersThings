@@ -84,6 +84,10 @@
         "data": "fluids/shining_gel.json"
     },
     {
+        "type": "tiths_item",
+        "data": "fluids/witherium.json"
+    },
+    {
         "type": "tiths_potion",
         "data": "potions/potions1.json"
     },

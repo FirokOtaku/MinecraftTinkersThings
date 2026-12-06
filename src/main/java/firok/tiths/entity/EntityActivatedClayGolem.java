@@ -40,10 +40,15 @@ public class EntityActivatedClayGolem extends EntityIronGolem
         speed.setBaseValue(speed.getBaseValue() * 1.25);
     }
 
+    protected boolean canAttackTarget(Entity target)
+    {
+        return !isPlayerCreated() || !(target instanceof EntityPlayer);
+    }
+
     @Override
     public boolean attackEntityAsMob(Entity target)
     {
-        if (isPlayerCreated() && target instanceof EntityPlayer) return false;
+        if (!canAttackTarget(target)) return false;
 
         float damage;
         switch (world.getDifficulty())

@@ -5,6 +5,7 @@ import firok.tiths.client.particle.ParticleType;
 import firok.tiths.client.render.RenderActivatedClayGolem;
 import firok.tiths.client.render.item.RendererEntityItemSoul;
 import firok.tiths.entity.EntityActivatedClayGolem;
+import firok.tiths.entity.EntityBloodyClayGolem;
 import firok.tiths.common.Blocks;
 import firok.tiths.common.Fluids;
 import firok.tiths.common.Items;
@@ -157,6 +158,8 @@ public class ClientRenderRegistry
         );
 
         RenderingRegistry.registerEntityRenderingHandler(EntityActivatedClayGolem.class, RenderActivatedClayGolem::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityBloodyClayGolem.class,
+                manager -> new RenderActivatedClayGolem(manager, "bloody_clay_golem"));
 
         RenderingRegistry.registerEntityRenderingHandler(GrenadeProjectile.class, manager ->
                 new net.minecraft.client.renderer.entity.RenderSnowball<GrenadeProjectile>(

@@ -115,6 +115,31 @@ public final class FragmentationPackItem extends ToolCore
         tooltip.add(attackTooltip(stack));
     }
 
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getTooltipComponents(ItemStack stack, List<String> tooltip)
+    {
+        if (!GrenadeData.isPack(stack)) return;
+        addComponentTooltip(tooltip, GrenadeData.shell(stack), "shell");
+        GrenadeData.shardCounts(stack).forEach((material, count) -> {
+            tooltip.add("");
+            addComponentTooltip(tooltip, material, "shard", count);
+        });
+    }
+
+    @SideOnly(Side.CLIENT)
+    private static void addComponentTooltip(List<String> tooltip, Material material, String key, Object... arguments)
+    {
+        Object[] values = new Object[arguments.length + 1];
+        values[0] = material.getLocalizedNameColored();
+        System.arraycopy(arguments, 0, values, 1, arguments.length);
+        tooltip.add(slimeknights.tconstruct.library.Util.translate("tooltip.tiths.grenade." + key, values));
+        HeadMaterialStats head = material.getStats(MaterialTypes.HEAD);
+        tooltip.addAll(head.getLocalizedInfo());
+        for (ITrait trait : material.getAllTraitsForStats(MaterialTypes.HEAD))
+            tooltip.add(material.getTextColor() + trait.getLocalizedName());
+    }
+
     private static String attackTooltip(ItemStack stack)
     {
         return HeadMaterialStats.formatAttack((float) GrenadeData.shardAttack(stack));

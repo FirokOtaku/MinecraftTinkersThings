@@ -299,6 +299,7 @@ public interface Keys
 
     String blockRoyalEnchantmentTable = prefBlock + "royal_enchantment_table";
     String blockActivatedPumpkin = prefBlock + "activated_pumpkin";
+    String blockBloodyPumpkin = prefBlock + "bloody_pumpkin";
     String blockActivatedFarmland = prefBlock + "activated_farmland";
     String blockSolidCloud = prefBlock + "solid_cloud";
     String blockSolidCloudPassageway = blockSolidCloud + "_passageway";
@@ -520,6 +521,7 @@ public interface Keys
     String nameTraitGluttonic = "gluttonic";
     String nameTraitMaiming = "maiming";
     String nameTraitCarbonizing = "carbonizing";
+    String nameTraitSuperSolid = "super_solid";
     String nameTraitSunPower = "sun_power";
     String nameTraitMoonPower = "moon_power";
     String nameTraitMoonlight = "moonlight";
@@ -540,8 +542,10 @@ public interface Keys
     String nameTraitBrittle = "brittle";
     String nameTraitStarDashing = "star_dashing";
     String nameTraitStructuralWeakness = "structural_weakness";
+    String nameTraitSolidArmor = "solid";
     String nameTraitSoluble = "soluble";
     String nameTraitBirefringent = "birefringent";
+    String nameTraitSharpBlade = "sharp_blade";
     String nameTraitPyroelectric = "pyroelectric";
     String nameTraitShaking = "shaking";
     String nameTraitAntiGrav = "anti_grav";
@@ -660,6 +664,7 @@ public interface Keys
     int colorTraitGluttonic = 0x752b40;
     int colorTraitMaiming = Colors.Crimson;
     int colorTraitCarbonizing = 0x2b2b2b;
+    int colorTraitSuperSolid = Colors.Gold;
     int colorTraitSunPower = 0xff8557;
     int colorTraitMoonPower = 0x5ad3dc;
     int colorTraitMoonlight = 0x85e8de;
@@ -680,8 +685,10 @@ public interface Keys
     int colorTraitBrittle = Colors.PaleTurquoise;
     int colorTraitStarDashing = 0xea7632;
     int colorTraitStructuralWeakness = 0x7a6a58;
+    int colorTraitSolidArmor = Colors.Gray;
     int colorTraitSoluble = Colors.CadetBlue;
     int colorTraitBirefringent = Colors.Indigo;
+    int colorTraitSharpBlade = 0xc0c0c0;
     int colorTraitPyroelectric = Colors.Navy;
     int colorTraitShaking = Colors.Fuchsia;
     int colorTraitAntiGrav = Colors.LightGoldenRodYellow;
@@ -829,6 +836,8 @@ public interface Keys
     int colorPotionExtremeFreezing = 0x7eb6f0;
     int colorPotionStaggering = 0x8a7a5c;
     int colorPotionHotGlued = colorCocoa;
+    int colorPotionOilImmersed = 0x40351c;
+    int colorPotionRuptured = 0xa52a36;
 
     // 状态效果属性修饰符uuid
     String uuidPotionAvatarSpeed = "258A83A5-A3BD-4CFD-842C-B2DF39343C91";

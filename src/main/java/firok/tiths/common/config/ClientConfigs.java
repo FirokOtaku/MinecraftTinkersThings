@@ -34,5 +34,11 @@ public class ClientConfigs
     @Config.LangKey(Configs.pgc + "enable_extreme_freezing_overlay")
     public static boolean enable_extreme_freezing_overlay = true;
 
+    /**
+     * 启用油浸实体着色器 (生物整体染成棕褐色)
+     */
+    @Config.LangKey(Configs.pgc + "enable_oil_immersed_entity_shader")
+    public static boolean enable_oil_immersed_entity_shader = true;
+
     private ClientConfigs() {}
 }
