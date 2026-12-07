@@ -6,6 +6,7 @@ import net.minecraftforge.fluids.FluidStack;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.shared.TinkerFluids;
 
+import static slimeknights.tconstruct.library.materials.Material.VALUE_Block;
 import static slimeknights.tconstruct.library.materials.Material.VALUE_Ingot;
 
 public final class Alloys
@@ -45,11 +46,11 @@ public final class Alloys
                 new FluidStack(Fluids.moltenAltairium, VALUE_Ingot),
                 new FluidStack(Fluids.moltenPolarium, VALUE_Ingot)
         );
-        // 泥水
+        // 泥水: 一块熔融泥土 + 一桶水 -> 一块量泥水
         registerAlloy(
-                new FluidStack(Fluids.dirtyWater, VALUE_Ingot * 2),
-                new FluidStack(TinkerFluids.dirt, VALUE_Ingot),
-                new FluidStack(FluidRegistry.WATER, VALUE_Ingot)
+                new FluidStack(Fluids.dirtyWater, VALUE_Block),
+                new FluidStack(TinkerFluids.dirt, VALUE_Block),
+                new FluidStack(FluidRegistry.WATER, 1000)
         );
         // 深流钢
         registerAlloy(

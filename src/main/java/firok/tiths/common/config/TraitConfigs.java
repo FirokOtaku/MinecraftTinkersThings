@@ -185,6 +185,15 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_watery_out")
     @Config.RangeDouble(min = 0.5, max = 1)
     public static double factor_watery_out = 0.6;
+    @Config.LangKey(Configs.pgt + "delay_parasitic_seed")
+    @Config.RangeInt(min = 1, max = 6000)
+    public static int delay_parasitic_seed = 20;
+    @Config.LangKey(Configs.pgt + "amount_parasitic_seed")
+    @Config.RangeDouble(min = 0, max = 100)
+    public static double amount_parasitic_seed = 2;
+    @Config.LangKey(Configs.pgt + "max_stack_parasitic_seed")
+    @Config.RangeInt(min = 1, max = 20)
+    public static int max_stack_parasitic_seed = 2;
 
     private TraitConfigs() {}
 }

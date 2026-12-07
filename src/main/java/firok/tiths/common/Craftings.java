@@ -2,6 +2,7 @@ package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockTallGrass;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -102,6 +103,17 @@ public final class Craftings
                 Ingredient.fromItems(Item.getItemFromBlock(net.minecraft.init.Blocks.STONE), Item.getItemFromBlock(net.minecraft.init.Blocks.COBBLESTONE)),
                 Ingredient.fromStacks(stacksSharpeningKitAll)
 
+        );
+        // 原种 + 四个原版草 -> 蓝银草种子 (无序)
+        GameRegistry.addShapelessRecipe(
+                new ResourceLocation(TinkersThings.MOD_ID, "blue_silver_grass_seed"),
+                (ResourceLocation) null,
+                new ItemStack(Items.blueSilverGrassSeed),
+                Ingredient.fromStacks(new ItemStack(Items.originSeed)),
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta()))
         );
     }
 
@@ -222,6 +234,13 @@ public final class Craftings
                         null,
                         new FluidStack(Fluids.dirtyWater, Material.VALUE_Block),
                         false, false));
+        // 蠹虫卵 + 一块量泥水 -> 虫蚀草方块
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.blockInfestedGrass),
+                        RecipeMatch.of(new ItemStack(Items.silverfishEggs)),
+                        new FluidStack(Fluids.dirtyWater, Material.VALUE_Block),
+                        true, false));
         // 恒星黑曜石
         registerBasinCasting(
                 new CastingRecipe(

@@ -18,6 +18,7 @@ public class ArmorTraits
     public static AbstractArmorTrait aquatic; // 水生
     public static AbstractArmorTrait arsenicPoisonous; // 砷毒
     public static AbstractArmorTrait beetrootUpgraded; // 甜菜升级
+    public static AbstractArmorTrait blightAura; // 枯萎光环
     public static AbstractArmorTrait buoyant; // 浮力
     public static AbstractArmorTrait capacitor; // 电容
     public static AbstractArmorTrait carbonizing; // 碳化
@@ -57,6 +58,7 @@ public class ArmorTraits
     public static AbstractArmorTrait meshing; // 筛网
     public static AbstractArmorTrait moist; // 湿润
     public static AbstractArmorTrait moonPower; // 月之力量
+    public static AbstractArmorTrait natureAffinity; // 自然亲和
     public static AbstractArmorTrait overHeavy; // 沉重
     public static AbstractArmorTrait panicking; // 威慑
     public static AbstractArmorTrait photosynthetic; // 光合作用
@@ -82,6 +84,7 @@ public class ArmorTraits
     public static AbstractArmorTrait tubeUpgraded; // 导管升级
     public static AbstractArmorTrait turbulent; // 扰动
     public static AbstractArmorTrait vibrating; // 震动
+    public static AbstractArmorTrait vitality; // 生命力
     public static AbstractArmorTrait warmSoft1; // 温软1
     public static AbstractArmorTrait warmSoft2; // 温软2
     public static AbstractArmorTrait warmSoft3; // 温软3
@@ -99,6 +102,7 @@ public class ArmorTraits
         beetrootUpgraded = new TraitArmorTemptUpgraded(nameTraitBeetrootUpgraded, colorTraitBeetrootUpgraded, player -> Datas.Server.instance().hasBeetrootTempt(player))
                 .always(player -> Datas.Server.instance().regBeetrootTempt(player))
                 .toEntity(pigAlive);
+        blightAura = new TraitArmorBlightAura();
         buoyant = new TraitArmorBuoyant();
         capacitor = new TraitArmorCapacitor();
         carbonizing = new TraitArmorCarbonizing();
@@ -141,6 +145,7 @@ public class ArmorTraits
         meshing = new TraitArmorMeshing();
         moist = new TraitArmorMoist();
         moonPower = new TraitArmorMoonPower();
+        natureAffinity = new TraitArmorNatureAffinity();
         overHeavy = new TraitArmorOverHeavy();
 //		panicking=new TraitArmorPanicking();
         photosynthetic = new TraitArmorPhotosynthetic();
@@ -168,6 +173,7 @@ public class ArmorTraits
         tubeUpgraded = new TraitArmorTubeUpgraded();
         turbulent = new TraitArmorTurbulent();
         vibrating = new TraitArmorVibrating();
+        vitality = new TraitArmorVitality();
         warmSoft1 = new TraitArmorWarmSoft(1);
         warmSoft2 = new TraitArmorWarmSoft(2);
         warmSoft3 = new TraitArmorWarmSoft(3);

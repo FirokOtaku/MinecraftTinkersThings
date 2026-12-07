@@ -63,5 +63,6 @@ public final class Potions
     public static BasePotion hot_glued = new PotionHotGlued(); // 热熔胶
     public static BasePotion oil_immersed = new BasePotion(icon("oil_immersed"), true, colorPotionOilImmersed); // 油浸
     public static BasePotion ruptured = new PotionRuptured(); // 割裂
+    public static BasePotion natural_energy = new PotionNaturalEnergy(); // 自然能量
     private Potions() {}
 }

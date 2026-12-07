@@ -93,6 +93,8 @@ public final class Items
     public static final Item activatedSlimeBallBlood = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.BLOOD);
     @Reg(nameOriginSeed)
     public static final Item originSeed = new ItemCustom();
+    @Reg(nameBlueSilverGrassSeed)
+    public static final Item blueSilverGrassSeed = new ItemBlueSilverGrassSeed(); // 蓝银草种子
     @Reg(nameSilkFlossSeed)
     public static final Item silkFlossSeed = new net.minecraft.item.ItemSeeds(Blocks.blockSilkFlossGrass, FARMLAND);
     @Reg(nameSlimeCormSeed)

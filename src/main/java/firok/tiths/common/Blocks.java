@@ -111,6 +111,10 @@ public final class Blocks
     public static final Block blockCorumdum = new BlockCompressed(Material.ROCK).setBeaconBase(); // 钢玉块
     @Reg(Keys.blockCreepSoil)
     public static final Block blockCreepSoil = new BlockCreepSoil(); // 虫苔
+    @Reg(Keys.blockInfestedGrass)
+    public static final Block blockInfestedGrass = new BlockInfestedGrass(); // 虫蚀草方块
+    @Reg(Keys.blockBlueSilverGrass)
+    public static final Block blockBlueSilverGrass = new BlockBlueSilverGrass(); // 蓝银草
     @Reg(Keys.blockDecurrium)
     public static final Block blockDecurrium = new BlockCompressed(); // 深流钢块
     @Reg(Keys.prefBlock + "ender_interfered_block")

@@ -66,6 +66,7 @@ public final class Traits
     public static AbstractTrait netting; // 捕网
     public static AbstractTrait oracular; // 神谕
     public static AbstractTrait peaceEnergetic; // 平和能量
+    public static AbstractTrait parasiticSeed; // 寄生种子
     public static AbstractTrait piercing; // 锥心
     public static AbstractTrait pyroelectric; // 热释电
     public static AbstractTrait radiant; // 辉耀
@@ -95,6 +96,7 @@ public final class Traits
     public static AbstractTrait undeadCalling; // 亡灵呼唤
     public static AbstractTrait unsettled; // 不安定
     public static AbstractTrait vibrating; // 震动
+    public static AbstractTrait vitality; // 生命力
     public static AbstractTrait watery; // 水化
     public static AbstractTrait wither_flowing; // 凋零流动
     public static AbstractProjectileTrait cracking; // 崩裂
@@ -159,6 +161,7 @@ public final class Traits
         netting = new TraitNetting();
         oracular = new TraitOracular();
         peaceEnergetic = new TraitPeaceEnergetic();
+        parasiticSeed = new TraitParasiticSeed();
         piercing = new TraitPiercing();
         pyroelectric = new TraitPyroelectric();
         radiant = new TraitRadiant();
@@ -188,6 +191,7 @@ public final class Traits
         undeadCalling = new TraitUndeadCalling();
         unsettled = new TraitUnsettled();
         vibrating = new TraitVibrating();
+        vitality = new TraitVitality();
         watery = new TraitWatery();
         wither_flowing = new TraitWitherFlowing();
 

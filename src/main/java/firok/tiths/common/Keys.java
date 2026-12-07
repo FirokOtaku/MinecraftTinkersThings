@@ -130,6 +130,9 @@ public interface Keys
     String nameChloroplastDressing = "chloroplast_dressing";
     String nameAmuletIron = prefAmulet + "iron";
     String nameCreepSoil = "creep_soil";
+    String nameInfestedGrass = "infested_grass";
+    String nameBlueSilverGrass = "blue_silver_grass";
+    String nameBlueSilverGrassSeed = "blue_silver_grass_seed";
     String nameImitatium = "imitatium";
     String nameTanatonium = "tanatonium";
     String nameAmuletPerturbance = prefAmulet + "perturbance";
@@ -271,6 +274,8 @@ public interface Keys
     String blockTorrentialCrystal = prefBlock + nameTorrentialCrystal;
     String blockColorfulGlass = prefBlock + nameColorfulGlass;
     String blockCreepSoil = prefBlock + nameCreepSoil;
+    String blockInfestedGrass = prefBlock + nameInfestedGrass;
+    String blockBlueSilverGrass = prefBlock + nameBlueSilverGrass;
     String blockTanatonium = prefBlock + nameTanatonium;
     String blockImitatium = prefBlock + nameImitatium;
     String blockDecurrium = prefBlock + nameDecurrium;
@@ -525,6 +530,7 @@ public interface Keys
     String nameTraitSunPower = "sun_power";
     String nameTraitMoonPower = "moon_power";
     String nameTraitMoonlight = "moonlight";
+    String nameTraitNatureAffinity = "nature_affinity";
     String nameTraitNatureBlessing = "nature_blessing";
     String nameTraitWitherFlowing = "wither_flowing";
     String nameTraitInky = "inky";
@@ -573,6 +579,7 @@ public interface Keys
     String nameTraitGorgeous = "gorgeous";
     String nameTraitGravitomagnetism = "gravitomagnetism";
     String nameTraitPeaceEnergetic = "peace_energetic";
+    String nameTraitParasiticSeed = "parasitic_seed";
     String nameTraitHyper = "hyper";
     String nameTraitDichroic = "dichroic";
     String nameTraitLifeInspiring = "life_inspiring";
@@ -599,6 +606,7 @@ public interface Keys
     String nameTraitWidening = "widening";
     String nameTraitWarmSoft = "warm_soft";
     String nameTraitVibrating = "vibrating";
+    String nameTraitVitality = "vitality";
     String nameTraitCombustionSupporting = "combustion_supporting";
     String nameTraitBlowing = "blowing";
     String nameTraitDeadening = "deadening";
@@ -644,6 +652,7 @@ public interface Keys
     String nameTraitCarrotUpgraded = "carrot_upgraded";
     String nameTraitSeedUpgraded = "seed_upgraded";
     String nameTraitBeetrootUpgraded = "beetroot_upgraded";
+    String nameTraitBlightAura = "blight_aura";
     String nameTraitMoist = "moist";
     String nameTraitKleinField = "klein_field";
     String nameTraitInductance = "inductance";
@@ -668,6 +677,7 @@ public interface Keys
     int colorTraitSunPower = 0xff8557;
     int colorTraitMoonPower = 0x5ad3dc;
     int colorTraitMoonlight = 0x85e8de;
+    int colorTraitNatureAffinity = Colors.Green;
     int colorTraitNatureBlessing = 0x538915;
     int colorTraitWitherFlowing = Colors.DarkSlateGray;
     int colorTraitInky = Colors.Black;
@@ -716,6 +726,7 @@ public interface Keys
     int colorTraitGorgeous = 0x0a7dd6;
     int colorTraitGravitomagnetism = 0x5a4a8c;
     int colorTraitPeaceEnergetic = 0xfff501;
+    int colorTraitParasiticSeed = Colors.Green;
     int colorTraitHyper = 0xa022ff;
     int colorTraitDichroic = 0x536f9e;
     int colorTraitLifeInspiring = 0xf84b5d;
@@ -742,6 +753,7 @@ public interface Keys
     int colorTraitWarmSoft = 0xfff14f;
     int colorTraitPoisonous = 0x467f01;
     int colorTraitVibrating = 0x4a90e2;
+    int colorTraitVitality = Colors.Green;
     int colorTraitCombustionSupporting = 0xa56228;
     int colorTraitBlowing = 0x86b0ed;
     int colorTraitDeadening = 0x59a373;
@@ -787,6 +799,7 @@ public interface Keys
     int colorTraitCarrotUpgraded = 0xfcbe3c;
     int colorTraitSeedUpgraded = 0x9eca6c;
     int colorTraitBeetrootUpgraded = 0xde4557;
+    int colorTraitBlightAura = Colors.Gray;
     int colorTraitMoist = Colors.PowderBlue;
     int colorTraitKleinField = Colors.RoyalBlue;
     int colorTraitInductance = 0x135cc7;
@@ -838,6 +851,7 @@ public interface Keys
     int colorPotionHotGlued = colorCocoa;
     int colorPotionOilImmersed = 0x40351c;
     int colorPotionRuptured = 0xa52a36;
+    int colorPotionNaturalEnergy = Colors.SkyBlue;
 
     // 状态效果属性修饰符uuid
     String uuidPotionAvatarSpeed = "258A83A5-A3BD-4CFD-842C-B2DF39343C91";
@@ -863,6 +877,7 @@ public interface Keys
     String uuidPotionInkyAttackSpeed = "7D2A4B19-0F83-4C6E-B5D2-8E1A93C74F02";
     String uuidPotionExtremeFreezingSpeed = "CC229BC4-D044-473A-ADE1-67AF84E55B28";
     String uuidPotionHotGluedSpeed = "B8E41C2F-6D93-4A17-9F05-3C7E2A1D84B6";
+    String uuidPotionNaturalEnergySpeed = "D9FDF4E8-98DE-42AA-AFFD-89759ABD0561";
     String uuidTraitSolubleSwimSpeed = "E42481C5-6AA3-4A74-A992-22AD533C88CC";
 
     // 燃料热值

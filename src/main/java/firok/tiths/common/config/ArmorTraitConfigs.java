@@ -88,6 +88,21 @@ public class ArmorTraitConfigs
     @Config.LangKey(Configs.pga + "factor_wither_flowing")
     @Config.RangeInt(min = 1, max = 1200)
     public static int factor_wither_flowing = 160;
+    @Config.LangKey(Configs.pga + "interval_blight_aura")
+    @Config.RangeInt(min = 1, max = 1200)
+    public static int interval_blight_aura = 80;
+    @Config.LangKey(Configs.pga + "count_blight_aura")
+    @Config.RangeInt(min = 1, max = 64)
+    public static int count_blight_aura = 4;
+    @Config.LangKey(Configs.pga + "range_blight_aura_x")
+    @Config.RangeInt(min = 0, max = 32)
+    public static int range_blight_aura_x = 8;
+    @Config.LangKey(Configs.pga + "range_blight_aura_y")
+    @Config.RangeInt(min = 0, max = 32)
+    public static int range_blight_aura_y = 3;
+    @Config.LangKey(Configs.pga + "range_blight_aura_z")
+    @Config.RangeInt(min = 0, max = 32)
+    public static int range_blight_aura_z = 8;
 
     private ArmorTraitConfigs() {}
 }
