@@ -63,6 +63,10 @@ import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.EnumActionResult;
+import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.GetCollisionBoxesEvent;
@@ -317,40 +321,50 @@ public class Events
 
     }
 
-    @SubscribeEvent
+    /**
+     * 将蓝银草 / 蓝银皇种入空的原版花盆: 替换为自定义盆栽方块以正确渲染植株.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
     {
         World world = event.getWorld();
         if (world.isRemote) return;
 
-//		try
-//		{
-//			// 石之相变
-//			Entity entity=event.getEntity();
-//			if(entity instanceof EntityPlayer)
-//			{
-//				BlockPos posClicked=event.getPos();
-//				BlockPos posReplace=posClicked.offset(event.getFace());
-//				boolean canReplace=world.getBlockState(posReplace).getBlock().isReplaceable(world,posReplace);
-//
-//				if(canReplace)
-//				{
-//					EntityPlayer player=(EntityPlayer)entity;
-//					ItemStack stackMain=player.getHeldItem(EnumHand.MAIN_HAND);
-//					ItemStack stackSub=player.getHeldItem(EnumHand.OFF_HAND);
-//
-//
-//					if(costStone(stackMain) || costStone(stackSub))
-//					{
-//						world.setBlockState(posReplace,Blocks.COBBLESTONE.getDefaultState());
-//					}
-//				}
-//			}
-//		}
-//		catch (Exception e)
-//		{
-//			e.printStackTrace();
-//		}
+        EntityPlayer player = event.getEntityPlayer();
+        if (player == null) return;
+
+        BlockPos pos = event.getPos();
+        IBlockState state = world.getBlockState(pos);
+        if (state.getBlock() != Blocks.FLOWER_POT) return;
+
+        ItemStack held = event.getItemStack();
+        if (held.isEmpty()) return;
+
+        Block heldBlock = Block.getBlockFromItem(held.getItem());
+        Block potted = null;
+        if (heldBlock == firok.tiths.common.Blocks.blockBlueSilverGrass)
+        {
+            potted = firok.tiths.common.Blocks.blockPottedBlueSilverGrass;
+        }
+        else if (heldBlock == firok.tiths.common.Blocks.blockBlueSilverEmperor)
+        {
+            potted = firok.tiths.common.Blocks.blockPottedBlueSilverEmperor;
+        }
+        if (potted == null) return;
+
+        TileEntityFlowerPot te = world.getTileEntity(pos) instanceof TileEntityFlowerPot
+                ? (TileEntityFlowerPot) world.getTileEntity(pos)
+                : null;
+        if (te == null || !te.getFlowerItemStack().isEmpty()) return;
+
+        world.setBlockState(pos, potted.getDefaultState(), 3);
+        if (!player.capabilities.isCreativeMode)
+        {
+            held.shrink(1);
+        }
+        player.addStat(net.minecraft.stats.StatList.FLOWER_POTTED);
+        event.setCanceled(true);
+        event.setCancellationResult(EnumActionResult.SUCCESS);
     }
 
     @SubscribeEvent

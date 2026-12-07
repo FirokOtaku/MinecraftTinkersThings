@@ -1,6 +1,7 @@
 package firok.tiths.block;
 
 import firok.tiths.common.Items;
+import firok.tiths.util.InnerActions;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.SoundType;
@@ -8,6 +9,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -26,17 +28,23 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
 /**
  * 蓝银草: 可生长的短草植物; 成熟外观同原版高草并固定浅蓝色染色;
- * 徒手掉落种子, 剪刀掉落方块物品; 瞬间破坏.
+ * 徒手掉落种子, 剪刀掉落方块物品; 瞬间破坏;
+ * 成熟时有极低概率长成蓝银皇.
  */
 public class BlockBlueSilverGrass extends BlockBush implements IGrowable, IShearable
 {
     public static final int MAX_AGE = 3;
+    /** 成熟时转化为蓝银皇的概率分子 (分母见 EMPEROR_CHANCE_DENOMINATOR). */
+    public static final int EMPEROR_CHANCE_NUMERATOR = 5;
+    /** 成熟时转化为蓝银皇的概率分母: 万分之五. */
+    public static final int EMPEROR_CHANCE_DENOMINATOR = 10000;
     public static final PropertyInteger AGE = PropertyInteger.create("age", 0, MAX_AGE);
 
     private static final AxisAlignedBB[] AABB = new AxisAlignedBB[]{
@@ -112,7 +120,7 @@ public class BlockBlueSilverGrass extends BlockBush implements IGrowable, IShear
         float chance = soil.getBlock() == Blocks.FARMLAND ? 0.45F : 0.28F;
         if (worldIn.getLightFromNeighbors(pos.up()) >= 9 && rand.nextFloat() < chance)
         {
-            worldIn.setBlockState(pos, withAge(age + 1), 2);
+            applyGrowth(worldIn, pos, age + 1, rand);
         }
     }
 
@@ -132,7 +140,24 @@ public class BlockBlueSilverGrass extends BlockBush implements IGrowable, IShear
     public void grow(World worldIn, Random rand, BlockPos pos, IBlockState state)
     {
         int age = Math.min(MAX_AGE, getAge(state) + 1 + rand.nextInt(2));
-        worldIn.setBlockState(pos, withAge(age), 2);
+        applyGrowth(worldIn, pos, age, rand);
+    }
+
+    /**
+     * 推进生长阶段; 若达到成熟, 以万分之五概率替换为蓝银皇.
+     * 随机刻与骨粉共用此路径.
+     */
+    private void applyGrowth(World worldIn, BlockPos pos, int newAge, Random rand)
+    {
+        if (newAge >= MAX_AGE
+                && rand.nextInt(EMPEROR_CHANCE_DENOMINATOR) < EMPEROR_CHANCE_NUMERATOR)
+        {
+            worldIn.setBlockState(pos, firok.tiths.common.Blocks.blockBlueSilverEmperor.getDefaultState(), 2);
+        }
+        else
+        {
+            worldIn.setBlockState(pos, withAge(newAge), 2);
+        }
     }
 
     @Override
@@ -217,5 +242,12 @@ public class BlockBlueSilverGrass extends BlockBush implements IGrowable, IShear
     public boolean isReplaceable(IBlockAccess worldIn, BlockPos pos)
     {
         return true;
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag advanced)
+    {
+        InnerActions.addInformation(this, tooltip, advanced);
     }
 }

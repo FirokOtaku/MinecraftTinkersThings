@@ -133,6 +133,9 @@ public interface Keys
     String nameInfestedGrass = "infested_grass";
     String nameBlueSilverGrass = "blue_silver_grass";
     String nameBlueSilverGrassSeed = "blue_silver_grass_seed";
+    String nameBlueSilverEmperor = "blue_silver_emperor";
+    String namePottedBlueSilverGrass = "potted_blue_silver_grass";
+    String namePottedBlueSilverEmperor = "potted_blue_silver_emperor";
     String nameImitatium = "imitatium";
     String nameTanatonium = "tanatonium";
     String nameAmuletPerturbance = prefAmulet + "perturbance";
@@ -276,6 +279,9 @@ public interface Keys
     String blockCreepSoil = prefBlock + nameCreepSoil;
     String blockInfestedGrass = prefBlock + nameInfestedGrass;
     String blockBlueSilverGrass = prefBlock + nameBlueSilverGrass;
+    String blockBlueSilverEmperor = prefBlock + nameBlueSilverEmperor;
+    String blockPottedBlueSilverGrass = prefBlock + namePottedBlueSilverGrass;
+    String blockPottedBlueSilverEmperor = prefBlock + namePottedBlueSilverEmperor;
     String blockTanatonium = prefBlock + nameTanatonium;
     String blockImitatium = prefBlock + nameImitatium;
     String blockDecurrium = prefBlock + nameDecurrium;

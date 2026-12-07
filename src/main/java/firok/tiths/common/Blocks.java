@@ -115,6 +115,14 @@ public final class Blocks
     public static final Block blockInfestedGrass = new BlockInfestedGrass(); // 虫蚀草方块
     @Reg(Keys.blockBlueSilverGrass)
     public static final Block blockBlueSilverGrass = new BlockBlueSilverGrass(); // 蓝银草
+    @Reg(Keys.blockBlueSilverEmperor)
+    public static final Block blockBlueSilverEmperor = new BlockBlueSilverEmperor(); // 蓝银皇
+    @Reg(Keys.blockPottedBlueSilverGrass)
+    public static final Block blockPottedBlueSilverGrass = new BlockPottedPlant(
+            () -> new net.minecraft.item.ItemStack(blockBlueSilverGrass)); // 盆栽蓝银草
+    @Reg(Keys.blockPottedBlueSilverEmperor)
+    public static final Block blockPottedBlueSilverEmperor = new BlockPottedPlant(
+            () -> new net.minecraft.item.ItemStack(blockBlueSilverEmperor)); // 盆栽蓝银皇
     @Reg(Keys.blockDecurrium)
     public static final Block blockDecurrium = new BlockCompressed(); // 深流钢块
     @Reg(Keys.prefBlock + "ender_interfered_block")
