@@ -8,6 +8,14 @@ import net.minecraftforge.common.config.Config;
 @Config.LangKey(Configs.c + "trait")
 public class TraitConfigs
 {
+    @Config.Comment("Resilient minimum durability M, shared by tools and armor. Below M, maximum durability becomes M.")
+    @Config.LangKey(Configs.pgt + "min_resilient_durability")
+    @Config.RangeInt(min = 1, max = Integer.MAX_VALUE)
+    public static int min_resilient_durability = 50;
+    @Config.Comment("Resilient bonus durability N, shared by tools and armor. At or above M, adds N maximum durability.")
+    @Config.LangKey(Configs.pgt + "bonus_resilient_durability")
+    @Config.RangeInt(min = 0, max = Integer.MAX_VALUE)
+    public static int bonus_resilient_durability = 100;
     @Config.LangKey(Configs.pgt + "rate_birefringent_damage")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_birefringent_damage = 0.3;

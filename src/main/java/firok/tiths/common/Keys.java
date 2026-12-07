@@ -565,6 +565,7 @@ public interface Keys
     String nameTraitTreasureDetecting = "treasure_detecting";
     String nameTraitCreaky = "creaky";
     String nameTraitUndeadCalling = "undead_calling";
+    String nameTraitResilient = "resilient";
     String nameTraitRepressing = "repressing";
     String nameTraitDrilled = "drilled";
     String nameTraitWrapping = "wrapping";
@@ -712,6 +713,7 @@ public interface Keys
     int colorTraitTreasureDetecting = Colors.GoldenRod;
     int colorTraitCreaky = Colors.DarkSlateGray;
     int colorTraitUndeadCalling = Colors.Gray;
+    int colorTraitResilient = Colors.PaleGoldenRod;
     int colorTraitRepressing = Colors.DarkOliveGreen;
     int colorTraitDrilled = Colors.PaleVioletRed;
     int colorTraitWrapping = 0x2d3d1c;

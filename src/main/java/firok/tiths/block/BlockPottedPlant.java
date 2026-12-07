@@ -1,22 +1,16 @@
 package firok.tiths.block;
 
-import net.minecraft.block.Block;
+import net.minecraft.block.BlockFlowerPot;
 import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.NonNullList;
-import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -29,16 +23,12 @@ import java.util.function.Supplier;
  * 由空手/任意物品右键取出植株并还原为空花盆; 破坏时掉落花盆与植株.
  * 不进入创造物品栏 (通过空的 getSubBlocks).
  */
-public class BlockPottedPlant extends Block
+public class BlockPottedPlant extends BlockFlowerPot
 {
-    private static final AxisAlignedBB FLOWER_POT_AABB =
-            new AxisAlignedBB(0.3125D, 0.0D, 0.3125D, 0.6875D, 0.375D, 0.6875D);
-
     private final Supplier<ItemStack> plantStack;
 
     public BlockPottedPlant(Supplier<ItemStack> plantStack)
     {
-        super(Material.CIRCUITS);
         this.plantStack = plantStack;
         this.setHardness(0.0F);
         this.setSoundType(SoundType.STONE);
@@ -50,45 +40,10 @@ public class BlockPottedPlant extends Block
     }
 
     @Override
-    public AxisAlignedBB getBoundingBox(IBlockState state, IBlockAccess source, BlockPos pos)
+    public boolean hasTileEntity(IBlockState state)
     {
-        return FLOWER_POT_AABB;
-    }
-
-    @Override
-    public boolean isOpaqueCube(IBlockState state)
-    {
+        // 植株由盆栽方块的类型决定，旧存档和新放置的盆栽都无需花盆方块实体。
         return false;
-    }
-
-    @Override
-    public boolean isFullCube(IBlockState state)
-    {
-        return false;
-    }
-
-    @Override
-    public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face)
-    {
-        return BlockFaceShape.UNDEFINED;
-    }
-
-    @Override
-    public boolean canPlaceBlockAt(World worldIn, BlockPos pos)
-    {
-        IBlockState down = worldIn.getBlockState(pos.down());
-        return super.canPlaceBlockAt(worldIn, pos)
-                && down.isSideSolid(worldIn, pos.down(), EnumFacing.UP);
-    }
-
-    @Override
-    public void neighborChanged(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos)
-    {
-        if (!worldIn.getBlockState(pos.down()).isSideSolid(worldIn, pos.down(), EnumFacing.UP))
-        {
-            this.dropBlockAsItem(worldIn, pos, state, 0);
-            worldIn.setBlockToAir(pos);
-        }
     }
 
     @Override
@@ -118,24 +73,12 @@ public class BlockPottedPlant extends Block
     @Override
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune)
     {
-        drops.add(new ItemStack(Blocks.FLOWER_POT));
+        super.getDrops(drops, world, pos, state, fortune);
         drops.add(createPlantStack());
     }
 
     @Override
-    public Item getItemDropped(IBlockState state, java.util.Random rand, int fortune)
-    {
-        return Item.getItemFromBlock(Blocks.FLOWER_POT);
-    }
-
-    @Override
-    public int quantityDropped(java.util.Random random)
-    {
-        return 0;
-    }
-
-    @Override
-    public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player)
+    public ItemStack getItem(World world, BlockPos pos, IBlockState state)
     {
         return createPlantStack();
     }
@@ -145,12 +88,5 @@ public class BlockPottedPlant extends Block
     public void getSubBlocks(CreativeTabs itemIn, NonNullList<ItemStack> items)
     {
         // 盆栽不单独出现在创造栏, 通过向空花盆右键植株获得
-    }
-
-    @SideOnly(Side.CLIENT)
-    @Override
-    public BlockRenderLayer getRenderLayer()
-    {
-        return BlockRenderLayer.CUTOUT;
     }
 }

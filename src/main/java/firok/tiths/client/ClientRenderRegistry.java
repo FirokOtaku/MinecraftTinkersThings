@@ -17,6 +17,7 @@ import firok.tiths.item.ItemProfessionSpawnEgg;
 import firok.tiths.item.ItemTraitToken;
 import firok.tiths.entity.item.EntityItemSoul;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockFlowerPot;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
@@ -243,6 +244,11 @@ public class ClientRenderRegistry
             }
         }
         ModelLoader.setCustomStateMapper(Blocks.blockFarmStoneWater, new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
+        // 盆栽的模型由方块决定，对应 blockstates JSON 中的 normal 变体。
+        StateMap.Builder pottedPlantStateMap = new StateMap.Builder()
+                .ignore(BlockFlowerPot.LEGACY_DATA, BlockFlowerPot.CONTENTS);
+        ModelLoader.setCustomStateMapper(Blocks.blockPottedBlueSilverGrass, pottedPlantStateMap.build());
+        ModelLoader.setCustomStateMapper(Blocks.blockPottedBlueSilverEmperor, pottedPlantStateMap.build());
         for (Field field : Fluids.class.getDeclaredFields())
         {
             try

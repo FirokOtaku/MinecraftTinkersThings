@@ -72,6 +72,7 @@ public final class Traits
     public static AbstractTrait radiant; // 辉耀
     public static AbstractTrait rancher; // 牧场主
     public static AbstractTrait recombining; // 重组
+    public static AbstractTrait resilient; // 坚韧
     public static AbstractTrait respecting; // 尊重
     public static AbstractTrait repressing; // 压制
     public static AbstractTrait retrospective; // 后知
@@ -167,6 +168,7 @@ public final class Traits
         radiant = new TraitRadiant();
         rancher = new TraitRancher();
         recombining = new TraitRecombining();
+        resilient = new TraitResilient();
         respecting = new TraitRespecting();
         repressing = new TraitRepressing();
         retrospective = new TraitRetrospective();

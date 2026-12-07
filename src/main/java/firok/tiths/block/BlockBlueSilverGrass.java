@@ -56,11 +56,20 @@ public class BlockBlueSilverGrass extends BlockBush implements IGrowable, IShear
 
     public BlockBlueSilverGrass()
     {
+        this(true);
+    }
+
+    /** 允许无生长阶段的变种复用植物行为, 而不添加 AGE 状态或随机生长. */
+    protected BlockBlueSilverGrass(boolean growing)
+    {
         super(Material.VINE);
         this.setHardness(0.0F);
         this.setSoundType(SoundType.PLANT);
-        this.setTickRandomly(true);
-        this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
+        this.setTickRandomly(growing);
+        if (growing)
+        {
+            this.setDefaultState(this.blockState.getBaseState().withProperty(AGE, 0));
+        }
         this.disableStats();
     }
 
