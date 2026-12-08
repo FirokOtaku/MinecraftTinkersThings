@@ -298,8 +298,6 @@ public final class Items
     public static final Item prehnite = new ItemCustom(); // 葡萄石
     @Reg(nameProustite)
     public static final Item proustite = new ItemCustom(); // 硫砷银
-    @Reg(namePyrophyllite)
-    public static final Item pyrophyllite = new ItemCustom(); // 叶蜡石
     // 唱片
     @Reg(value = Keys.recordTinkersEfforts, od = {"record"})
     public static final Item recordTinkersEfforts = new ItemRecord(Keys.recordTinkersEfforts, SoundEvents.recordTinkersEfforts);

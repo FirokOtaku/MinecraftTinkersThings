@@ -54,8 +54,6 @@ public class TithsOreSpawnPlugin implements IOreSpawnPlugin
                         .create())
                 .create());
 
-        addOverworldSpawn(api, "block_sea_grass", api.getFeatureBuilder().setFeature("tiths-seabed")
-                .setParameter("frequency", 0.4f).create());
         addOverworldSpawn(api, Keys.oreTorrentialCrystal, api.getFeatureBuilder().setFeature("tiths-seabed")
                 .setParameter("replaceFloor", true).create());
         addOverworldSpawn(api, Keys.oreTreeRoot, api.getFeatureBuilder().setFeature("tiths-tree-root").create());

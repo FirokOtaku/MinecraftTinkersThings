@@ -201,6 +201,12 @@ public class TinkersThings
 
         IngredientFactories.trigger();
         SearedBuildingMaterials.init();
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingLog, 5, 5);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingLeaves, 30, 60);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingPlanks, 5, 20);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingSlab, 5, 20);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingDoubleSlab, 5, 20);
+        net.minecraft.init.Blocks.FIRE.setFireInfo(Blocks.livingStairs, 5, 20);
         Craftings.registerAllCraftings();
         Alloys.registerAlloys();
         //  SmeltingRegistry.register(); // Registers smelting recipes

@@ -243,6 +243,16 @@ public class ClientRenderRegistry
                 e.printStackTrace();
             }
         }
+        ModelLoader.setCustomStateMapper(Blocks.livingLeaves, new StateMap.Builder()
+                .ignore(net.minecraft.block.BlockLeaves.CHECK_DECAY, net.minecraft.block.BlockLeaves.DECAYABLE).build());
+        ModelLoader.setCustomStateMapper(Blocks.livingSapling, new StateMap.Builder()
+                .ignore(net.minecraft.block.BlockSapling.TYPE, net.minecraft.block.BlockSapling.STAGE).build());
+        ModelLoader.setCustomStateMapper(Blocks.livingPlanks, new StateMap.Builder()
+                .ignore(net.minecraft.block.BlockPlanks.VARIANT).build());
+        ModelLoader.setCustomStateMapper(Blocks.livingSlab, new StateMap.Builder()
+                .ignore(firok.tiths.block.BlockLivingSlab.VARIANT).build());
+        ModelLoader.setCustomStateMapper(Blocks.livingDoubleSlab, new StateMap.Builder()
+                .ignore(firok.tiths.block.BlockLivingSlab.VARIANT).build());
         ModelLoader.setCustomStateMapper(Blocks.blockFarmStoneWater, new StateMap.Builder().ignore(BlockLiquid.LEVEL).build());
         // 盆栽的模型由方块决定，对应 blockstates JSON 中的 normal 变体。
         StateMap.Builder pottedPlantStateMap = new StateMap.Builder()

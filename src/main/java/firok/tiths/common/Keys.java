@@ -56,7 +56,7 @@ public interface Keys
     String nameTourmaline = "tourmaline";
     String nameCorundum = "corundum";
     String nameNitre = "nitre";
-    String namePyrophyllite = "pyrophyllite";
+    String nameLivingWood = "living_wood";
     String nameIcelandSpar = "iceland_spar";
     String nameRutile = "rutile";
     String nameTitanium = "titanium";
@@ -244,7 +244,6 @@ public interface Keys
     String blockTourmaline = prefBlock + nameTourmaline;
     String blockCorundum = prefBlock + nameCorundum;
     String blockNitre = prefBlock + nameNitre;
-    String blockPyrophyllite = prefBlock + namePyrophyllite;
     String blockIcelandSpar = prefBlock + nameIcelandSpar;
     String blockTitanium = prefBlock + nameTitanium;
     String blockPolarium = prefBlock + namePolarium;
@@ -340,7 +339,6 @@ public interface Keys
     String oreTourmaline = prefOre + nameTourmaline;
     String oreCorundum = prefOre + nameCorundum;
     String oreNitre = prefOre + nameNitre;
-    String orePyrophyllite = prefOre + namePyrophyllite;
     String oreIcelandSpar = prefOre + nameIcelandSpar;
     String oreRutile = prefOre + nameRutile;
     String orePolarium = prefOre + namePolarium;
@@ -456,7 +454,7 @@ public interface Keys
     int colorTourmaline = Colors.DarkBlue;
     int colorCorundum = 0x85323c;
     int colorNitre = Colors.LightGray;
-    int colorPyrophyllite = Colors.LightGreen;
+    int colorLivingWood = Colors.LightGreen;
     int colorIcelandSpar = Colors.LightSteelBlue;
     int colorTitanium = 0xaaceef; //
     int colorPolarium = 0x6aa7d9; //

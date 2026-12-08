@@ -66,8 +66,6 @@ public class WorldGenConfigs
     public static String prehnite = "type=common; time_chunk=2; rate_single=0.3; size=2; min_y=0; max_y=11";
     @Config.LangKey(Configs.pwg + nameProustite) // 硫砷银矿 - 宝石类
     public static String proustite = "type=common; time_chunk=2; rate_single=0.6; size=2; min_y=20; max_y=100; strategy_dim=ONLY_WHITELIST; dims=-1; selector=netherrack";
-    @Config.LangKey(Configs.pwg + namePyrophyllite) // 叶蜡石 - 宝石类
-    public static String pyrophyllite = "type=common; time_chunk=1; rate_single=0.7; size=2; min_y=30; max_y=80; strategy_biome=ONLY_WHITELIST; biomes=$forest";
     @Config.LangKey(Configs.pwg + nameRedins) // 虹辉石 - 宝石
     public static String redins = "type=common; time_chunk=1; rate_single=0.7; size=2; min_y=0; max_y=40";
     @Config.LangKey(Configs.pwg + "solid_dirt") // 硬实泥土

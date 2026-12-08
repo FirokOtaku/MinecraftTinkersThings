@@ -249,7 +249,6 @@ item.tiths.polisher.name=打磨剂
 item.tiths.potos.name=泊水石 (WIP)
 item.tiths.prehnite.name=葡萄石
 item.tiths.proustite.name=硫砷银
-item.tiths.pyrophyllite.name=叶蜡石
 item.tiths.record_tinkers_efforts.name=音乐唱片
 item.tiths.record_tinkers_enemy.name=音乐唱片
 item.tiths.record_tinkers_imagination.name=音乐唱片
@@ -387,7 +386,6 @@ tile.tiths.block_punji_obsidian.name=黑曜石钉
 tile.tiths.block_punji_obsidian.desc=
 tile.tiths.block_punji_sponge.name=海绵钉
 tile.tiths.block_punji_sponge.desc=软绵绵的, 不会造成伤害
-tile.tiths.block_pyrophyllite.name=叶蜡石块
 tile.tiths.block_redins.name=虹辉石块
 tile.tiths.block_royal_alloy.name=奢华合金块
 tile.tiths.block_sea_grass.name=海草
@@ -445,7 +443,6 @@ tile.tiths.ore_polarium.name=勾陈矿
 tile.tiths.ore_potos.name=泊水石矿
 tile.tiths.ore_prehnite.name=葡萄石矿
 tile.tiths.ore_proustite.name=硫砷银矿
-tile.tiths.ore_pyrophyllite.name=叶蜡石矿
 tile.tiths.ore_redins.name=虹辉石矿
 tile.tiths.ore_rutile.name=金红石矿
 tile.tiths.ore_shell.name=贝壳矿
@@ -675,7 +672,7 @@ material.oraclium.name=神谕钢
 material.polarium.name=勾陈
 material.prehnite.name=葡萄石
 material.proustite.name=硫砷银
-material.pyrophyllite.name=叶蜡石
+material.living_wood.name=生命木
 material.redins.name=虹辉石
 material.royal_alloy.name=奢华合金
 material.shell.name=贝壳
@@ -1339,6 +1336,10 @@ config.tiths.gameplay=游戏性设定
 config.tiths.gameplay.tooltip=调整游戏性设定
 config.tiths.gameplay.enable_royal=启用奢华合金简易合成
 config.tiths.gameplay.enable_royal.tooltip=若启用, 奢华合金将使用铁+金配方合成, 否则是铁+金+牛奶
+config.tiths.gameplay.enable_enterman_melting_recipe=启用末影人生物冶炼配方
+config.tiths.gameplay.enable_enterman_melting_recipe.tooltip=若启用, 将可以在冶炼炉内将末影人冶炼为末影乱流
+config.tiths.gameplay.amount_enterman_melting_output=末影人生物冶炼产出量
+config.tiths.gameplay.amount_enterman_melting_output.tooltip=决定末影人冶炼配方的单次产出量
 config.tiths.gameplay.enable_fulgurite_generation=启用闪电熔岩生成
 config.tiths.gameplay.crystallizer_fluid_capacity=结晶器单种流体容量上限
 config.tiths.gameplay.crystallizer_fluid_capacity.tooltip=结晶器内每种流体可存储的最大容量 (单位 mB), 默认为 8 块熔融量
@@ -1577,7 +1578,6 @@ config.tiths.world_gens.opal=欧珀
 config.tiths.world_gens.polarium=勾陈
 config.tiths.world_gens.prehnite=葡萄石
 config.tiths.world_gens.proustite=硫砷银
-config.tiths.world_gens.pyrophyllite=叶蜡石
 config.tiths.world_gens.redins=虹辉石
 config.tiths.world_gens.solid_dirt=硬实泥土
 config.tiths.world_gens.solid_sand=硬实啥子
@@ -1630,3 +1630,14 @@ entity.Villager.armor_tinker=盔甲匠人
 ## itemGroup
 
 itemGroup.tiths=匠魂扩增
+
+
+
+
+tile.tiths.living_log.name=生命木原木
+tile.tiths.living_leaves.name=生命木树叶
+tile.tiths.living_sapling.name=生命木树苗
+tile.tiths.living_planks.name=生命木木板
+tile.tiths.living_slab.name=生命木台阶
+tile.tiths.living_double_slab.name=生命木双层台阶
+tile.tiths.living_stairs.name=生命木楼梯

@@ -43,6 +43,9 @@ public class SeabedFeatureGenerator extends FeatureBase implements IFeature
         final JsonObject params = spawn.getFeature().getFeatureParameters();
 
         mergeDefaults(params, getDefaultParameters());
+        // Retired sea-grass rules (including old external OS3 configs) must not
+        // generate plants. The seabed feature now only replaces the ocean floor.
+        if (!params.get("replaceFloor").getAsBoolean()) return;
         if (!canTrigger(random, params.get("frequency").getAsFloat())) return;
 
         int x = pos.getXStart() + random.nextInt(16);
@@ -55,8 +58,9 @@ public class SeabedFeatureGenerator extends FeatureBase implements IFeature
 
         boolean replaceFloor = params.get("replaceFloor").getAsBoolean();
         IBlockState output = spawn.getBlocks().count() == 0
-                ? (replaceFloor ? firok.tiths.common.Blocks.oreTorrentialCrystal : firok.tiths.common.Blocks.blockSeaGrass).getDefaultState()
+                ? firok.tiths.common.Blocks.oreTorrentialCrystal.getDefaultState()
                 : spawn.getBlocks().getRandomBlock(random);
+        if (output.getBlock() == firok.tiths.common.Blocks.blockSeaGrass) return;
         if (replaceFloor)
         {
             BlockPos floor = water.down();

@@ -267,7 +267,6 @@ public final class $Ignore_OreSpawnProviderGenerator
         amounts.put("polarium", new OreAmount(5.5, 3, 6));
         amounts.put("prehnite", new OreAmount(3.75, 1, 1));
         amounts.put("proustite", new OreAmount(4.5, 6, 11));
-        amounts.put("pyrophyllite", new OreAmount(3.5, 4, 7));
         amounts.put("redins", new OreAmount(2.75, 2, 5));
         amounts.put("spinel", new OreAmount(4.5, 1, 2));
         amounts.put("sun_stone", new OreAmount(1.75, 1, 2));

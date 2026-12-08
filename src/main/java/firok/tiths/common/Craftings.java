@@ -1,8 +1,10 @@
 package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
+import firok.tiths.common.config.GameplayConfigs;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTallGrass;
+import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -65,7 +67,7 @@ public final class Craftings
         );
         stacksSharpeningKitGreaterIron = getStacksOfPart(
                 MaterialTypes.HEAD,
-                m -> ((HeadMaterialStats) m.getStats(MaterialTypes.HEAD)).harvestLevel >= HarvestLevels.IRON,
+                m -> !Material.UNKNOWN.equals(m) && ((HeadMaterialStats) m.getStats(MaterialTypes.HEAD)).harvestLevel >= HarvestLevels.IRON,
                 TinkerTools.sharpeningKit::getItemstackWithMaterial
         );
 
@@ -75,6 +77,7 @@ public final class Craftings
         registerTableCastings();
         registerFuels();
         registerSmelting();
+        registerEntityMeltings();
     }
 
     private static void registerCustom()
@@ -104,16 +107,17 @@ public final class Craftings
                 Ingredient.fromStacks(stacksSharpeningKitAll)
 
         );
-        // 原种 + 四个原版草 -> 蓝银草种子 (无序)
+        // 原种 + 四个原版草 + 水桶 -> 一格可继续生长的水草 (无序; vanilla returns the empty bucket).
         GameRegistry.addShapelessRecipe(
-                new ResourceLocation(TinkersThings.MOD_ID, "blue_silver_grass_seed"),
+                new ResourceLocation(TinkersThings.MOD_ID, "sea_grass"),
                 (ResourceLocation) null,
-                new ItemStack(Items.blueSilverGrassSeed),
+                new ItemStack(Blocks.blockSeaGrass),
                 Ingredient.fromStacks(new ItemStack(Items.originSeed)),
                 Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
                 Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
                 Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
-                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta()))
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Blocks.TALLGRASS, 1, BlockTallGrass.EnumType.GRASS.getMeta())),
+                Ingredient.fromStacks(new ItemStack(net.minecraft.init.Items.WATER_BUCKET))
         );
     }
 
@@ -227,6 +231,10 @@ public final class Craftings
     // 铸造盆合成表
     private static void registerBasinCastings()
     {
+        // Consume one oak leaf block and one ingot (144 mB) of molten chloroplast.
+        registerBasinCasting(new CastingRecipe(new ItemStack(Blocks.livingLeaves),
+                RecipeMatch.of(new ItemStack(net.minecraft.init.Blocks.LEAVES, 1, 0)),
+                new FluidStack(Fluids.moltenChloroplast, Material.VALUE_Ingot), true, false));
         // 泥水 -> 草方块
         registerBasinCasting(
                 new CastingRecipe(
@@ -556,6 +564,15 @@ public final class Craftings
         addSmelting(new ItemStack(Items.flesh), new ItemStack(Items.fleshCooked), 5);
         addSmelting(new ItemStack(Items.dustStoneCoalMixed), new ItemStack(TinkerCommons.materials, 1, 0), 1);
 
+    }
+
+    // 生物冶炼配方
+    private static void registerEntityMeltings()
+    {
+        if(GameplayConfigs.enable_enterman_melting_recipe)
+        {
+            TinkerRegistry.registerEntityMelting(EntityEnderman.class, new FluidStack(Fluids.moltenEnderTurbulence, 20));
+        }
     }
 
     // 下面这个以后可能用到

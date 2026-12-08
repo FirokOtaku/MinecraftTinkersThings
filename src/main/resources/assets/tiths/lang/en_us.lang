@@ -250,7 +250,6 @@ item.tiths.polisher.name=Polisher
 item.tiths.potos.name=Potos (WIP)
 item.tiths.prehnite.name=Prehnite
 item.tiths.proustite.name=Proustite
-item.tiths.pyrophyllite.name=Pyrophyllite
 item.tiths.record_tinkers_efforts.name=Music Disc
 item.tiths.record_tinkers_enemy.name=Music Disc
 item.tiths.record_tinkers_imagination.name=Music Disc
@@ -387,7 +386,6 @@ tile.tiths.block_punji_obsidian.name=Obsidian Punji
 tile.tiths.block_punji_obsidian.desc=
 tile.tiths.block_punji_sponge.name=Sponge Punji
 tile.tiths.block_punji_sponge.desc=Soft, no harm
-tile.tiths.block_pyrophyllite.name=Block of Pyrophyllite
 tile.tiths.block_redins.name=Block of Redins
 tile.tiths.block_royal_alloy.name=Block of Royal Alloy
 tile.tiths.block_sea_grass.name=Sea Grass
@@ -445,7 +443,6 @@ tile.tiths.ore_polarium.name=Polarium Ore
 tile.tiths.ore_potos.name=Potos Ore
 tile.tiths.ore_prehnite.name=Prehnite Ore
 tile.tiths.ore_proustite.name=Proustite Ore
-tile.tiths.ore_pyrophyllite.name=Pyrophyllite Ore
 tile.tiths.ore_redins.name=Redins Ore
 tile.tiths.ore_rutile.name=Rutile Ore
 tile.tiths.ore_shell.name=Shell Ore
@@ -676,7 +673,7 @@ material.oraclium.name=Oraclium
 material.polarium.name=Polarium
 material.prehnite.name=Prehnite
 material.proustite.name=Proustite
-material.pyrophyllite.name=Pyrophyllite
+material.living_wood.name=Living Wood
 material.redins.name=Redins
 material.royal_alloy.name=Royal Alloy
 material.shell.name=Shell
@@ -1339,6 +1336,10 @@ config.tiths.gameplay=Gameplay
 config.tiths.gameplay.tooltip=Adjust gameplay settings
 config.tiths.gameplay.enable_royal=Enable easy crafting of royal alloy
 config.tiths.gameplay.enable_royal.tooltip=If enabled, the royal alloy will be crafted by iron + gold, otherwise it will be iron + gold + milk
+config.tiths.gameplay.enable_enterman_melting_recipe=Enable entity melting recipe of Enterman
+config.tiths.gameplay.enable_enterman_melting_recipe.tooltip=If enabled, Enterman could be melt into Enter Turbulence fluid in Smeltery
+config.tiths.gameplay.amount_enterman_melting_output=Amount of Enderman entity melting recipe output
+config.tiths.gameplay.amount_enterman_melting_output.tooltip=Adjust the output amount of Enderman entity melting recipe
 config.tiths.gameplay.enable_fulgurite_generation=Enable Fulgurite Generation
 config.tiths.gameplay.crystallizer_fluid_capacity=Crystallizer fluid capacity per type
 config.tiths.gameplay.crystallizer_fluid_capacity.tooltip=Max mB stored per fluid type in a crystallizer (default: 8 blocks of molten material)
@@ -1577,7 +1578,6 @@ config.tiths.world_gens.opal=Opal
 config.tiths.world_gens.polarium=Polarium
 config.tiths.world_gens.prehnite=Prehnite
 config.tiths.world_gens.proustite=Proustite
-config.tiths.world_gens.pyrophyllite=Pyrophyllite
 config.tiths.world_gens.redins=Redins
 config.tiths.world_gens.solid_dirt=Solid Dirt
 config.tiths.world_gens.solid_sand=Solid Sand
@@ -1628,3 +1628,14 @@ entity.Villager.armor_tinker=Armor Tinker
 ## itemGroup
 
 itemGroup.tiths=Tinkers' Things
+
+
+
+
+tile.tiths.living_log.name=Living Log
+tile.tiths.living_leaves.name=Living Leaves
+tile.tiths.living_sapling.name=Living Sapling
+tile.tiths.living_planks.name=Living Planks
+tile.tiths.living_slab.name=Living Wood Slab
+tile.tiths.living_double_slab.name=Living Wood Double Slab
+tile.tiths.living_stairs.name=Living Wood Stairs

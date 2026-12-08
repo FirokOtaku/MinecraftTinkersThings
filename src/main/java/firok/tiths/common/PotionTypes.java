@@ -100,8 +100,6 @@ public final class PotionTypes
         addMix(illuminating, net.minecraft.init.Items.REDSTONE, long_illuminating);
         addMix(illuminating, net.minecraft.init.Items.GLOWSTONE_DUST, strong_illuminating);
 
-        // 叶蜡石 -> 蔽叶药水
-        addMix(WATER, Items.pyrophyllite, leaves_hiding);
         addMix(leaves_hiding, net.minecraft.init.Items.REDSTONE, long_leaves_hiding);
         addMix(leaves_hiding, net.minecraft.init.Items.GLOWSTONE_DUST, strong_leaves_hiding);
     }

@@ -223,12 +223,33 @@ public final class Blocks
 //	public static final Block blockPunjiObsidian = new BlockPunjiObsidian(); // 黑曜石钉
     @Reg(Keys.blockPunji + "_sponge")
     public static final Block blockPunjiSponge = new BlockPunjiSoft(); // 海绵钉
-    @Reg(Keys.blockPyrophyllite)
-    public static final Block blockPyrophyllite = new BlockCompressed(Material.ROCK); // 叶蜡石块
     @Reg(Keys.blockRoyalAlloy)
     public static final Block blockRoyalAlloy = new BlockCompressed().setBeaconBase(); // 奢华合金块
     @Reg(Keys.blockRedins)
     public static final Block blockRuby = new BlockCompressed(Material.ROCK).setBeaconBase(); // 虹辉石块
+    @Reg(value = "living_log", od = {"logWood"})
+    public static final BlockLivingLog livingLog = new BlockLivingLog();
+    @Reg(value = "living_leaves", od = {"treeLeaves"})
+    public static final BlockLivingLeaves livingLeaves = new BlockLivingLeaves();
+    @Reg(value = "living_sapling", od = {"treeSapling"})
+    public static final BlockLivingSapling livingSapling = new BlockLivingSapling();
+    @Reg(value = "living_planks", od = {"plankWood"})
+    public static final Block livingPlanks = new net.minecraft.block.BlockPlanks()
+    {
+        @Override
+        public void getSubBlocks(net.minecraft.creativetab.CreativeTabs tab, net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> list)
+        { list.add(new net.minecraft.item.ItemStack(this)); }
+        @Override
+        public int damageDropped(net.minecraft.block.state.IBlockState state) { return 0; }
+    };
+    @Reg(value = "living_slab", od = {"slabWood"})
+    @CustomItemBlock(firok.tiths.item.ItemLivingSlab.class)
+    public static final BlockLivingSlab livingSlab = new BlockLivingSlab();
+    @Reg("living_double_slab")
+    public static final BlockLivingSlab livingDoubleSlab = new BlockLivingSlab.Double();
+    @Reg(value = "living_stairs", od = {"stairWood"})
+    public static final Block livingStairs = new net.minecraft.block.BlockStairs(livingPlanks.getDefaultState()) {};
+
     @Reg(Keys.blockSeaGrass)
     public static final BlockSeaGrass blockSeaGrass = new BlockSeaGrass(); // 海草
     @Reg(Keys.prefBlock + "shacking_dispenser")
@@ -356,9 +377,6 @@ public final class Blocks
     @Reg(Keys.oreProustite)
     @GenConfig(Keys.nameProustite)
     public static final Block oreProustite = new BlockOre(Items.proustite, 1, 1, 1, 4, 6).setRareOre(); // 硫砷银矿
-    @Reg(Keys.orePyrophyllite)
-    @GenConfig(Keys.namePyrophyllite)
-    public static final Block orePyrophyllite = new BlockOre(Items.pyrophyllite, 1, 2, 1, 3, 5).setCommonOre(); // 叶蜡石矿
     @Reg(value = Keys.oreRedins)
     @GenConfig(Keys.nameRedins)
     public static final Block oreRedins = new BlockOre(Items.redins, 1, 1, 1, 6, 10).setRareOre(); // 虹辉石矿

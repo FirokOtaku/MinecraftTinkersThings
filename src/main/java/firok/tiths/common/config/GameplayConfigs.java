@@ -14,6 +14,18 @@ public class GameplayConfigs
     @Config.RequiresMcRestart
     public static boolean enable_royal_alloy_easy_crafting = false;
     /**
+     * 启用末影人的生物冶炼配方
+     */
+    @Config.LangKey(Configs.pgg + "enable_enterman_melting_recipe")
+    @Config.RequiresMcRestart
+    public static boolean enable_enterman_melting_recipe = true;
+    /**
+     * 末影人单次冶炼产出量
+     * */
+    @Config.LangKey(Configs.pgg + "amount_enterman_melting_output")
+    @Config.RequiresMcRestart
+    public static int amount_enterman_melting_output = 200;
+    /**
      * 启用闪电熔岩生成
      */
     @Config.LangKey(Configs.pgg + "enable_fulgurite_generation")

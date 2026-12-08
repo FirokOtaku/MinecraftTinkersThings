@@ -34,7 +34,7 @@
 ⭕|金属|河鼓|altairium|星绽|采集
 ⭕|金属|可可|cocoa|美味|采集||Chocolate
 ⭕|木石|硝石|nitre|可溶|采集
-⭕|木石|叶蜡石|pyrophyllite|生态|采集||LightGreen
+⭕|木石|生命木|living_wood|生态|采集||LightGreen
 📕|木石|藻绿石|algae|生态 吝啬|采集
 ⭕|木石|冰洲石|iceland spar|双折|采集
 ⭕|木石|尖晶石|spinel|撼击|采集

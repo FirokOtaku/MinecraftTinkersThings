@@ -34,7 +34,7 @@ Progress|Type|Name|ID|Modifiers|Source|Description|Color
 ⭕|Metal|Altairium|altairium|Star Dashing|Mining
 ⭕|Metal|Cocoa|cocoa|Delicious|Mining||Chocolate
 ⭕|Wood & Stone|Nitre|nitre|Soluble|Mining
-⭕|Wood & Stone|Pyrophyllite|pyrophyllite|Ecological|Mining||LightGreen
+⭕|Wood & Stone|Living Wood|living_wood|Ecological|Mining||LightGreen
 📕|Wood & Stone|Algae|algae|Ecological, Stingy|Mining
 ⭕|Wood & Stone|Iceland Spar|iceland spar|Birefringent|Mining
 ⭕|Wood & Stone|Spinel|spinel|Shaking|Mining

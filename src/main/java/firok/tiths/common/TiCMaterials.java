@@ -386,7 +386,7 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 5.5, traits = {})
     public static final Material icelandSpar = new $Material(nameIcelandSpar, colorIcelandSpar)
             .addItemAsIngot(Items.icelandSpar);
-    @Compo(value = namePyrophyllite, traitsTool = {nameTraitGreen, nameTraitRancher, nameTraitFarmer}, traitsBow = {nameTraitEcological}, traitsArmor = {nameTraitLeavesHiding})
+    @Compo(value = nameLivingWood, traitsTool = {nameTraitGreen, nameTraitRancher, nameTraitFarmer}, traitsBow = {nameTraitEcological}, traitsArmor = {nameTraitLeavesHiding})
     @CompoHead(durability = 240, miningspeed = 1.9, attack = 4, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.75, durability = -250, traits = {})
     @CompoExtra(extraDurability = 65, traits = {})
@@ -394,8 +394,8 @@ public final class TiCMaterials
     @CompoArmorCore(durability = 5.6, defense = 7.5, traits = {})
     @CompoArmorPlate(modifier = 0.93, durability = 0.53, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 3.3, traits = {})
-    public static final Material pyrophyllite = new $Material(namePyrophyllite, colorPyrophyllite)
-            .addItemAsIngot(Items.pyrophyllite);
+    public static final Material livingWood = new $Material(nameLivingWood, colorLivingWood)
+            .addItemAsIngot(Blocks.livingPlanks);
     @Compo(value = nameSpinel, traitsTool = {nameTraitShaking}, traitsBow = {nameTraitShaking}, traitsArmor = {nameTraitLifting})
     @CompoHead(durability = 590, miningspeed = 6.5, attack = 8, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 1, durability = 90, traits = {})

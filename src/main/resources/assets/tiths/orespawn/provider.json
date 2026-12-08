@@ -466,45 +466,6 @@
         }
       }
     },
-    "tiths:legacy/pyrophyllite": {
-      "block": "tiths:ore_pyrophyllite",
-      "enabled": true,
-      "retrogen": false,
-      "dimension_selectors": {
-        "orespawn:all_except_nether_end": {
-          "enabled": true,
-          "min_y": 30,
-          "max_y": 79,
-          "frequency": 3.5,
-          "pattern": "default",
-          "host_blocks": [
-            "minecraft:stone"
-          ],
-          "min_quantity": 4,
-          "max_quantity": 7,
-          "biome_ids": [
-            "minecraft:jungle",
-            "minecraft:jungle_edge",
-            "minecraft:forest",
-            "minecraft:birch_forest",
-            "minecraft:taiga_cold",
-            "minecraft:redwood_taiga",
-            "minecraft:taiga",
-            "minecraft:roofed_forest",
-            "minecraft:mutated_taiga_cold",
-            "minecraft:mutated_jungle_edge",
-            "minecraft:mutated_savanna_rock",
-            "minecraft:mutated_redwood_taiga",
-            "minecraft:mutated_forest",
-            "minecraft:mutated_taiga",
-            "minecraft:mutated_birch_forest",
-            "minecraft:mutated_roofed_forest",
-            "minecraft:mutated_jungle",
-            "minecraft:mutated_savanna"
-          ]
-        }
-      }
-    },
     "tiths:legacy/redins": {
       "block": "tiths:ore_redins",
       "enabled": true,
