@@ -2,6 +2,24 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.53.0 _2026-12-08 22:00_
+
+* removed material series
+  * pyrophyllite
+* added material series
+  * living wood (redone from pyrophyllite)
+  * blue silver grass
+  * blue silver emperor
+* added traits
+  * vitality
+  * parasitic seed
+  * resilient
+  * nature affinity (armor)
+  * blight aura (armor)
+* added potion effect
+  * nature affinity
+* added entity melting recipe from enderman to ender turbulence
+
 ## 0.3.52.0 _2026-12-06 22:00_
 
 * added block
