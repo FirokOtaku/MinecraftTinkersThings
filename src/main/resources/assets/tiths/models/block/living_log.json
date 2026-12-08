@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "tiths:blocks/living_log",
+    "end": "tiths:blocks/living_log_top"
+  }
+}

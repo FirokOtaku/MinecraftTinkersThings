@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "tiths:living_log"
+    },
+    "axis=x": {
+      "model": "tiths:living_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "tiths:living_log",
+      "x": 90
+    },
+    "axis=none": {
+      "model": "tiths:living_log_bark"
+    }
+  }
+}

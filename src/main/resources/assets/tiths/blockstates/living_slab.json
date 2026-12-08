@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "tiths:living_slab"
+    },
+    "half=top": {
+      "model": "tiths:living_slab_top"
+    }
+  }
+}

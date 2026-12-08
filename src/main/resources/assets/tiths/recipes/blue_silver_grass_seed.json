@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "tiths:origin_seed" },
+    { "item": "minecraft:tallgrass", "data": 1 },
+    { "item": "minecraft:tallgrass", "data": 1 },
+    { "item": "minecraft:tallgrass", "data": 1 },
+    { "item": "minecraft:tallgrass", "data": 1 }
+  ],
+  "result": {
+    "item": "tiths:blue_silver_grass_seed",
+    "count": 1
+  }
+}
