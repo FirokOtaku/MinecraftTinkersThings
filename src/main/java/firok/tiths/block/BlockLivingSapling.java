@@ -3,6 +3,7 @@ package firok.tiths.block;
 import firok.tiths.world.GenLivingTree;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.block.BlockPlanks;
+import net.minecraft.block.SoundType;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
@@ -19,6 +20,8 @@ public class BlockLivingSapling extends BlockSapling
     public BlockLivingSapling()
     {
         setDefaultState(blockState.getBaseState().withProperty(TYPE, BlockPlanks.EnumType.OAK).withProperty(STAGE, 0));
+        // Block 默认音效是石头; 原版树苗的 SoundType.PLANT 是在 Blocks.registerBlocks 里另外设置的
+        setSoundType(SoundType.PLANT);
     }
 
     @Override
