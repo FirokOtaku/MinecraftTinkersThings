@@ -162,6 +162,7 @@ item.tiths.ender_turbulence_candy.name=末影乱流糖果
 
 item.tiths.fish_stack.name=鱼捆
 item.tiths.flesh.name=血肉 (WIP)
+item.tiths.flesh_half_cooked.name=半熟血肉
 item.tiths.flesh_cooked.name=熟血肉
 item.tiths.fluid_ball.name=液体球
 item.tiths.fluid_ball.desc=由液体收集器收集, 放进匠魂熔炉中可以快速释放内部的液体
@@ -318,6 +319,7 @@ tile.tiths.block_creep_soil.name=虫苔
 tile.tiths.block_infested_grass.name=虫蚀草方块
 tile.tiths.block_decurrium.name=深流钢块
 tile.tiths.block_fulgurite.desc=见于闪电落点附近, 蕴含着闪电的能量
+tile.tiths.block_flesh.name=血肉块
 tile.tiths.block_fulgurite.name=闪电熔岩
 tile.tiths.block_furutorin.name=泠笛石块
 tile.tiths.block_gravity_double.name=双倍重力砖

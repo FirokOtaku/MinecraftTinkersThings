@@ -162,6 +162,7 @@ item.tiths.ender_turbulence_candy.name=Ender Turbulence Candy
 
 item.tiths.fish_stack.name=Fish Stack
 item.tiths.flesh.name=Flesh (WIP)
+item.tiths.flesh_half_cooked.name=Half-cooked Flesh
 item.tiths.flesh_cooked.name=Cooked Flesh
 item.tiths.fluid_ball.name=Fluid Ball
 item.tiths.fluid_ball.desc=由液体收集器收集, 放进匠魂熔炉中可以快速释放内部的液体
@@ -317,6 +318,7 @@ tile.tiths.block_creep_soil.name=Creep Soil
 tile.tiths.block_infested_grass.name=Infested Grass Block
 tile.tiths.block_decurrium.name=Block of Decurrium
 tile.tiths.block_fulgurite.desc=Can be found near the lightning spot and contains the energy of lightning
+tile.tiths.block_flesh.name=Flesh Block
 tile.tiths.block_fulgurite.name=Fulgurite
 tile.tiths.block_furutorin.name=Block of Furutorin
 tile.tiths.block_gravity_double.name=Double Gravity Block

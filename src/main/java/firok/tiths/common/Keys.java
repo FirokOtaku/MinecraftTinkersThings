@@ -85,6 +85,7 @@ public interface Keys
     String nameMoonStone = "moon_stone";
     String nameFlesh = "flesh";
     String nameFleshCooked = nameFlesh + "_cooked";
+    String nameFleshHalfCooked = nameFlesh + "_half_cooked";
     String nameCloud = "cloud";
     String nameOpal = "opal";
     String nameTopaz = "topaz";

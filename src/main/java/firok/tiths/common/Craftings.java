@@ -561,7 +561,8 @@ public final class Craftings
     private static void registerSmelting()
     {
         addSmelting(new ItemStack(Items.shell), new ItemStack(Items.shellCooked), 1);
-        addSmelting(new ItemStack(Items.flesh), new ItemStack(Items.fleshCooked), 5);
+        addSmelting(new ItemStack(Items.flesh), new ItemStack(Items.fleshHalfCooked), 5);
+        addSmelting(new ItemStack(Items.fleshHalfCooked), new ItemStack(Items.fleshCooked), 5);
         addSmelting(new ItemStack(Items.dustStoneCoalMixed), new ItemStack(TinkerCommons.materials, 1, 0), 1);
 
     }

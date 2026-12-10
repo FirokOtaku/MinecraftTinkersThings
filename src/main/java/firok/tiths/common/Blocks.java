@@ -131,6 +131,8 @@ public final class Blocks
     public static final Block blockFarmStoneWater = new BlockFarmStoneWater();
 //	@Reg("block_farm_stone")
 //	public static final Block blockFarmStone = new BlockFarmStone(Material.ROCK){};
+    @Reg(Keys.blockFlesh)
+    public static final Block blockFlesh = new BlockFlesh(); // 血肉块
     @Reg(Keys.blockFulgurite)
     public static final Block blockFulgurite = new BlockOre().setVeryRareOre(); // 闪电熔岩
     @Reg(Keys.blockFurutorin)

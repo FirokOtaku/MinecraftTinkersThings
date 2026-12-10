@@ -137,11 +137,12 @@ public final class Items
     public static final ItemFood enderTurbulenceCandy = new ItemEnderTurbulenceCandy(4, 0.4f, false); // 末影乱流糖果
 
     @Reg(nameFlesh)
-    public static final Item flesh = new ItemFood(8, 0.8f, true)
-            .setPotionEffect(new PotionEffect(MobEffects.NAUSEA, 400, 0), 1); // 血肉
+    public static final Item flesh = new ItemCustom(); // 血肉，不能食用
+    @Reg(nameFleshHalfCooked)
+    public static final Item fleshHalfCooked = new ItemCustomFood(6, 0.6f, false)
+            .setPotionEffect(new PotionEffect(MobEffects.WEAKNESS, 400, 0), 1); // 半熟血肉
     @Reg(nameFleshCooked)
-    public static final Item fleshCooked = new ItemFood(14, 1f, false)
-            .setPotionEffect(new PotionEffect(MobEffects.STRENGTH, 600, 0), 1); // 熟血肉
+    public static final Item fleshCooked = new ItemCustomFood(18, 1f, false); // 熟血肉
     @Reg(nameFishStack)
     public static final Item fishStack = new ItemBait(Blocks.blockBaitFish); // 鱼捆
     @Reg(nameFluidBall)
