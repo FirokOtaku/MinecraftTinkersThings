@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:slime_ball" },
+    { "item": "tiths:activated_crystal" }
+  ],
+  "result": {
+    "item": "tiths:activated_slime_ball_green",
+    "count": 1
+  }
+}

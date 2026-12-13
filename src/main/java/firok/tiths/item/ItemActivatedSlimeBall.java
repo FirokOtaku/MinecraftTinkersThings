@@ -1,34 +1,41 @@
 package firok.tiths.item;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityList;
+import firok.tiths.entity.EntityFriendlyBlueSlime;
+import firok.tiths.entity.EntityFriendlyGreenSlime;
+import firok.tiths.entity.EntityFriendlyLavaSlime;
+import firok.tiths.entity.EntityFriendlyPurpleSlime;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.border.WorldBorder;
+
+import java.util.function.Function;
 
 public class ItemActivatedSlimeBall extends ItemCustom
 {
     public enum Variant
     {
-        GREEN("minecraft:slime"),
-        BLUE("tconstruct:blueslime"),
-        PURPLE("tconstruct:blueslime"), // TConstruct 1.12.2 has no purple slime entity.
-        BLOOD("minecraft:magma_cube"); // No blood slime entity; use the red slime-family mob.
+        GREEN(EntityFriendlyGreenSlime::new),
+        BLUE(EntityFriendlyBlueSlime::new),
+        PURPLE(EntityFriendlyPurpleSlime::new),
+        LAVA(EntityFriendlyLavaSlime::new);
 
-        private final ResourceLocation entityId;
+        private final Function<World, EntitySlime> factory;
 
-        Variant(String entityId)
+        Variant(Function<World, EntitySlime> factory)
         {
-            this.entityId = new ResourceLocation(entityId);
+            this.factory = factory;
+        }
+
+        public EntitySlime createEntity(World world)
+        {
+            return factory.apply(world);
         }
     }
 
@@ -62,16 +69,14 @@ public class ItemActivatedSlimeBall extends ItemCustom
     private boolean trySpawn(EntityPlayer player, World world, BlockPos target, EnumFacing face, ItemStack stack)
     {
         if (stack.isEmpty()) return false;
-        if (world.getDifficulty() == EnumDifficulty.PEACEFUL) return false;
         if (target.getY() < 0 || target.getY() >= world.getHeight()) return false;
         if (!world.isBlockLoaded(target)) return false;
         if (!world.isBlockModifiable(player, target) || !player.canPlayerEdit(target, face, stack)) return false;
 
-        Entity entity = EntityList.createEntityByIDFromName(variant.entityId, world);
-        if (!(entity instanceof EntitySlime)) return false;
-        EntitySlime slime = (EntitySlime) entity;
+        EntitySlime slime = variant.createEntity(world);
         // One ball yields one small slime; do not use natural-spawn rules or random sizes.
         slime.setSlimeSize(1, true);
+        slime.enablePersistence();
         double y = target.getY();
         if (face == EnumFacing.DOWN) y += 1.0D - slime.height;
         slime.setLocationAndAngles(target.getX() + 0.5D, y, target.getZ() + 0.5D,

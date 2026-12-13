@@ -199,5 +199,31 @@ public class GameplayConfigs
     @Config.LangKey(Configs.pgg + "mob_random_equip_drop_chance_armor")
     @Config.RangeDouble(min = 0, max = 1)
     public static double mob_random_equip_drop_chance_armor = 0.15D;
+    /* ---- 友好史莱姆 ---- */
+    /**
+     * 友好史莱姆从小号长到中号所需 tick 数
+     */
+    @Config.LangKey(Configs.pgg + "friendly_slime_grow_small_to_medium_ticks")
+    @Config.RangeInt(min = 1)
+    public static int friendly_slime_grow_small_to_medium_ticks = 24000;
+    /**
+     * 友好史莱姆从中号长到大号所需 tick 数
+     */
+    @Config.LangKey(Configs.pgg + "friendly_slime_grow_medium_to_large_ticks")
+    @Config.RangeInt(min = 1)
+    public static int friendly_slime_grow_medium_to_large_ticks = 48000;
+    /**
+     * 用液体收集器从中号友好史莱姆收集后, 体型下降一级的概率
+     */
+    @Config.LangKey(Configs.pgg + "friendly_slime_collect_shrink_chance_medium")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double friendly_slime_collect_shrink_chance_medium = 0.6D;
+    /**
+     * 用液体收集器从大号友好史莱姆收集后, 体型下降一级的概率
+     */
+    @Config.LangKey(Configs.pgg + "friendly_slime_collect_shrink_chance_large")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double friendly_slime_collect_shrink_chance_large = 0.4D;
+
     private GameplayConfigs() {}
 }

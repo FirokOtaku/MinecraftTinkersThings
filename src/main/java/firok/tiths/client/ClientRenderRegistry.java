@@ -3,9 +3,14 @@ package firok.tiths.client;
 import firok.tiths.TinkersThings;
 import firok.tiths.client.particle.ParticleType;
 import firok.tiths.client.render.RenderActivatedClayGolem;
+import firok.tiths.client.render.RenderFriendlySlime;
 import firok.tiths.client.render.item.RendererEntityItemSoul;
 import firok.tiths.entity.EntityActivatedClayGolem;
 import firok.tiths.entity.EntityBloodyClayGolem;
+import firok.tiths.entity.EntityFriendlyBlueSlime;
+import firok.tiths.entity.EntityFriendlyGreenSlime;
+import firok.tiths.entity.EntityFriendlyLavaSlime;
+import firok.tiths.entity.EntityFriendlyPurpleSlime;
 import firok.tiths.common.Blocks;
 import firok.tiths.common.Fluids;
 import firok.tiths.common.Items;
@@ -161,6 +166,15 @@ public class ClientRenderRegistry
         RenderingRegistry.registerEntityRenderingHandler(EntityActivatedClayGolem.class, RenderActivatedClayGolem::new);
         RenderingRegistry.registerEntityRenderingHandler(EntityBloodyClayGolem.class,
                 manager -> new RenderActivatedClayGolem(manager, "bloody_clay_golem"));
+
+        RenderingRegistry.registerEntityRenderingHandler(EntityFriendlyGreenSlime.class,
+                manager -> new RenderFriendlySlime(manager, "friendly_green_slime"));
+        RenderingRegistry.registerEntityRenderingHandler(EntityFriendlyBlueSlime.class,
+                manager -> new RenderFriendlySlime(manager, "friendly_blue_slime"));
+        RenderingRegistry.registerEntityRenderingHandler(EntityFriendlyPurpleSlime.class,
+                manager -> new RenderFriendlySlime(manager, "friendly_purple_slime"));
+        RenderingRegistry.registerEntityRenderingHandler(EntityFriendlyLavaSlime.class,
+                manager -> new RenderFriendlySlime(manager, "friendly_lava_slime"));
 
         RenderingRegistry.registerEntityRenderingHandler(GrenadeProjectile.class, manager ->
                 new net.minecraft.client.renderer.entity.RenderSnowball<GrenadeProjectile>(

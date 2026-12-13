@@ -180,7 +180,7 @@ public interface Keys
     String nameActivatedSlimeBallGreen = "activated_slime_ball_green";
     String nameActivatedSlimeBallBlue = "activated_slime_ball_blue";
     String nameActivatedSlimeBallPurple = "activated_slime_ball_purple";
-    String nameActivatedSlimeBallBlood = "activated_slime_ball_blood";
+    String nameActivatedSlimeBallLava = "activated_slime_ball_lava";
     String nameOriginSeed = "origin_seed";
     String nameSilkFlossSeed = "silk_floss_seed";
     String nameSlimeCormSeed = "slime_corm_seed";
@@ -209,7 +209,6 @@ public interface Keys
     String nameBagTinkerTop = "bag_tinker_top";
 
     // 流体
-    String nameFluidGreenSlime = "tiths_green_slime";
     String nameFluidAshenStone = "tiths_ashen_stone";
     String nameFluidCinderStone = "tiths_cinder_stone";
     String nameFluidLuminousStone = "tiths_luminous_stone";

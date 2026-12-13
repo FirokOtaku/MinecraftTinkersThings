@@ -82,10 +82,9 @@ import static firok.tiths.common.Keys.*;
  *     <li>默认熔融材料、{@link #dirtyWater} 和 {@link #shiningGel} 使用 {@code (1000, 10, 2000, 10000, false)}, 
  *         默认流动调度间隔为 {@code 50} ticks。脏水和发光凝胶的自定义方块均使用 {@code Material.WATER}。
  *         {@link BlockShiningGel} 虽然设置了 {@code setLightLevel(1)}, 但非零的 {@code maxScaledLight} 优先, 满源发光 {@code 10} 级。</li>
- *     <li>工厂方法末尾的实参顺序是 {@code visc, dens}。{@link #greenSlime} 为 {@code (100, 0, 1200, 1500, false)},
- *         默认流动调度间隔为 {@code 7} ticks。{@link #moltenAshenStone}、{@link #moltenCinderStone} 和 {@link #moltenLuminousStone}
+ *     <li>工厂方法末尾的实参顺序是 {@code visc, dens}。{@link #moltenAshenStone}、{@link #moltenCinderStone} 和 {@link #moltenLuminousStone}
  *         的温度均为 {@code 800}、密度为 {@code 2000}、黏度为 {@code 10000}, 发光等级分别为 {@code 0}、{@code 0}、{@code 12}。</li>
- *     <li>未标注 {@link FluidBlock} 的流体统一绑定匠魂的 {@code BlockMolten}, 使用 {@code Material.LAVA}, 绿史莱姆液也走此分支。
+ *     <li>未标注 {@link FluidBlock} 的流体统一绑定匠魂的 {@code BlockMolten}, 使用 {@code Material.LAVA}。
  *         已标注的流体使用指定方块, 例如 {@link BlockMoltenHothium} 使用 {@code Material.WATER} 并在碰撞回调中实现接触效果。</li>
  *     <li>{@link #moltenStellarium} 通过 {@link RegSmelteryFuel} 登记为匠魂燃料, 每次消耗 {@code 10 mB}, 
  *         时长参数为 {@code 400}。匠魂消耗它时使用内部热度 {@code 1000 - 300 = 700}。</li>
@@ -175,12 +174,6 @@ public final class Fluids
     @FluidBlock(BlockShiningGel.class)
     public static final FluidColored shiningGel = $$(nameShiningGel, colorShiningGel);
 
-    /**
-     * TODO 试将温度从 {@code 100} 提到 {@code 300–310}, 以匠魂蓝色史莱姆液的 {@code 310} 为参照。
-     * 当前活化史莱姆球用 {@code 250 mB} 浇铸, 按匠魂的 {@code CastingRecipe#calcCooldownTime()} 算出的冷却时间为 {@code -7} ticks。
-     * 调整后与蓝、紫史莱姆球对照熔炼和浇铸时间, 并另行核对绿史莱姆液的世界方块材质。
-     */
-    public static final FluidColored greenSlime = $$(nameFluidGreenSlime, 0x77bb45, 100, 0, 1500, 1200);
     public static final FluidMolten moltenAshenStone = $(nameFluidAshenStone, 0xb6b5b0, 800, 0, 10000, 2000);
     public static final FluidMolten moltenCinderStone = $(nameFluidCinderStone, 0x57545a, 800, 0, 10000, 2000);
     public static final FluidMolten moltenLuminousStone = $(nameFluidLuminousStone, 0xd5c852, 800, 12, 10000, 2000);

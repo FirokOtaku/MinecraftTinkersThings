@@ -1,0 +1,14 @@
+{
+    "title": "多一点合成 - 原晶",
+    "text": [
+        {
+            "text": "向结晶器输入熔融玻璃和熔融绿宝石, 可以制作原晶, 一种用途广泛的中间材料",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:orystal"
+        }
+    ]
+}

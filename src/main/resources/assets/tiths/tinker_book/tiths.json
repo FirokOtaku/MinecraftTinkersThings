@@ -1,9 +1,11 @@
 [
     {
+        "name": "welcome",
         "type": "text",
         "data": "intro/welcome.json"
     },
     {
+        "name": "craftings",
         "type": "tiths_item",
         "data": "craftings/seared_brick.json"
     },
@@ -14,6 +16,11 @@
     {
         "type": "tiths_recipe",
         "data": "craftings/crystallizer.json"
+    },
+    {
+        "name": "orystal",
+        "type": "tiths_item",
+        "data": "craftings/orystal.json"
     },
     {
         "type": "tiths_recipe",
@@ -36,6 +43,7 @@
         "data": "craftings/grenade_example.json"
     },
     {
+        "name": "baubles",
         "type": "tiths_item",
         "data": "baubles/baubles1.json"
     },
@@ -48,6 +56,7 @@
         "data": "baubles/baubles3.json"
     },
     {
+        "name": "modifiers",
         "type": "modifier",
         "data": "modifiers/drilled.json"
     },
@@ -64,6 +73,7 @@
         "data": "modifiers/inky.json"
     },
     {
+        "name": "fluids",
         "type": "tiths_item",
         "data": "fluids/ender_turbulence.json"
     },
@@ -88,6 +98,7 @@
         "data": "fluids/witherium.json"
     },
     {
+        "name": "potions",
         "type": "tiths_potion",
         "data": "potions/potions1.json"
     },
@@ -118,5 +129,20 @@
     {
         "type": "tiths_potion",
         "data": "potions/potions8.json"
+    },
+    {
+        "name": "creatures",
+        "type": "text",
+        "data": "creatures/creatures.json"
+    },
+    {
+        "name": "activated_clay_golem",
+        "type": "text",
+        "data": "creatures/activated_clay_golem.json"
+    },
+    {
+        "name": "friendly_slime",
+        "type": "tiths_item",
+        "data": "creatures/friendly_slime.json"
     }
 ]

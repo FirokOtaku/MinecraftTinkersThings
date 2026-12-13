@@ -1,0 +1,15 @@
+{
+    "title": "多一点生物 - 友好史莱姆",
+    "text": [
+        {
+            "text": "使用4个相同种类的史莱姆球和1个活化结晶无序合成,可以得到对应的活化史莱姆球,可以用于召唤对应类型的友好史莱姆.\n这种史莱姆不会攻击周围生物,会慢慢长大.\n可以使用液体收集器从长大的友好史莱姆身上收集史莱姆球.",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        { "item": "tiths:activated_slime_ball_green" },
+        { "item": "tiths:activated_slime_ball_blue" },
+        { "item": "tiths:activated_slime_ball_purple" },
+        { "item": "tiths:activated_slime_ball_lava" }
+    ]
+}

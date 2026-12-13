@@ -89,8 +89,8 @@ public final class Items
     public static final Item activatedSlimeBallBlue = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.BLUE);
     @Reg(nameActivatedSlimeBallPurple)
     public static final Item activatedSlimeBallPurple = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.PURPLE);
-    @Reg(nameActivatedSlimeBallBlood)
-    public static final Item activatedSlimeBallBlood = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.BLOOD);
+    @Reg(nameActivatedSlimeBallLava)
+    public static final Item activatedSlimeBallLava = new ItemActivatedSlimeBall(ItemActivatedSlimeBall.Variant.LAVA);
     @Reg(nameOriginSeed)
     public static final Item originSeed = new ItemCustom();
     @Reg(nameBlueSilverGrassSeed)

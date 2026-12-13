@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "tconstruct:edible", "data": 4 },
+    { "item": "tconstruct:edible", "data": 4 },
+    { "item": "tconstruct:edible", "data": 4 },
+    { "item": "tconstruct:edible", "data": 4 },
+    { "item": "tiths:activated_crystal" }
+  ],
+  "result": {
+    "item": "tiths:activated_slime_ball_lava",
+    "count": 1
+  }
+}

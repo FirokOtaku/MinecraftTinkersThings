@@ -1,0 +1,14 @@
+{
+    "title": "More Crafting - Orystal",
+    "text": [
+        {
+            "text": "Feeding molten glass and molten emerald into the crystallizer produces Orystal, a versatile intermediate material.",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        {
+            "item": "tiths:orystal"
+        }
+    ]
+}

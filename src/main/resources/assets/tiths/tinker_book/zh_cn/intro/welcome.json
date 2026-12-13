@@ -2,7 +2,34 @@
     "title":"匠魂扩增",
     "text": [
         {
-            "text": "多一点材料\n多一点合成\n多一点饰品\n多一点强化\n多一点液体\n多一点状态\n多一点可能性",
+            "text": "多一点材料\n"
+        },
+        {
+            "text": "多一点合成\n",
+            "action": "go-to-page:tiths.craftings"
+        },
+        {
+            "text": "多一点饰品\n",
+            "action": "go-to-page:tiths.baubles"
+        },
+        {
+            "text": "多一点强化\n",
+            "action": "go-to-page:tiths.modifiers"
+        },
+        {
+            "text": "多一点液体\n",
+            "action": "go-to-page:tiths.fluids"
+        },
+        {
+            "text": "多一点状态\n",
+            "action": "go-to-page:tiths.potions"
+        },
+        {
+            "text": "多一点生物\n",
+            "action": "go-to-page:tiths.creatures"
+        },
+        {
+            "text": "多一点可能性",
             "paragraph": true
         }
     ]

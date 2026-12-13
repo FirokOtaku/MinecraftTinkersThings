@@ -1,0 +1,15 @@
+{
+    "title": "A Little More Creature - Friendly Slime",
+    "text": [
+        {
+            "text": "Shapelessly craft 4 slime balls of the same kind with 1 Activated Crystal to get the matching Activated Slime Ball, which summons that kind of friendly slime.\nThese slimes do not attack nearby creatures and slowly grow larger.\nYou can use a Fluid Collector to harvest slime balls from grown friendly slimes.",
+            "paragraph": true
+        }
+    ],
+    "stacks": [
+        { "item": "tiths:activated_slime_ball_green" },
+        { "item": "tiths:activated_slime_ball_blue" },
+        { "item": "tiths:activated_slime_ball_purple" },
+        { "item": "tiths:activated_slime_ball_lava" }
+    ]
+}
