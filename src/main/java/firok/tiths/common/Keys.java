@@ -49,6 +49,7 @@ public interface Keys
     String nameStellariumObsidian = "stellarium_obsidian";
     String nameShell = "shell";
     String nameShellCooked = nameShell + "_cooked";
+    String nameShellNecklace = nameShell + "_necklace";
     String nameSilverfishEggs = "silverfish_eggs";
     String nameRedins = "redins";
     String nameSpinel = "spinel";
@@ -485,8 +486,10 @@ public interface Keys
     int colorTorrentialCrystal = 0x3e62ba;
     int colorTanatonium = 0x5b0d76;
     int colorImitatium = Colors.Silver;
-    int colorDecurrium = 0x1b1b6e;
+    int colorDecurrium = 0x8fe4dc;
     int colorIcelit = 0x2ad9b9;
+    int colorBlueSilverGrass = 0x3f89a8;
+    int colorBlueSilverEmperor = 0xffc400;
 
     int colorDirtyWater = 0x613d1d;
     int colorAcid = 0x0e8c39;

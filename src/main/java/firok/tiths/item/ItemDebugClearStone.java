@@ -33,7 +33,9 @@ public class ItemDebugClearStone extends ItemCustom
                         Block block = state.getBlock();
                         if (block == Blocks.LAVA || block == Blocks.FLOWING_LAVA || block == Blocks.NETHERRACK || block == Blocks.END_STONE ||
                                 block == Blocks.WATER || block == Blocks.FLOWING_WATER || block == Blocks.BEDROCK
-                                || (isAnyStone(block) || block == Blocks.DIRT || block == Blocks.GRASS) && !(block instanceof BlockOre))
+                                || (isAnyStone(block) || block == Blocks.DIRT || block == Blocks.GRASS
+                                || block == Blocks.SAND || block == Blocks.SANDSTONE || block == Blocks.GRAVEL
+                        ) && !(block instanceof BlockOre))
                         {
                             world.setBlockToAir(pos);
                         }

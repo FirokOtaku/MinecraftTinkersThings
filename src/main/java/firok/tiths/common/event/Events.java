@@ -82,6 +82,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import slimeknights.tconstruct.library.events.ProjectileEvent;
 import slimeknights.tconstruct.library.events.TinkerCraftingEvent;
+import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.traits.ITrait;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.smeltery.events.TinkerSmelteryEvent;
@@ -121,41 +122,31 @@ public class Events
     }
 
     @SubscribeEvent
-    public static void onBlockBroken(BlockEvent.BreakEvent event)
+    public static void onBlockHarvestDrops(BlockEvent.HarvestDropsEvent event)
     {
         World world = event.getWorld();
-        if (world.isRemote) return; // 只在服务端执行
+        if (world.isRemote || event.getHarvester() == null || event.getHarvester().isCreative()) return;
 
         BlockPos pos = event.getPos();
-        Block block = world.getBlockState(pos).getBlock();
+        Block block = event.getState().getBlock();
 
-        // 碎冰
-        TRY_DROP_BROKEN_ICE:
+        // 将额外材料加入本次收获的掉落列表，由 Forge 统一生成掉落物，避免与原版掉落重复生成。
         if (block == Blocks.ICE)
         {
-            int amount = 1 + world.rand.nextInt(3);
-            ItemStack stack = new ItemStack(Items.brokenIce, amount);
-            EntityItem ei = new EntityItem(world, pos.getX(), pos.getY(), pos.getZ(), stack);
-
-            world.spawnEntity(ei); // spawn broken ice
-            break TRY_DROP_BROKEN_ICE;
+            event.getDrops().add(new ItemStack(Items.brokenIce, 1 + world.rand.nextInt(3)));
         }
-        else TRY_DROP_BLACKROCK:if (block == Blocks.COAL_ORE)
+        else if (block == Blocks.COAL_ORE)
         {
-            if (!canTrigger(world, 0.25f)) break TRY_DROP_BLACKROCK;
-
-            int amount = 1 + (world.rand.nextBoolean() ? 1 : 0);
-            ItemStack stack = new ItemStack(Items.blackrock, amount);
-            EntityItem ei = new EntityItem(world, pos.getX(), pos.getY(), pos.getZ(), stack);
-
-            world.spawnEntity(ei);
-            break TRY_DROP_BLACKROCK;
+            if (canTrigger(world, 0.25f))
+            {
+                event.getDrops().add(new ItemStack(Items.blackrock, 1 + (world.rand.nextBoolean() ? 1 : 0)));
+            }
         }
         // 贝壳
-        else TRY_DROP_SHELL:if (block == Blocks.SAND)
+        else if (block == Blocks.SAND)
+        {
+            if (canTrigger(world, 0.14f))
             {
-                if (!canTrigger(world, 0.14f)) break TRY_DROP_SHELL;
-
                 Biome biome = world.getBiome(pos);
                 if (biome == Biomes.BEACH ||
                         biome == Biomes.COLD_BEACH ||
@@ -163,13 +154,10 @@ public class Events
                         biome == Biomes.DEEP_OCEAN
                 )
                 {
-                    int amount = 1 + world.rand.nextInt(2);
-                    ItemStack stack = new ItemStack(Items.shell, amount);
-                    EntityItem ei = new EntityItem(world, pos.getX(), pos.getY(), pos.getZ(), stack);
-                    world.spawnEntity(ei);
+                    event.getDrops().add(new ItemStack(Items.shell, 1 + world.rand.nextInt(2)));
                 }
-                break TRY_DROP_SHELL;
             }
+        }
     }
 
     @SubscribeEvent
@@ -219,7 +207,11 @@ public class Events
 
         List<ItemStack> stack2drops = new ArrayList<>();
 
-        if (canTrigger(rand, 0.005))
+        Entity killer = event.getSource().getTrueSource();
+        // 只有致死伤害的攻击者主手持有匠魂工具或武器时才尝试掉落唱片
+        if (killer instanceof EntityLivingBase
+                && ((EntityLivingBase) killer).getHeldItemMainhand().getItem() instanceof ToolCore
+                && canTrigger(rand, 0.005))
         {
             int temp = rand.nextInt(100);
             ItemStack record2drop;
@@ -429,27 +421,26 @@ public class Events
                 EntityPlayer player = hook.getAngler();
                 if (player == null) return;
 
+                int bonusLureSpeed = BaublesApi.isBaubleEquipped(player, Items.shellNecklace) >= 0 ? 1 : 0;
                 InventoryPlayer inv = player.inventory;
                 final int size = inv.getSizeInventory();
                 for (int i = 0; i < size; i++)
                 {
                     ItemStack stack = inv.getStackInSlot(i);
-                    if (stack.isEmpty()) continue;
-
-                    if (stack.getItem() != Items.shell) continue;
+                    if (stack.isEmpty() || stack.getItem() != Items.shell) continue;
 
                     stack.shrink(1);
+                    bonusLureSpeed += 2;
+                    break;
+                }
 
-                    hook.setLureSpeed(1);
-
-//					int lureSpeed=(int) InnerActions.get(EntityFishHook.class,"lureSpeed",hook);
+                if (bonusLureSpeed > 0)
+                {
+                    // 保留鱼竿原有的饵钓等级, 贝壳与佩戴的项链提供额外加成.
                     final String field_name = "field_191519_ax";
                     int lureSpeed = ObfuscationReflectionHelper.getPrivateValue(EntityFishHook.class, hook, field_name);
-                    lureSpeed++;
-//					InnerActions.set(EntityFishHook.class,"lureSpeed",hook,lureSpeed);
-                    ObfuscationReflectionHelper.setPrivateValue(EntityFishHook.class, hook, lureSpeed, field_name);
-
-                    break;
+                    // 原版等待时间为 100~600 tick 减去等级 * 100; 6 级及以上会一直重置等待.
+                    hook.setLureSpeed(Math.min(5, lureSpeed + bonusLureSpeed));
                 }
             }
             catch (Exception ignored) {}

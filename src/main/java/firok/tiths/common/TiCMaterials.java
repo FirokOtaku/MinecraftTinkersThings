@@ -1,9 +1,12 @@
 package firok.tiths.common;
 
+import firok.tiths.TinkersThings;
 import firok.tiths.intergration.conarm.util.CompoArmorCore;
 import firok.tiths.intergration.conarm.util.CompoArmorPlate;
 import firok.tiths.intergration.conarm.util.CompoArmorTrim;
 import firok.tiths.util.$Material;
+import firok.tiths.util.RenderInfoEntry;
+import firok.tiths.util.VersionPhase;
 import firok.tiths.util.reg.*;
 import net.minecraft.item.ItemStack;
 import slimeknights.tconstruct.library.materials.Material;
@@ -22,7 +25,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.53, durability = -3.2, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 0.77, traits = {})
     public static final Material blackrock = new $Material(nameBlackrock, colorBlackrock)
-            .addItemAsIngot(Items.blackrock);
+            .addItemAsIngot(Items.blackrock)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockBlackrock)
+            );
     @Compo(value = nameCoal, traitsTool = {nameTraitCombustionSupporting}, traitsBow = {nameTraitCombustionSupporting}, traitsArmor = {nameTraitCarbonizing})
     @CompoHead(durability = 50, miningspeed = 0.5, attack = 1, harvestLevel = 0, traits = {nameTraitCarbonizing})
     @CompoHandle(modifier = 0.5, durability = -100, traits = {})
@@ -32,7 +38,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.5, durability = -4, toughness = 0.8, traits = {})
     @CompoArmorTrim(extraDurability = 0.65, traits = {})
     public static final Material coal = new $Material(nameCoal, colorCoal)
-            .addItemAsIngot(net.minecraft.init.Items.COAL);
+            .addItemAsIngot(net.minecraft.init.Items.COAL)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(net.minecraft.init.Blocks.COAL_BLOCK)
+            );
     @Compo(value = nameTreeRoot, traitsTool = {}, traitsBow = {nameTraitDense}, traitsArmor = {nameTraitEcological, nameTraitDense})
     @CompoHead(durability = 165, miningspeed = 3.6, attack = 3, harvestLevel = 1, traits = {nameTraitEcological, nameTraitDense})
     @CompoHandle(modifier = 0.9, durability = 40, traits = {nameTraitEcological, nameTraitDense})
@@ -43,7 +52,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 1.4, durability = 2, toughness = 6, traits = {})
     @CompoArmorTrim(extraDurability = 4.6, traits = {})
     public static final Material treeRoot = new $Material(nameTreeRoot, colorTreeRoot)
-            .addItemAsIngot(Items.treeRoot);
+            .addItemAsIngot(Items.treeRoot)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.oreTreeRoot)
+            );
     // 暂时移除
     // @Compo(value = nameSpiderLeg, traitsTool = {nameTraitSharp, nameTraitArsenicPoisonous}, traitsArmor = {nameTraitRough, nameTraitArsenicPoisonous})
     @CompoHead(durability = 45, miningspeed = 0.55, attack = 3, harvestLevel = 0, traits = {})
@@ -67,7 +79,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 5, traits = {})
     public static final Material royalAlloy = new $Material(nameRoyalAlloy, colorRoyalAlloy)
             .addItemAsIngot(Items.ingotRoyalAlloy)
-            .setFluid(Fluids.moltenRoyalAlloy);
+            .setFluid(Fluids.moltenRoyalAlloy)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.6, 0.2, 0, colorRoyalAlloy)
+            );
     @Compo(value = nameConsolidatedGlass, traitsTool = {nameTraitCheap, nameTraitLightweight}, traitsArmor = {nameTraitCheap, nameTraitLightweight})
     @CompoHead(durability = 60, miningspeed = 3.8, attack = 5, harvestLevel = 1, traits = {})
     @CompoExtra(extraDurability = -50, traits = {})
@@ -76,7 +91,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.6, durability = -2, toughness = 0.4, traits = {})
     @CompoArmorTrim(extraDurability = 1.2, traits = {})
     public static final Material consolidatedGlass = new $Material(nameConsolidatedGlass, colorConsolidatedGlass)
-            .addItemAsIngot(Blocks.blockConsolidatedGlass);
+            .addItemAsIngot(Blocks.blockConsolidatedGlass)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockConsolidatedGlass)
+            );
     // 暂时移除
     // @Compo(value = nameCoagulatedBloodSand, traitsTool = nameTraitHemolytic, traitsArmor = nameTraitHemolytic)
     @CompoHead(durability = 45, miningspeed = 2.43, attack = 6, harvestLevel = 0, traits = {})
@@ -93,7 +111,10 @@ public final class TiCMaterials
     @CompoArmorCore(durability = 5, defense = 2, traits = {})
     @CompoArmorPlate(modifier = 1.05, durability = -13, toughness = 4, traits = {})
     @CompoArmorTrim(extraDurability = 0.5, traits = {})
-    public static final Material brokenIce = new $Material(nameBrokenIce, colorBrokenIce);
+    public static final Material brokenIce = new $Material(nameBrokenIce, colorBrokenIce)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(net.minecraft.init.Blocks.ICE)
+            );
     @Compo(value = nameCocoa, traitsTool = {nameTraitTasty, nameTraitHotMeltMaterial}, traitsBow = {nameTraitTasty, nameTraitHotMeltMaterial}, traitsArmor = {nameTraitTasty, nameTraitHotMeltMaterial})
     @CompoHead(durability = 30, miningspeed = 0.8, attack = 1, harvestLevel = 0, traits = {})
     @CompoHandle(modifier = 0.4, durability = -20, traits = {})
@@ -104,7 +125,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 2, traits = {})
     public static final Material cocoa = new $Material(nameCocoa, colorCocoa)
             .addItemAsIngot(Items.ingotCocoa)
-            .setFluid(Fluids.moltenCocoa);
+            .setFluid(Fluids.moltenCocoa)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockCocoa)
+            );
     @Compo(value = nameNitre, traitsTool = {nameTraitSoluble, nameTraitJagged}, traitsBow = {nameTraitSoluble}, traitsArmor = {nameTraitSoluble})
     @CompoHead(durability = 190, miningspeed = 2.3, attack = 4, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.6, durability = -60, traits = {})
@@ -146,7 +170,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 5, traits = {})
     public static final Material immersedSilver = new $Material(nameImmersedSilver, colorImmersedSilver)
             .addItemAsIngot(Items.ingotImmersedSilver)
-            .setFluid(Fluids.moltenImmersedSilver);
+            .setFluid(Fluids.moltenImmersedSilver)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.3, 0.1, 0, colorImmersedSilver)
+            );
     @Compo(value = nameDecurrium, traitsTool = {nameTraitDegenerating}, traitsArmor = {nameTraitSurging})
     @CompoHead(durability = 365, miningspeed = 6.7, attack = 4, harvestLevel = 2, traits = {})
     @CompoHandle(modifier = 0.8, durability = -50, traits = {})
@@ -157,7 +184,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 5, traits = {})
     public static final Material decurrium = new $Material(nameDecurrium, colorDecurrium)
             .addItemAsIngot(Items.ingotDecurrium)
-            .setFluid(Fluids.moltenDecurrium);
+            .setFluid(Fluids.moltenDecurrium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.4, 0.2, 0, colorDecurrium)
+            );
     @Compo(value = nameIcelit, traitsTool = {nameTraitAblaze}, traitsArmor = {nameTraitQuickFreezing})
     @CompoHead(durability = 365, miningspeed = 6.7, attack = 4, harvestLevel = 2, traits = {})
     @CompoHandle(modifier = 0.8, durability = -50, traits = {})
@@ -174,7 +204,10 @@ public final class TiCMaterials
     @CompoExtra(extraDurability = 55, traits = {})
     public static final Material tanatonium = new $Material(nameTanatonium, colorTanatonium)
             .addItemAsIngot(Items.ingotTanatonium)
-            .setFluid(Fluids.moltenTanatonium);
+            .setFluid(Fluids.moltenTanatonium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.6, 0.4, 0, colorTanatonium)
+            );
     @Compo(value = nameImitatium, traitsTool = {nameTraitRecombining}, traitsArmor = {nameTraitRecombining})
     @CompoHead(durability = 365, miningspeed = 6.7, attack = 4, harvestLevel = 2, traits = {})
     @CompoHandle(modifier = 0.8, durability = -50, traits = {})
@@ -183,8 +216,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 1.15, durability = 9.6, toughness = 5.7, traits = {})
     @CompoArmorTrim(extraDurability = 14.4, traits = {})
     public static final Material imitatium = new $Material(nameImitatium, colorImitatium)
-//			.addItemAsIngot(Items.ingotImitatium); // fixme 特性做好之前先不提供制作方法
-            ;
+			.addItemAsIngot(Items.ingotImitatium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.1, 0.2, 0, colorTanatonium)
+            );
     @Compo(value = nameTitanium, traitsTool = {nameTraitSharp, nameTraitLightweight}, traitsBow = {nameTraitLightweight}, traitsArmor = {nameTraitLightweight})
     @CompoHead(durability = 780, miningspeed = 4.9, attack = 4, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.95, durability = 180, traits = {})
@@ -196,7 +231,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 14.4, traits = {})
     public static final Material titanium = new $Material(nameTitanium, colorTitanium)
             .addItemAsIngot(Items.ingotTitanium)
-            .setFluid(Fluids.moltenTitanium);
+            .setFluid(Fluids.moltenTitanium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.5, 0.5, 0, colorTitanium)
+            );
     @Compo(value = nameSolita, traitsTool = {nameTraitSuperSolid}, traitsBow = {}, traitsArmor = {nameTraitSuperSolid})
     @CompoHead(durability = 550, miningspeed = 7, attack = 7, harvestLevel = 4, traits = {nameTraitSharpBlade})
     @CompoHandle(modifier = 0.9, durability = -70, traits = {})
@@ -207,7 +245,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 13.4, traits = {})
     public static final Material solita = new $Material(nameSolita, colorSolita)
             .addItemAsIngot(Items.ingotSolita)
-            .setFluid(Fluids.moltenSolita);
+            .setFluid(Fluids.moltenSolita)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.5, 0.5, 0, colorSolita)
+            );
     @Compo(value = nameMagiga, traitsTool = {nameTraitUnnatural, nameTraitStonebound}, traitsBow = {nameTraitStonebound}, traitsArmor = {nameTraitDevouring})
     @CompoHead(durability = 900, miningspeed = 14.7, attack = 5, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 0.95, durability = -90, traits = {})
@@ -219,7 +260,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 17.4, traits = {})
     public static final Material magiga = new $Material(nameMagiga, colorMagiga)
             .addItemAsIngot(Items.ingotMagiga)
-            .setFluid(Fluids.moltenMagiga);
+            .setFluid(Fluids.moltenMagiga)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.5, 0.5, 0, colorMagiga)
+            );
     @Compo(value = nameInertWitherium, traitsTool = {nameTraitWitherFlowing}, traitsBow = {nameTraitWitherFlowing}, traitsArmor = {nameTraitWitherFlowing})
     @CompoHead(durability = 1030, miningspeed = 2.6, attack = 3, harvestLevel = 2, traits = {})
     @CompoHandle(modifier = 1.05, durability = 370, traits = {})
@@ -228,7 +272,10 @@ public final class TiCMaterials
     @CompoArrowShaft(modifier = 0.35, bonusAmmo = 90, traits = {})
     public static final Material inertWitherium = new $Material(nameInertWitherium, colorInertWitherium)
             .addItemAsIngot(Items.ingotInertWitherium)
-            .setFluid(Fluids.moltenInertWitherium);
+            .setFluid(Fluids.moltenInertWitherium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.35, 0.1, 0, colorInertWitherium)
+            );
     @Compo(value = nameWitherium, traitsTool = {nameTraitLionheart, nameTraitWitherFlowing}, traitsBow = {nameTraitLionheart, nameTraitWitherFlowing}, traitsArmor = {nameTraitWitherFlowing})
     @CompoHead(durability = 691, miningspeed = 4.88, attack = 9, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.95, durability = 140, traits = {})
@@ -237,7 +284,10 @@ public final class TiCMaterials
     @CompoArrowShaft(modifier = 0.45, bonusAmmo = 25, traits = {})
     public static final Material witherium = new $Material(nameWitherium, colorWitherium)
             .addItemAsIngot(Items.ingotWitherium)
-            .setFluid(Fluids.moltenWitherium);
+            .setFluid(Fluids.moltenWitherium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.35, 0.1, 0, colorWitherium)
+            );
     @Compo(value = nameStellarium, traitsTool = {nameTraitRadiant}, traitsBow = {}, traitsArmor = {nameTraitRadiant})
     @CompoHead(durability = 211, miningspeed = 9.55, attack = 8, harvestLevel = 4, traits = {})
     @CompoExtra(extraDurability = 0, traits = {})
@@ -245,14 +295,20 @@ public final class TiCMaterials
     @CompoArrowShaft(modifier = 0.65, bonusAmmo = 0, traits = {nameTraitStellarFalling})
     public static final Material stellarium = new $Material(nameStellarium, colorStellarium)
             .addItemAsIngot(Items.ingotStellarium)
-            .setFluid(Fluids.moltenStellarium);
+            .setFluid(Fluids.moltenStellarium)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.6, 0.8, 0, colorStellarium)
+            );
     @Compo(value = nameStellariumObsidian, traitsTool = {nameTraitRadiant}, traitsArmor = {nameTraitRadiant})
     @CompoHead(durability = 540, miningspeed = 6.3, attack = 7, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 1, durability = -250, traits = {})
     @CompoExtra(extraDurability = 20, traits = {})
     @CompoArrowShaft(modifier = 0.55, bonusAmmo = 10, traits = {})
     public static final Material stellariumObsidian = new $Material(nameStellariumObsidian, colorStellariumObsidian)
-            .addItemAsIngot(Blocks.blockStellariumObsidian);
+            .addItemAsIngot(Blocks.blockStellariumObsidian)
+            .withRenderInfo(
+                    RenderInfoEntry.Metal.of(0.2, 0.6, 0, colorStellariumObsidian)
+            );
     @Compo(value = nameHothium, traitsTool = {nameTraitExtremeFreezing}, traitsBow = {nameTraitExtremeFreezing}, traitsArmor = {nameTraitExtremeFreezing})
     @CompoHead(durability = 820, miningspeed = 5.5, attack = 6, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 0.85, durability = 145, traits = {})
@@ -264,7 +320,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 9, traits = {})
     public static final Material hothium = new $Material(nameHothium, colorHothium)
             .addItemAsIngot(Items.ingotHothium)
-            .setFluid(Fluids.moltenHothium);
+            .setFluid(Fluids.moltenHothium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockHothium)
+            );
     @Compo(value = namePolarium, traitsTool = {nameTraitUnnatural}, traitsArmor = {nameTraitEmpathy})
     @CompoHead(durability = 620, miningspeed = 4.8, attack = 4, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 1.1, durability = 90, traits = {})
@@ -276,7 +335,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 9, traits = {})
     public static final Material polarium = new $Material(namePolarium, colorPolarium)
             .addItemAsIngot(Items.ingotPolarium)
-            .setFluid(Fluids.moltenPolarium);
+            .setFluid(Fluids.moltenPolarium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockPolarium)
+            );
     @Compo(value = nameHalleium, traitsBow = {nameTraitSwitching}, traitsArmor = {})
     @CompoHead(durability = 660, miningspeed = 7.8, attack = 3, harvestLevel = 4, traits = { nameTraitSwitching, })
     @CompoHandle(modifier = 1.05, durability = 140, traits = { nameTraitGravitomagnetism, })
@@ -288,7 +350,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 12.6, traits = { nameTraitGravitomagnetism })
     public static final Material halleium = new $Material(nameHalleium, colorHalleium)
             .addItemAsIngot(Items.ingotHalleium)
-            .setFluid(Fluids.moltenHalleium);
+            .setFluid(Fluids.moltenHalleium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockHalleium)
+            );
     @Compo(value = nameAltairium, traitsTool = {nameTraitStarDashing}, traitsBow = {nameTraitStarDashing}, traitsArmor = {nameTraitStarDashing})
     @CompoHead(durability = 650, miningspeed = 5.8, attack = 6, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 1.25, durability = 55, traits = {})
@@ -300,7 +365,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 10.4, traits = {})
     public static final Material altairium = new $Material(nameAltairium, colorAltairium)
             .addItemAsIngot(Items.ingotAltairium)
-            .setFluid(Fluids.moltenAltairium);
+            .setFluid(Fluids.moltenAltairium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockAltairium)
+            );
     @Compo(value = nameTonium, traitsTool = {nameTraitRepressing}, traitsBow = {nameTraitRepressing}, traitsArmor = {nameTraitSteady})
     @CompoHead(durability = 690, miningspeed = 2.5, attack = 7.8, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 0.9, durability = 180, traits = {})
@@ -312,7 +380,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 11, traits = {})
     public static final Material tonium = new $Material(nameTonium, colorTonium)
             .addItemAsIngot(Items.ingotTonium)
-            .setFluid(Fluids.moltenTonium);
+            .setFluid(Fluids.moltenTonium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockTonium)
+            );
     @Compo(value = nameOraclium, traitsTool = {nameTraitOracular}, traitsArmor = {nameTraitThresholdLimiting})
     @CompoHead(durability = 890, miningspeed = 5.6, attack = 6, harvestLevel = 4, traits = {})
     @CompoHandle(modifier = 1.05, durability = 140, traits = {})
@@ -324,7 +395,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 16, traits = {})
     public static final Material oraclium = new $Material(nameOraclium, colorOraclium)
             .addItemAsIngot(Items.ingotOraclium)
-            .setFluid(Fluids.moltenOraclium);
+            .setFluid(Fluids.moltenOraclium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockOraclium)
+            );
     @Compo(value = nameSteamium, traitsTool = {}, traitsArmor = {})
     @CompoHead(durability = 420, miningspeed = 5.5, attack = 6, harvestLevel = 2, traits = {nameTraitBlowing})
     @CompoHandle(modifier = 0.65, durability = 100, traits = {nameTraitSteamy})
@@ -336,7 +410,10 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 8.6, traits = {nameTraitAquaspeed})
     public static final Material steamium = new $Material(nameSteamium, colorSteamium)
             .addItemAsIngot(Items.ingotSteamium)
-            .setFluid(Fluids.moltenSteamium);
+            .setFluid(Fluids.moltenSteamium)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockSteamium)
+            );
     @Compo(value = nameMeteorolite, traitsTool = {nameTraitAlien}, traitsBow = {nameTraitAlien}, traitsArmor = {nameTraitAlien})
     @CompoHead(durability = 700, miningspeed = 4.3, attack = 4, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.75, durability = 20, traits = {})
@@ -356,7 +433,10 @@ public final class TiCMaterials
 //	@CompoArmorPlate(modifier=0.67,durability=7,toughness=0,traits={  })
 //	@CompoArmorTrim(extraDurability=5,traits={  })
     public static final Material corundum = new $Material(nameCorundum, colorCorundum)
-            .addItemAsIngot(Items.corundum);
+            .addItemAsIngot(Items.corundum)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockCorumdum)
+            );
     @Compo(value = nameRedins, traitsTool = {nameTraitEstablished, nameTraitDense}, traitsBow = {nameTraitDense}, traitsArmor = {nameTraitMundane})
     @CompoHead(durability = 1060, miningspeed = 7, attack = 7, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.85, durability = 90, traits = {})
@@ -366,7 +446,10 @@ public final class TiCMaterials
 //	@CompoArmorPlate(modifier=0.7,durability=9,toughness=0.5,traits={  })
 //	@CompoArmorTrim(extraDurability=6,traits={  })
     public static final Material redins = new $Material(nameRedins, colorRedins)
-            .addItemAsIngot(Items.redins);
+            .addItemAsIngot(Items.redins)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockRuby)
+            );
 
 //	@Compo(nameCinnabar)
 //	@CompoHead(durability = 100,miningspeed = 0.5f,attack = 1,harvestLevel = 1)
@@ -385,7 +468,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.9, durability = 0, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 5.5, traits = {})
     public static final Material icelandSpar = new $Material(nameIcelandSpar, colorIcelandSpar)
-            .addItemAsIngot(Items.icelandSpar);
+            .addItemAsIngot(Items.icelandSpar)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockIcelandSpar)
+            );
     @Compo(value = nameLivingWood, traitsTool = {nameTraitGreen, nameTraitRancher, nameTraitFarmer}, traitsBow = {nameTraitEcological}, traitsArmor = {nameTraitLeavesHiding})
     @CompoHead(durability = 240, miningspeed = 1.9, attack = 4, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.75, durability = -250, traits = {})
@@ -405,7 +491,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 1.2, durability = 12, toughness = 1.8, traits = {})
     @CompoArmorTrim(extraDurability = 15, traits = {})
     public static final Material spinel = new $Material(nameSpinel, colorSpinel)
-            .addItemAsIngot(Items.spinel);
+            .addItemAsIngot(Items.spinel)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockSpinel)
+            );
     @Compo(value = nameTalcum, traitsTool = {nameTraitWritable1}, traitsBow = {nameTraitWritable1}, traitsArmor = {nameTraitSliding})
     @CompoHead(durability = 220, miningspeed = 3.1, attack = 3, harvestLevel = 1, traits = {})
     @CompoExtra(extraDurability = 190, traits = {})
@@ -414,7 +503,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.9, durability = -11, toughness = 6, traits = {})
     @CompoArmorTrim(extraDurability = 3, traits = {})
     public static final Material talcum = new $Material(nameTalcum, colorTalcum)
-            .addItemAsIngot(Items.talcum);
+            .addItemAsIngot(Items.talcum)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockTalcum)
+            );
     @Compo(value = nameTourmaline, traitsTool = {nameTraitPyroelectric}, traitsBow = {nameTraitPyroelectric}, traitsArmor = {nameTraitVoltaic})
     @CompoHead(durability = 350, miningspeed = 3.5, attack = 4, harvestLevel = 2, traits = {nameTraitInductance})
     @CompoHandle(modifier = 0.6, durability = -150, traits = {})
@@ -424,7 +516,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.86, durability = -3, toughness = 0.3, traits = {})
     @CompoArmorTrim(extraDurability = 4.7, traits = {})
     public static final Material tourmaline = new $Material(nameTourmaline, colorTourmaline)
-            .addItemAsIngot(Items.tourmaline);
+            .addItemAsIngot(Items.tourmaline)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockTourmaline)
+            );
     @Compo(value = nameSunStone, traitsTool = {nameTraitSunPower}, traitsBow = {nameTraitSunPower}, traitsArmor = {nameTraitSunPower})
     @CompoHead(durability = 545, miningspeed = 5.75, attack = 6, harvestLevel = 3, traits = {nameTraitFlammable})
     @CompoHandle(modifier = 1.1, durability = 50, traits = {})
@@ -434,7 +529,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.78, durability = 2, toughness = 1, traits = {})
     @CompoArmorTrim(extraDurability = 3, traits = {})
     public static final Material sunStone = new $Material(nameSunStone, colorSunStone)
-            .addItemAsIngot(Items.sunStone);
+            .addItemAsIngot(Items.sunStone)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockSunStone)
+            );
     @Compo(value = nameMoonStone, traitsTool = {nameTraitMoonPower}, traitsBow = {nameTraitMoonPower}, traitsArmor = {nameTraitMoonPower})
     @CompoHead(durability = 545, miningspeed = 6.25, attack = 5, harvestLevel = 3, traits = {nameTraitMoonlight})
     @CompoHandle(modifier = 1.1, durability = 50, traits = {})
@@ -444,7 +542,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.78, durability = 2, toughness = 1, traits = {})
     @CompoArmorTrim(extraDurability = 3, traits = {})
     public static final Material moonStone = new $Material(nameMoonStone, colorMoonStone)
-            .addItemAsIngot(Items.moonStone);
+            .addItemAsIngot(Items.moonStone)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockMoonStone)
+            );
     @Compo(value = nameEnderDragonSquama, traitsTool = {nameTraitEnderference}, traitsBow = {nameTraitEnderference})
     @CompoHead(durability = 1090, miningspeed = 5.8, attack = 6, harvestLevel = 2, traits = {nameTraitLionheart, nameTraitDragonKiller})
     @CompoHandle(modifier = 1.05, durability = 90, traits = {})
@@ -465,7 +566,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.9, durability = 3.2, toughness = 0.6, traits = {})
     @CompoArmorTrim(extraDurability = 5, traits = {})
     public static final Material fulgurite = new $Material(nameFulgurite, colorFulgurite)
-            .addItemAsIngot(Blocks.blockFulgurite);
+            .addItemAsIngot(Blocks.blockFulgurite)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockFulgurite)
+            );
     @Compo(value = nameOpal, traitsTool = {nameTraitGorgeous}, traitsBow = {nameTraitGorgeous}, traitsArmor = {nameTraitGorgeous})
     @CompoHead(durability = 230, miningspeed = 2.9, attack = 3, harvestLevel = 0, traits = {})
     @CompoHandle(modifier = 0.85, durability = -45, traits = {})
@@ -475,7 +579,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.7, durability = 5, toughness = 1, traits = {})
     @CompoArmorTrim(extraDurability = 3, traits = {})
     public static final Material opal = new $Material(nameOpal, colorOpal)
-            .addItemAsIngot(Items.opal);
+            .addItemAsIngot(Items.opal)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockOpal)
+            );
 //			.addToolTrait(enderference)
 //			.addToolTrait(dense)
 //			.addPartTrait(lionheart,HEAD)
@@ -489,7 +596,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 1.05, durability = 4.8, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 4.4, traits = {})
     public static final Material topaz = new $Material(nameTopaz, colorTopaz)
-            .addItemAsIngot(Items.topaz);
+            .addItemAsIngot(Items.topaz)
+        .withRenderInfo(
+                RenderInfoEntry.BlockTexture.of(Blocks.blockTopaz)
+        );
 
 //	@Compo(value = nameIrisia,traitsTool = {nameTraitLightweight})
 //	@CompoHead(durability=130,miningspeed=7.7,attack=9,harvestLevel=4,traits={  })
@@ -508,7 +618,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.94, durability = -2, toughness = 0.5) // info 属性需要改
     @CompoArmorTrim(extraDurability = 6.1)
     public static final Material lizanite = new $Material(nameLizanite, colorLizanite)
-            .addItemAsIngot(Items.lizanite);
+            .addItemAsIngot(Items.lizanite)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockLizanite)
+            );
     @Compo(value = nameCordierite, traitsTool = {nameTraitDichroic}, traitsBow = {nameTraitDichroic}, traitsArmor = {nameTraitDichroic})
     @CompoHead(durability = 425, miningspeed = 5.9, attack = 3, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 1.05, durability = 35, traits = {})
@@ -518,7 +631,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.9, durability = 7, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 7.4, traits = {})
     public static final Material cordierite = new $Material(nameCordierite, colorCordierite)
-            .addItemAsIngot(Items.cordierite);
+            .addItemAsIngot(Items.cordierite)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockCordierite)
+            );
     @Compo(value = namePrehnite, traitsTool = {nameTraitLifeInspiring}, traitsBow = {}, traitsArmor = {nameTraitLifeInspiring})
     @CompoHead(durability = 390, miningspeed = 4.1, attack = 3, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.95, durability = 20, traits = {})
@@ -528,13 +644,19 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.92, durability = 5.8, toughness = 0, traits = {})
     @CompoArmorTrim(extraDurability = 5, traits = {})
     public static final Material prehnite = new $Material(namePrehnite, colorPrehnite)
-            .addItemAsIngot(Items.prehnite);
+            .addItemAsIngot(Items.prehnite)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockPrehnite)
+            );
     @Compo(value = nameProustite, traitsTool = {nameTraitArsenicPoisonous}, traitsBow = {nameTraitArsenicPoisonous}, traitsArmor = {nameTraitArsenicPoisonous})
     @CompoHead(durability = 210, miningspeed = 3.5, attack = 4, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.85, durability = 80, traits = {})
     @CompoExtra(extraDurability = 35, traits = {})
     public static final Material proustite = new $Material(nameProustite, colorProustite)
-            .addItemAsIngot(Items.proustite);
+            .addItemAsIngot(Items.proustite)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockProustite)
+            );
     @Compo(value = nameVibratingCrystal, traitsTool = {nameTraitVibrating}, traitsArmor = {nameTraitVibrating})
     @CompoHead(durability = 650, miningspeed = 15.5, attack = 4, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.9, durability = 190, traits = {})
@@ -543,7 +665,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.6, durability = 6.7, toughness = 2, traits = {})
     @CompoArmorTrim(extraDurability = 7, traits = {})
     public static final Material vibratingCrystal = new $Material(nameVibratingCrystal, colorVibratingCrystal)
-            .addItemAsIngot(Items.vibratingCrystal);
+            .addItemAsIngot(Items.vibratingCrystal)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.oreVibratingCrystal)
+            );
     @Compo(value = nameLavaCrystal, traitsArmor = {nameTraitThermalGathering})
     @CompoHead(durability = 390, miningspeed = 6.5, attack = 6, harvestLevel = 3, traits = {nameTraitThermalGathering})
     @CompoHandle(modifier = 0.98, durability = 120, traits = {nameTraitThermalGathering})
@@ -552,7 +677,10 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.8, durability = 7, toughness = 1.4, traits = {})
     @CompoArmorTrim(extraDurability = 8, traits = {})
     public static final Material lavaCrystal = new $Material(nameLavaCrystal, colorLavaCrystal)
-            .addItemAsIngot(Items.lavaCrystal);
+            .addItemAsIngot(Items.lavaCrystal)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockLavaCrystal)
+            );
     @Compo(value = nameGrain, traitsTool = {nameTraitDecoying})
     @CompoHead(durability = 240, miningspeed = 3.6, attack = 3, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 1.05, durability = 10, traits = {})
@@ -587,12 +715,41 @@ public final class TiCMaterials
     @CompoArmorPlate(modifier = 0.5, durability = 16, toughness = 0)
     @CompoArmorTrim(extraDurability = 25)
     public static final Material brokenBedrock = new $Material(nameBrokenBedrock, colorBrokenBedrock)
-            .addItemAsIngot(Items.brokenBedrock);
+            .addItemAsIngot(Items.brokenBedrock)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(net.minecraft.init.Blocks.BEDROCK)
+            );
     @Compo(nameCloud)
     @CompoHead(durability = 20, miningspeed = 0.5, attack = 0, harvestLevel = 0, traits = {nameTraitSqueaky})
     @CompoExtra(extraDurability = -300, traits = {nameTraitLightweight})
     public static final Material cloud = new $Material(nameCloud, colorCloud)
             .addItemAsIngot(Blocks.blockCloud);
+    @Compo(value = nameBlueSilverGrass, traitsTool = {nameTraitVitality, nameTraitCheap}, traitsBow = {nameTraitCheap}, traitsArmor = {nameTraitVitality, nameTraitCheap})
+    @CompoHead(durability = 10, miningspeed = 0.5, attack = 0.5, harvestLevel = 0, traits = {nameTraitParasiticSeed})
+    @CompoHandle(modifier = 0.5, durability = -50)
+    @CompoExtra(extraDurability = 45)
+    @CompoBowString(modifier = 1)
+    @CompoArmorCore(durability = 1, defense = 1, traits = {})
+    @CompoArmorPlate(modifier = 0.25, durability = 0.5, toughness = 4)
+    @CompoArmorTrim(extraDurability = 3)
+    public static final Material blueSilverGrass = new $Material(nameBlueSilverGrass, colorBlueSilverGrass)
+            .addItemAsIngot(Blocks.blockBlueSilverGrass)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockBlueSilverGrass)
+            );
+    @Compo(value = nameBlueSilverGrass, traitsTool = {nameTraitVitality, nameTraitResilient}, traitsBow = {nameTraitResilient}, traitsArmor = {nameTraitVitality, nameTraitResilient})
+    @CompoHead(durability = 20, miningspeed = 0.5, attack = 0.5, harvestLevel = 0, traits = {nameTraitParasiticSeed})
+    @CompoHandle(modifier = 0.75, durability = -25)
+    @CompoExtra(extraDurability = 80)
+    @CompoBowString(modifier = 1.4)
+    @CompoArmorCore(durability = 2, defense = 1.5, traits = {nameTraitNatureAffinity})
+    @CompoArmorPlate(modifier = 0.4, durability = 0.75, toughness = 6)
+    @CompoArmorTrim(extraDurability = 4)
+    public static final Material blueSilverEmperor = new $Material(nameBlueSilverEmperor, colorBlueSilverEmperor, TinkersThings.version == VersionPhase.Release) // 在正式版里面是隐藏材料
+            .addItemAsIngot(Blocks.blockBlueSilverEmperor)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockBlueSilverEmperor)
+            );
 
     static
     {

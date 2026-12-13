@@ -17,6 +17,20 @@ public class $Material extends Material
         super(identifier, color, hidden);
     }
 
+//    @Override
+//    public $Material setCraftable(boolean craftable)
+//    {
+//        super.setCraftable(craftable);
+//        return this;
+//    }
+//
+//    @Override
+//    public $Material setCastable(boolean castable)
+//    {
+//        super.setCastable(castable);
+//        return this;
+//    }
+
     public $Material addItemAsIngot(Item item)
     {
         this.addItem(item, 1, VALUE_Ingot);
@@ -36,6 +50,17 @@ public class $Material extends Material
     {
         super.setFluid(fluid);
         return this;
+    }
+
+    private RenderInfoEntry entry;
+    public $Material withRenderInfo(RenderInfoEntry entry)
+    {
+        this.entry = entry;
+        return this;
+    }
+    public RenderInfoEntry getMaterialRenderInfoEntry()
+    {
+        return entry;
     }
 
 //	/* ---- 整体属性 ---- */

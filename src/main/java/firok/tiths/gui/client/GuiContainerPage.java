@@ -6,7 +6,7 @@ import firok.tiths.item.ItemLangPage;
 import firok.tiths.util.Colors;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.item.Item;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
@@ -15,57 +15,71 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class GuiContainerPage extends GuiContainer
 {
-    ItemStack stack;
-    IPage ipage;
+    private static final int PAGE_WIDTH = 256;
+    private static final int PAGE_HEIGHT = 160;
+    private static final int TEXT_LEFT = 30;
+    private static final int TEXT_TOP = 30;
+    private static final int TEXT_WIDTH = 196;
+
+    private final ItemStack stack;
+    private final IPage ipage;
 
     public GuiContainerPage(ContainerPage inventorySlotsIn)
     {
         super(inventorySlotsIn);
-        this.width = 256;
-        this.height = 160;
+        this.xSize = PAGE_WIDTH;
+        this.ySize = PAGE_HEIGHT;
 
-        ItemStack stackHeldMain = inventorySlotsIn.player.getHeldItemMainhand();
-        Item itemHeldMain = stackHeldMain.getItem();
-        if (itemHeldMain instanceof ItemLangPage)
+        ItemStack heldStack = inventorySlotsIn.stack;
+        if (heldStack.getItem() instanceof ItemLangPage)
         {
-            ipage = (ItemLangPage) itemHeldMain;
-            return;
+            this.stack = heldStack;
+            this.ipage = (ItemLangPage) heldStack.getItem();
         }
+        else
+        {
+            this.stack = ItemStack.EMPTY;
+            this.ipage = null;
+        }
+    }
 
-        ItemStack stackHeldOff = inventorySlotsIn.player.getHeldItemOffhand();
-        Item itemHeldOff = stackHeldOff.getItem();
-        if (itemHeldOff instanceof ItemLangPage)
-        {
-            ipage = (ItemLangPage) itemHeldOff;
-            return;
-        }
+    @Override
+    public void updateScreen()
+    {
+        super.updateScreen();
+        if (ipage == null || !inventorySlots.canInteractWith(mc.player)) mc.player.closeScreen();
+    }
+
+    @Override
+    public void drawScreen(int mouseX, int mouseY, float partialTicks)
+    {
+        drawDefaultBackground();
+        super.drawScreen(mouseX, mouseY, partialTicks);
     }
 
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY)
     {
         GlStateManager.color(1.0F, 1.0F, 1.0F);
-        drawDefaultBackground();
+
+        if (ipage == null || stack.isEmpty()) return;
 
         ResourceLocation background = ipage.getBackground(stack);
-
-        if (background != null)
+        if (background == null)
         {
-            this.mc.getTextureManager().bindTexture(background);
-            int offsetX = (this.width - this.xSize) / 2, offsetY = (this.height - this.ySize) / 2;
-
-            this.drawTexturedModalRect(offsetX, offsetY, 0, 0, this.xSize, this.ySize);
+            background = new ResourceLocation("tiths", "textures/gui/page1.png");
         }
+        this.mc.getTextureManager().bindTexture(background);
+        drawModalRectWithCustomSizedTexture(guiLeft, guiTop, 0, 0, xSize, ySize, PAGE_WIDTH, PAGE_HEIGHT);
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY)
     {
-        String text = ipage.getText(stack);
+        if (ipage == null || stack.isEmpty()) return;
 
-        if (text != null)
-        {
-            fontRenderer.drawSplitString(text, 30, 30, 100, Colors.Black);
-        }
+        String text = ipage.getText(stack);
+        if (text == null || text.trim().isEmpty()) text = I18n.format("gui.tiths.page.empty");
+        fontRenderer.drawSplitString(text, TEXT_LEFT, TEXT_TOP, TEXT_WIDTH, Colors.Black);
     }
 }

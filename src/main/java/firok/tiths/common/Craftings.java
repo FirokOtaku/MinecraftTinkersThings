@@ -90,6 +90,14 @@ public final class Craftings
                 Ingredient.fromItem(net.minecraft.init.Items.COAL),
                 Ingredient.fromStacks(stacksSharpeningKitAll)
         );
+        // 任意磨制工具 + 贝壳 = 骨粉
+        GameRegistry.addShapelessRecipe(
+                new ResourceLocation(TinkersThings.MOD_ID, "special_bone_meal"),
+                (ResourceLocation) null,
+                new ItemStack(net.minecraft.init.Items.DYE, 1, EnumDyeColor.WHITE.getDyeDamage()),
+                Ingredient.fromItem(Items.shell),
+                Ingredient.fromStacks(stacksSharpeningKitAll)
+        );
         // 任意磨制工具 + 黑石 = 黑石粉
         GameRegistry.addShapelessRecipe(
                 new ResourceLocation(TinkersThings.MOD_ID, "special_dust_blackrock"),

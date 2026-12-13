@@ -149,7 +149,7 @@ public final class RegistryHandler
 
     public static void registerItems(Class<?> classItems, Class<?> classBlocks, String modid)
     {
-        tab.setDisplayIcon(new ItemStack(Items.ingotStellarium));
+        tab.setDisplayIcon(new ItemStack(Items.blackrock));
         IForgeRegistry<Item> registry = ForgeRegistries.ITEMS;
 //		int countItem=0,countItemBlock=0;
         if (classItems != null)
@@ -344,7 +344,7 @@ public final class RegistryHandler
                         if (compoBowString != null)
                         {
                             BowStringMaterialStats statBowString = new BowStringMaterialStats(
-                                    i && Objects.nonNull(info.string_modifier) ? info.string_modifier : compoBowString.modifier()
+                                    i && Objects.nonNull(info.string_modifier) ? info.string_modifier : (float) compoBowString.modifier()
                             );
                             TinkerRegistry.addMaterialStats(material, statBowString);
                         }

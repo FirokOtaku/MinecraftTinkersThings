@@ -1,7 +1,7 @@
 {
   "fluids": [
-    { "fluid": "glass", "amount": 8000 },
-    { "fluid": "irisia", "amount": 144 }
+    { "fluid": "glass", "amount": 4000 },
+    { "fluid": "emerald", "amount": 111 }
   ],
   "outputs": [
     { "item": "tiths:orystal", "count": 1 }

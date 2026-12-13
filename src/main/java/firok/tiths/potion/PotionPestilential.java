@@ -36,9 +36,9 @@ public class PotionPestilential extends BasePotion
     @SuppressWarnings("all")
     public final Predicate<? super Entity> selector;
     @SuppressWarnings("all")
-    public PotionPestilential(Predicate<? super Entity> selector)
+    public PotionPestilential(String iconName, Predicate<? super Entity> selector)
     {
-        super(icon("weakened_pestilential"), true, Keys.colorPotionPestilential);
+        super(icon(iconName), true, Keys.colorPotionPestilential);
         this.selector = selector;
     }
 

@@ -32,7 +32,7 @@ public class ItemLangPage extends ItemCustom implements IPage
 
     public void addSubItem(ItemStack stack)
     {
-        subs.add(stack);
+        subs.add(stack.copy());
     }
 
     @Override
@@ -40,13 +40,20 @@ public class ItemLangPage extends ItemCustom implements IPage
     {
         if (this.isInCreativeTab(tab))
         {
-            items.addAll(subs);
+            for (ItemStack stack : subs)
+            {
+                items.add(stack.copy());
+            }
         }
     }
 
+    @Override
     public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn)
     {
-        playerIn.openGui(TinkersThings.INSTANCE, Guis.GUI_PAGE, worldIn, 0, 0, 0);
+        if (!worldIn.isRemote)
+        {
+            playerIn.openGui(TinkersThings.INSTANCE, Guis.GUI_PAGE, worldIn, handIn.ordinal(), 0, 0);
+        }
         return new ActionResult<>(EnumActionResult.SUCCESS, playerIn.getHeldItem(handIn));
     }
 
@@ -65,18 +72,14 @@ public class ItemLangPage extends ItemCustom implements IPage
     @SideOnly(Side.CLIENT)
     public String getText(ItemStack stack)
     {
-        if (stack == null) return null;
-
-        NBTTagCompound nbt = stack.hasTagCompound() ? stack.getTagCompound() : new NBTTagCompound();
-        stack.setTagCompound(nbt);
-
-        assert nbt != null;
-
-        if (nbt.hasKey("langkey"))
+        if (stack == null || stack.isEmpty() || !stack.hasTagCompound()) return null;
+        NBTTagCompound nbt = stack.getTagCompound();
+        if (nbt.hasKey("langkey", 8))
         {
-            String text = I18n.format(nbt.getString("langkey"));
-            return text.replace("<br>", "\n");
+            String key = nbt.getString("langkey");
+            if (key.isEmpty() || !I18n.hasKey(key)) return null;
+            return I18n.format(key).replace("<br>", "\n");
         }
-        else return null;
+        return IPage.super.getText(stack);
     }
 }

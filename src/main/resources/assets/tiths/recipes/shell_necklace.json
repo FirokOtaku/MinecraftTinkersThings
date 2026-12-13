@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "N N",
+    "SSS"
+  ],
+  "key": {
+    "N": {
+      "item": "tiths:nugget_royal_alloy"
+    },
+    "S": {
+      "item": "tiths:shell"
+    }
+  },
+  "result": {
+    "item": "tiths:shell_necklace",
+    "count": 1
+  }
+}

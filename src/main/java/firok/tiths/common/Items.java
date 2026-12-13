@@ -317,6 +317,8 @@ public final class Items
     public static final Item shell = new ItemCustomFood(1, 0.2f, false); // 贝壳
     @Reg(nameShellCooked)
     public static final Item shellCooked = new ItemCustomFood(2, 0.2f, false); // 熟贝壳
+    @Reg(nameShellNecklace)
+    public static final Item shellNecklace = new ItemBauble(BaubleType.AMULET); // 贝壳项链
     @Reg(nameSilverfishEggs)
     public static final Item silverfishEggs = new ItemCustom(); // 蠹虫卵
     @Reg(nameSoul)
@@ -475,11 +477,11 @@ public final class Items
     {
         ItemStack page1 = new ItemStack(page);
         page.setText(page1, "page.tiths.page1");
-        page.setBackground(page1, new ResourceLocation(TinkersThings.MOD_ID, "textures/gui/page1"));
+        page.setBackground(page1, new ResourceLocation(TinkersThings.MOD_ID, "textures/gui/page1.png"));
         page.addSubItem(page1);
         ItemStack page2 = new ItemStack(page);
         page.setText(page2, "page.tiths.page2");
-        page.setBackground(page2, new ResourceLocation(TinkersThings.MOD_ID, "textures/gui/page1"));
+        page.setBackground(page2, new ResourceLocation(TinkersThings.MOD_ID, "textures/gui/page1.png"));
         page.addSubItem(page2);
     }
 

@@ -28,8 +28,8 @@ import static firok.tiths.potion.BasePotion.icon;
 public final class Potions
 {
     public static BasePotion heavy = new PotionHeavy(); // 沉重
-    public static BasePotion pestilential = new PotionPestilential(Selectors.livingBaseAlive); // 瘟疫
-    public static BasePotion weakened_pestilential = new PotionPestilential(Selectors.mobAlive); // 弱化瘟疫
+    public static BasePotion pestilential = new PotionPestilential("pestilential", Selectors.livingBaseAlive); // 瘟疫
+    public static BasePotion weakened_pestilential = new PotionPestilential("weakened_pestilential", Selectors.mobAlive); // 弱化瘟疫
     public static BasePotion estrous = new PotionEstrous(); // 发情
     public static BasePotion avatar = new PotionAvatar(); // 天神下凡
     public static BasePotion rooted = new PotionRooted(); // 缠绕

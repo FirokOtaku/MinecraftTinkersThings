@@ -2,6 +2,14 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.54.0 _2026-12-08 22:00_
+
+* adjusted flesh-related content (still wip)
+* added entity
+  * friendly slime
+* adjusted the rendering properties of tinker parts for some materials
+* added missing textures for some potion effects
+
 ## 0.3.53.0 _2026-12-08 22:00_
 
 * removed material series
