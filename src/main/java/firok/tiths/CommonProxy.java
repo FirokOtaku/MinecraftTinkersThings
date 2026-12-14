@@ -4,6 +4,8 @@ public class CommonProxy
 {
     public CommonProxy() {}
 
+    public void preInit() {}
+
     /** 客户端可覆盖以注册 TESR 等 */
     public void init() {}
 

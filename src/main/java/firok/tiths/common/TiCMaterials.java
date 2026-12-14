@@ -218,7 +218,7 @@ public final class TiCMaterials
     public static final Material imitatium = new $Material(nameImitatium, colorImitatium)
 			.addItemAsIngot(Items.ingotImitatium)
             .withRenderInfo(
-                    RenderInfoEntry.Metal.of(0.1, 0.2, 0, colorTanatonium)
+                    RenderInfoEntry.Metal.of(0.1, 0.2, 0, colorImitatium)
             );
     @Compo(value = nameTitanium, traitsTool = {nameTraitSharp, nameTraitLightweight}, traitsBow = {nameTraitLightweight}, traitsArmor = {nameTraitLightweight})
     @CompoHead(durability = 780, miningspeed = 4.9, attack = 4, harvestLevel = 3, traits = {})

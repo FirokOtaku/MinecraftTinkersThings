@@ -162,22 +162,27 @@ public interface RenderInfoEntry
      * */
     class BlockTexture implements RenderInfoEntry
     {
+        private final Block block;
         private final ResourceLocation texturePath;
         public BlockTexture(ResourceLocation texturePath)
         {
+            this.block = null;
             this.texturePath = texturePath;
         }
         public BlockTexture(String namespace, String value)
         {
+            this.block = null;
             this.texturePath = new ResourceLocation(namespace, value);
         }
         public BlockTexture(String path)
         {
+            this.block = null;
             this.texturePath = new ResourceLocation(path);
         }
         public BlockTexture(Block block)
         {
-            this.texturePath = block.getRegistryName();
+            this.block = block;
+            this.texturePath = null;
         }
 
         public static BlockTexture of(ResourceLocation texturePath)
@@ -201,7 +206,17 @@ public interface RenderInfoEntry
         @SideOnly(Side.CLIENT)
         public MaterialRenderInfo getRenderInfo()
         {
-            return new MaterialRenderInfo.BlockTexture(texturePath);
+            ResourceLocation path = texturePath;
+            if(block != null)
+            {
+                String spriteName = net.minecraft.client.Minecraft.getMinecraft()
+                        .getBlockRendererDispatcher()
+                        .getBlockModelShapes()
+                        .getTexture(block.getDefaultState())
+                        .getIconName();
+                path = new ResourceLocation(spriteName);
+            }
+            return new MaterialRenderInfo.BlockTexture(path);
         }
     }
 

@@ -53,11 +53,16 @@ public class ClientProxy extends CommonProxy
                 });
     }
 
+    @Override
+    public void preInit()
+    {
+        registerMaterialRenderInfo();
+    }
+
     @SuppressWarnings("NewExpressionSideOnly")
     @Override
     public void init()
     {
         ClientRegistry.bindTileEntitySpecialRenderer(TEPalantir.class, new TESRPalantir());
-        registerMaterialRenderInfo();
     }
 }
