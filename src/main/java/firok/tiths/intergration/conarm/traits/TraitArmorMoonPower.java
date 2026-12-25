@@ -2,7 +2,6 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.common.armor.utils.ArmorHelper;
 import c4.conarm.lib.traits.AbstractArmorTraitLeveled;
-import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.traits.TraitMoonPower;
 import firok.tiths.util.TraitLevels;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,7 +29,7 @@ public class TraitArmorMoonPower extends AbstractArmorTraitLeveled
 		{
 			if (!TraitLevels.onceStack(world, player, tool, nameTraitMoonPower + ".armor")) return;
 			int level = TraitLevels.armor(tool, nameTraitMoonPower, TraitMoonPower.MAX_LEVEL);
-			ArmorHelper.healArmor(tool, TraitConfigs.factor_moon_power * level, player, 0);
+			ArmorHelper.healArmor(tool, TraitMoonPower.healAmount(level), player, 0);
 		}
 	}
 }

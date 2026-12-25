@@ -34,7 +34,8 @@ public class TraitPeaceEnergetic extends AbstractTraitLeveled
 			if (!TraitLevels.onceSlot(world, entity, itemSlot, nameTraitPeaceEnergetic)) return;
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
 			EntityLivingBase enlb = (EntityLivingBase) entity;
-			enlb.heal(TraitConfigs.factor_peace_energetic_heal * level);
+			int factor = TraitConfigs.factor_peace_energetic_heal;
+			enlb.heal(TraitLevels.remapInt(level, factor * level, factor));
 		}
 	}
 }

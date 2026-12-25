@@ -33,7 +33,7 @@ public class TraitArmorVitality extends AbstractArmorTraitLeveled
 			if (ToolHelper.getCurrentDurability(tool) < ToolHelper.getMaxDurability(tool))
 			{
 				int level = TraitLevels.armor(tool, nameTraitVitality, TraitVitality.MAX_LEVEL);
-				ArmorHelper.healArmor(tool, TraitVitality.FACTOR * level, (EntityPlayer) entity, 0);
+				ArmorHelper.healArmor(tool, TraitVitality.repair(level), (EntityPlayer) entity, 0);
 			}
 		}
 	}

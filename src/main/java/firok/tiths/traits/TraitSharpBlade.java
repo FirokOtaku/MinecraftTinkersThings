@@ -29,7 +29,8 @@ public class TraitSharpBlade extends AbstractTraitLeveled
 		{
 			if (!TraitLevels.once(target.world, target, nameTraitSharpBlade)) return;
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-			double factor = TraitConfigs.factor_sharp_blade + (level - 1) * TraitConfigs.factor_sharp_blade_per_level;
+			double oldFactor = TraitConfigs.factor_sharp_blade + (level - 1) * TraitConfigs.factor_sharp_blade_per_level;
+			double factor = TraitLevels.remap(level, oldFactor, TraitConfigs.factor_sharp_blade);
 			float damage = (float) (ToolHelper.getActualAttack(tool) * factor);
 			if (damage > 0)
 			{

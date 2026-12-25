@@ -29,7 +29,11 @@ public class TraitArmorLifting extends AbstractArmorTraitLeveled
 		if (!player.isSneaking() && player.motionY < 0)
 		{
 			int level = TraitLevels.armor(tool, nameTraitLifting, MAX_LEVEL);
-			player.motionY *= (float) (0.75 * Math.pow(0.95, level - 1));
+			// 减速量按相对 1.0 的超额计算：旧 1 级保留 0.75，减速 0.25。
+			double oldRetain = 0.75 * Math.pow(0.95, level - 1);
+			double oldPenalty = 1.0 - oldRetain;
+			double penalty = TraitLevels.remap(level, oldPenalty, 0.25);
+			player.motionY *= (float) (1.0 - penalty);
 		}
 	}
 

@@ -30,7 +30,8 @@ public class TraitUndeadCalling extends AbstractTraitLeveled
 		if (wasEffective && !world.isRemote && TraitLevels.once(world, player, nameTraitUndeadCalling + ".break"))
 		{
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-			double rate = TraitLevels.chance(TraitConfigs.rate_undead_calling_break + (level - 1) * 0.03);
+			double oldRate = TraitConfigs.rate_undead_calling_break + (level - 1) * 0.03;
+			double rate = TraitLevels.chance(TraitLevels.remap(level, oldRate, TraitConfigs.rate_undead_calling_break));
 			if (canTrigger(world, rate))
 			{
 				Actions.CauseSpawningUndead(player);
@@ -44,7 +45,8 @@ public class TraitUndeadCalling extends AbstractTraitLeveled
 		if (!target.isEntityAlive() && !target.getEntityWorld().isRemote && TraitLevels.once(player.world, target, nameTraitUndeadCalling + ".hit"))
 		{
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-			double rate = TraitLevels.chance(TraitConfigs.rate_undead_calling_hit + (level - 1) * 0.03);
+			double oldRate = TraitConfigs.rate_undead_calling_hit + (level - 1) * 0.03;
+			double rate = TraitLevels.chance(TraitLevels.remap(level, oldRate, TraitConfigs.rate_undead_calling_hit));
 			if (canTrigger(player.world, rate))
 			{
 				Actions.CauseSpawningUndead(player);

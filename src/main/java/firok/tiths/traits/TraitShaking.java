@@ -35,7 +35,7 @@ public class TraitShaking extends AbstractTraitLeveled
 		{
 			if (!TraitLevels.once(player.world, target, nameTraitShaking)) return;
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-			double knock = 0.4 * level;
+			double knock = TraitLevels.remap(level, 0.4 * level, 0.4);
 			target.motionX = target.motionZ = 0;
 			target.motionY = ((target.motionY <= 0) ? knock : (target.motionY + knock));
 			target.isAirBorne = true;

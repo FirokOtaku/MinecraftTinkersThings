@@ -2,7 +2,6 @@ package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.common.armor.utils.ArmorHelper;
 import c4.conarm.lib.traits.AbstractArmorTraitLeveled;
-import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.traits.TraitSunPower;
 import firok.tiths.util.TraitLevels;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,7 +29,7 @@ public class TraitArmorSunPower extends AbstractArmorTraitLeveled
 		{
 			if (!TraitLevels.onceStack(world, player, tool, nameTraitSunPower + ".armor")) return;
 			int level = TraitLevels.armor(tool, nameTraitSunPower, TraitSunPower.MAX_LEVEL);
-			ArmorHelper.healArmor(tool, TraitConfigs.factor_sun_power * level, player, 0);
+			ArmorHelper.healArmor(tool, TraitSunPower.healAmount(level), player, 0);
 		}
 	}
 }

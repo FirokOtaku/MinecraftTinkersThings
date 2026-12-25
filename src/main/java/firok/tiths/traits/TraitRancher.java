@@ -21,6 +21,7 @@ public class TraitRancher extends AbstractTraitLeveled
 
 	public static double rate(int level)
 	{
-		return TraitLevels.chance(BASE_RATE + (level - 1) * 0.1);
+		double oldRate = BASE_RATE + (level - 1) * 0.1;
+		return TraitLevels.chance(TraitLevels.remap(level, oldRate, BASE_RATE));
 	}
 }

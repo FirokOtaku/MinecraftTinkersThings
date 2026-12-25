@@ -43,30 +43,31 @@ public class TraitConfigs
      */
     @Config.LangKey(Configs.pgt + "enable_chemical_instable_grief")
     public static boolean enable_chemical_instable_grief = false;
-    @Config.Comment("Champing M: extra critical chance per trait level. Chance = M * L, then clamped to 1. Probability 0-1. Default 0.2.")
+    @Config.Comment("Champing M: level-2 extra critical chance (same as the previous level-1 value). Level 1 uses 70% of M. Level 3+ still uses M * L, then clamped to 1. Probability 0-1. Default 0.2.")
     @Config.LangKey(Configs.pgt + "factor_champing_crit_chance")
     @Config.RangeDouble(min = 0, max = 1)
     public static double factor_champing_crit_chance = 0.2;
-    @Config.Comment("Champing N: extra critical damage bonus per trait level, as a fraction of the hit damage. Bonus multiplier = N * L. Default 0.5 so L=1 still adds damage/2.")
+    @Config.Comment("Champing N: level-2 extra critical damage bonus (same as the previous level-1 value). Level 1 uses 70% of N. Level 3+ still uses N * L. Default 0.5.")
     @Config.LangKey(Configs.pgt + "factor_champing_crit_bonus")
     @Config.RangeDouble(min = 0, max = 10)
     public static double factor_champing_crit_bonus = 0.5;
-    @Config.Comment("Sharp Blade M: extra hit damage as a fraction of attack at level 1. Default 0.5.")
+    @Config.Comment("Sharp Blade M: level-2 extra hit damage as a fraction of attack (same as the previous level-1 value). Level 1 uses 70% of M. Default 0.5.")
     @Config.LangKey(Configs.pgt + "factor_sharp_blade")
     @Config.RangeDouble(min = 0, max = 10)
     public static double factor_sharp_blade = 0.5;
-    @Config.Comment("Sharp Blade N: extra attack-damage fraction added for each trait level above 1. Formula: attack * (M + (L-1)*N). Default 0.25.")
+    @Config.Comment("Sharp Blade N: extra attack-damage fraction used by the old formula at level 3+. Level 3+ still uses attack * (M + (L-1)*N). Default 0.25.")
     @Config.LangKey(Configs.pgt + "factor_sharp_blade_per_level")
     @Config.RangeDouble(min = 0, max = 10)
     public static double factor_sharp_blade_per_level = 0.25;
-    @Config.Comment("Inductance M: extra damage during a thunderstorm at level 1. Default 6.")
+    @Config.Comment("Inductance M: level-2 thunderstorm extra damage (same as the previous level-1 value). Level 1 uses 70% of M. Default 6.")
     @Config.LangKey(Configs.pgt + "damage_inductance")
     @Config.RangeDouble(min = 0, max = 100)
     public static double damage_inductance = 6;
-    @Config.Comment("Inductance N: extra thunderstorm damage added for each trait level above 1. Formula: M + (L-1)*N. Default 3.")
+    @Config.Comment("Inductance N: extra thunderstorm damage used by the old formula at level 3+. Level 3+ still uses M + (L-1)*N. Default 3.")
     @Config.LangKey(Configs.pgt + "damage_inductance_per_level")
     @Config.RangeDouble(min = 0, max = 100)
     public static double damage_inductance_per_level = 3;
+    @Config.Comment("Creaky: level-2 spawn chance (same as the previous level-1 value). Level 1 uses 70% of this. Level 3 still uses this + 0.06.")
     @Config.LangKey(Configs.pgt + "rate_creaky_use")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_creaky_use = 0.05;
@@ -90,6 +91,7 @@ public class TraitConfigs
 //		@LangKey(pgp+"factor_clustering_speed_draw")
 //		@RangeDouble(min=1,max=4)
 //		public static double factor_clustering_speed_draw = 0.08;
+    @Config.Comment("Decoying: level-2 spawn chance (same as the previous level-1 value). Level 1 uses 70% of this. Level 3 still uses this + 0.06.")
     @Config.LangKey(Configs.pgt + "rate_decoying_use")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_decoying_use = 0.08;
@@ -150,6 +152,7 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_luxurious_durability")
     @Config.RangeDouble(min = 0, max = 1)
     public static double factor_luxurious_durability = 0.2;
+    @Config.Comment("Moon Power: level-2 repair amount (same as the previous level-1 value). Level 1 rounds 70% of this, at least 1 if this is positive. Level 3 still uses this * 3.")
     @Config.LangKey(Configs.pgt + "factor_moon_power")
     @Config.RangeInt(min = 0, max = 10)
     public static int factor_moon_power = 1;
@@ -175,6 +178,7 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_oracular_heal")
     @Config.RangeDouble(min = 0, max = 1)
     public static double factor_oracular_heal = 2;
+    @Config.Comment("Peace Energetic: level-2 heal amount (same as the previous level-1 value). Level 1 rounds 70% of this, at least 1 if this is positive. Level 3 still uses this * 3.")
     @Config.RangeInt(min = 1, max = 50)
     @Config.LangKey(Configs.pgt + "factor_peace_energetic_heal")
     public static int factor_peace_energetic_heal = 1;
@@ -196,18 +200,22 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_star_dashing_amount")
     @Config.RangeInt(min = 1, max = 8)
     public static int factor_star_dashing_amount = 6;
+    @Config.Comment("Sun Power: level-2 repair amount (same as the previous level-1 value). Level 1 rounds 70% of this, at least 1 if this is positive. Level 3 still uses this * 3.")
     @Config.LangKey(Configs.pgt + "factor_sun_power")
     @Config.RangeInt(min = 0, max = 10)
     public static int factor_sun_power = 1;
     @Config.LangKey(Configs.pgt + "rate_thunder_waving")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_thunder_waving = 0.2;
+    @Config.Comment("Thunder Waving: level-2 splash damage (same as the previous level-1 value). Level 1 uses 70% of this. Level 3 still uses this * 3. Trigger chance is unchanged.")
     @Config.LangKey(Configs.pgt + "factor_thunder_waving_damage")
     @Config.RangeDouble(min = 0.5, max = 10)
     public static double factor_thunder_waving_damage = 3;
+    @Config.Comment("Undead Calling: level-2 break chance (same as the previous level-1 value). Level 1 uses 70% of this. Level 3 still uses this + 0.06.")
     @Config.LangKey(Configs.pgt + "rate_undead_calling_break")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_undead_calling_break = 0.08;
+    @Config.Comment("Undead Calling: level-2 hit chance (same as the previous level-1 value). Level 1 uses 70% of this. Level 3 still uses this + 0.06.")
     @Config.LangKey(Configs.pgt + "rate_undead_calling_hit")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_undead_calling_hit = 0.08;

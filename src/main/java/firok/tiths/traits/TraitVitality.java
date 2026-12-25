@@ -20,6 +20,11 @@ public class TraitVitality extends AbstractTraitLeveled
 	public static final int MAX_LEVEL = 3;
 	public static final int FACTOR = 1;
 
+	public static int repair(int level)
+	{
+		return TraitLevels.remapInt(level, FACTOR * level, FACTOR);
+	}
+
 	public TraitVitality(int level)
 	{
 		super(nameTraitVitality, level <= 1 ? "" : String.valueOf(level), colorTraitVitality, MAX_LEVEL, level);
@@ -34,7 +39,7 @@ public class TraitVitality extends AbstractTraitLeveled
 			if (ToolHelper.getCurrentDurability(tool) < ToolHelper.getMaxDurability(tool))
 			{
 				int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-				ToolHelper.healTool(tool, FACTOR * level, (EntityLivingBase) entity);
+				ToolHelper.healTool(tool, repair(level), (EntityLivingBase) entity);
 			}
 		}
 	}

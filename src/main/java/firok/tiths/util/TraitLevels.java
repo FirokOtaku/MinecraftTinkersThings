@@ -68,6 +68,33 @@ public final class TraitLevels
 	}
 
 	/**
+	 * 1 级相对 2 级的效果比例。2 级等于旧公式的 1 级；3 级及以上沿用旧公式。
+	 */
+	public static final double LEVEL1_RATIO = 0.7;
+
+	/**
+	 * 把旧的按等级公式改写成：L=2 取旧 L=1，L=1 取旧 L=1 的 {@link #LEVEL1_RATIO}，L>=3 原样返回 oldAtThisLevel。
+	 */
+	public static double remap(int level, double oldAtThisLevel, double oldAtLevel1)
+	{
+		if (level >= 3) return oldAtThisLevel;
+		if (level == 2) return oldAtLevel1;
+		return oldAtLevel1 * LEVEL1_RATIO;
+	}
+
+	/**
+	 * 整数效果的同一映射。1 级四舍五入；若旧 1 级为正而四舍五入得到 0，则保留 1，避免默认值为 1 时特性失效。
+	 */
+	public static int remapInt(int level, int oldAtThisLevel, int oldAtLevel1)
+	{
+		if (level >= 3) return oldAtThisLevel;
+		if (level == 2) return oldAtLevel1;
+		if (oldAtLevel1 <= 0) return 0;
+		int value = (int) Math.round(oldAtLevel1 * LEVEL1_RATIO);
+		return value < 1 ? 1 : value;
+	}
+
+	/**
 	 * 同一世界 tick、同一实体、同一键只返回 true 一次。
 	 */
 	public static boolean once(World world, Entity entity, String key)

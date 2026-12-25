@@ -35,7 +35,8 @@ public class TraitMidasDesiring extends AbstractTraitLeveled
 
 	public static double rate(int level)
 	{
-		return TraitLevels.chance(BASE_RATE + (level - 1) * 0.02);
+		double oldRate = BASE_RATE + (level - 1) * 0.02;
+		return TraitLevels.chance(TraitLevels.remap(level, oldRate, BASE_RATE));
 	}
 
 	@Override

@@ -28,6 +28,12 @@ public class TraitMoonPower extends AbstractTraitLeveled
 		return canTick(world, 100, 2) && !world.isDaytime();
 	}
 
+	public static int healAmount(int level)
+	{
+		int factor = TraitConfigs.factor_moon_power;
+		return TraitLevels.remapInt(level, factor * level, factor);
+	}
+
 	@Override
 	public void onUpdate(ItemStack tool, World world, Entity entity, int itemSlot, boolean isSelected)
 	{
@@ -35,7 +41,7 @@ public class TraitMoonPower extends AbstractTraitLeveled
 		{
 			if (!TraitLevels.onceSlot(world, entity, itemSlot, nameTraitMoonPower)) return;
 			int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-			ToolHelper.healTool(tool, TraitConfigs.factor_moon_power * level, (EntityLivingBase) entity);
+			ToolHelper.healTool(tool, healAmount(level), (EntityLivingBase) entity);
 		}
 	}
 }

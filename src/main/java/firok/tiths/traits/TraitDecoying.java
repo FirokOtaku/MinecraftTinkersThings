@@ -27,7 +27,8 @@ public class TraitDecoying extends AbstractTraitLeveled
 	private double rate(ItemStack tool)
 	{
 		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-		return TraitLevels.chance(TraitConfigs.rate_decoying_use + (level - 1) * 0.03);
+		double oldRate = TraitConfigs.rate_decoying_use + (level - 1) * 0.03;
+		return TraitLevels.chance(TraitLevels.remap(level, oldRate, TraitConfigs.rate_decoying_use));
 	}
 
 	@Override

@@ -28,7 +28,8 @@ public class TraitChamping extends AbstractTraitLeveled
 			return false;
 		}
 		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-		double chance = TraitLevels.chance(TraitConfigs.factor_champing_crit_chance * level);
+		double oldChance = TraitConfigs.factor_champing_crit_chance * level;
+		double chance = TraitLevels.chance(TraitLevels.remap(level, oldChance, TraitConfigs.factor_champing_crit_chance));
 		return canTrigger(player.world, chance);
 	}
 
@@ -41,7 +42,8 @@ public class TraitChamping extends AbstractTraitLeveled
 			return newDamage;
 		}
 		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-		double bonus = TraitConfigs.factor_champing_crit_bonus * level;
+		double oldBonus = TraitConfigs.factor_champing_crit_bonus * level;
+		double bonus = TraitLevels.remap(level, oldBonus, TraitConfigs.factor_champing_crit_bonus);
 		return (float) (newDamage + damage * bonus);
 	}
 }

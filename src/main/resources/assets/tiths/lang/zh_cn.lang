@@ -1487,20 +1487,20 @@ config.tiths.trait.rate_chemical_instable_break=不稳定化合-破坏方块爆�
 config.tiths.trait.factor_chemical_instable=不稳定化合-爆炸威力
 config.tiths.trait.enable_chemical_instable_grief=不稳定化合-爆炸破坏地形
 config.tiths.trait.factor_clustering_durability=
-config.tiths.trait.factor_champing_crit_chance=强袭-每级额外暴击几率 M
-config.tiths.trait.factor_champing_crit_chance.tooltip=暴击几率 = M × 特性等级，最高 100%。概率 0-1，默认 0.2。
-config.tiths.trait.factor_champing_crit_bonus=强袭-每级额外暴击伤害加成 N
-config.tiths.trait.factor_champing_crit_bonus.tooltip=暴击时额外伤害 = 本次伤害 × N × 特性等级。默认 0.5，1 级仍为伤害的一半。
-config.tiths.trait.factor_sharp_blade=利刃-1 级额外伤害攻击力倍率 M
-config.tiths.trait.factor_sharp_blade.tooltip=1 级额外伤害 = 攻击力 × M。默认 0.5。
-config.tiths.trait.factor_sharp_blade_per_level=利刃-每多一级增加的攻击力倍率 N
-config.tiths.trait.factor_sharp_blade_per_level.tooltip=额外伤害 = 攻击力 × (M + (等级-1)×N)。默认 0.25。
-config.tiths.trait.damage_inductance=电感-1 级雷雨额外伤害 M
-config.tiths.trait.damage_inductance.tooltip=雷雨天气下 1 级额外伤害。默认 6。
-config.tiths.trait.damage_inductance_per_level=电感-每多一级增加的额外伤害 N
-config.tiths.trait.damage_inductance_per_level.tooltip=雷雨额外伤害 = M + (等级-1)×N。默认 3。
-config.tiths.trait.rate_creaky_use=咔嚓-使用触发几率
-config.tiths.trait.rate_decoying_use=诱食-使用触发几率
+config.tiths.trait.factor_champing_crit_chance=强袭-2 级额外暴击几率 M
+config.tiths.trait.factor_champing_crit_chance.tooltip=2 级暴击几率 = M（与原先 1 级相同）。1 级为 M 的 70%。3 级及以上仍为 M × 等级，最高 100%。概率 0-1，默认 0.2。
+config.tiths.trait.factor_champing_crit_bonus=强袭-2 级额外暴击伤害加成 N
+config.tiths.trait.factor_champing_crit_bonus.tooltip=2 级暴击额外伤害 = 本次伤害 × N（与原先 1 级相同）。1 级为 N 的 70%。3 级及以上仍为 N × 等级。默认 0.5。
+config.tiths.trait.factor_sharp_blade=利刃-2 级额外伤害攻击力倍率 M
+config.tiths.trait.factor_sharp_blade.tooltip=2 级额外伤害 = 攻击力 × M（与原先 1 级相同）。1 级为该值的 70%。默认 0.5。
+config.tiths.trait.factor_sharp_blade_per_level=利刃-旧公式每多一级增加的攻击力倍率 N
+config.tiths.trait.factor_sharp_blade_per_level.tooltip=3 级及以上额外伤害仍为 攻击力 × (M + (等级-1)×N)。默认 0.25。
+config.tiths.trait.damage_inductance=电感-2 级雷雨额外伤害 M
+config.tiths.trait.damage_inductance.tooltip=雷雨天气下 2 级额外伤害（与原先 1 级相同）。1 级为 M 的 70%。默认 6。
+config.tiths.trait.damage_inductance_per_level=电感-旧公式每多一级增加的额外伤害 N
+config.tiths.trait.damage_inductance_per_level.tooltip=3 级及以上雷雨额外伤害仍为 M + (等级-1)×N。默认 3。
+config.tiths.trait.rate_creaky_use=咔嚓-2 级使用触发几率
+config.tiths.trait.rate_decoying_use=诱食-2 级使用触发几率
 config.tiths.trait.factor_dragon_killer_damage_base=屠龙者-基础伤害增益加数
 config.tiths.trait.factor_dragon_killer_damage_percent=屠龙者-额外伤害增益乘数
 config.tiths.trait.range_extreme_freezing=极寒-减速半径
@@ -1526,7 +1526,7 @@ config.tiths.trait.min_resilient_durability.tooltip=工具与护甲共用。当�
 config.tiths.trait.bonus_resilient_durability=坚韧-额外最大耐久(N)
 config.tiths.trait.bonus_resilient_durability.tooltip=工具与护甲共用。当前最大耐久大于等于 M 时，增加 N 点最大耐久。
 config.tiths.trait.factor_luxurious_durability=奢华-耐久回复减益
-config.tiths.trait.factor_moon_power=月之力量-耐久回复量
+config.tiths.trait.factor_moon_power=月之力量-2 级耐久回复量
 config.tiths.trait.range_nature_blessing_xz=自然祝福-横向检测范围
 config.tiths.trait.range_nature_blessing_y=自然祝福-纵向检测范围
 config.tiths.trait.count_nature_blessing=自然祝福-触发回复所需方块数量
@@ -1535,18 +1535,18 @@ config.tiths.trait.enable_oracular_remove_target=神谕-启用移除目标增益
 config.tiths.trait.enable_oracular_remove_player=神谕-启用移除使用者减益效果
 config.tiths.trait.rate_oracular_heal=神谕-触发回复几率
 config.tiths.trait.factor_oracular_heal=神谕-生命回复量
-config.tiths.trait.factor_peace_energetic_heal=平和能量-生命回复量
+config.tiths.trait.factor_peace_energetic_heal=平和能量-2 级生命回复量
 config.tiths.trait.factor_pyroelectric_damage=热释电-伤害系数
 config.tiths.trait.range_radiant=辉耀-灼烧范围
 config.tiths.trait.factor_soluble=可溶-耐久损失量
 config.tiths.trait.factor_star_dashing_damage=星绽-火焰伤害
 config.tiths.trait.factor_star_dashing_speed=星绽-火焰飞行速度
 config.tiths.trait.factor_star_dashing_amount=星绽-火焰数量
-config.tiths.trait.factor_sun_power=日之力量-耐久回复量
+config.tiths.trait.factor_sun_power=日之力量-2 级耐久回复量
 config.tiths.trait.rate_thunder_waving=雷鸣波动-触发几率
-config.tiths.trait.factor_thunder_waving_damage=雷鸣波动-伤害
-config.tiths.trait.rate_undead_calling_break=亡灵呼唤-破坏方块触发概率
-config.tiths.trait.rate_undead_calling_hit=亡灵呼唤-攻击触发概率
+config.tiths.trait.factor_thunder_waving_damage=雷鸣波动-2 级溅射伤害
+config.tiths.trait.rate_undead_calling_break=亡灵呼唤-2 级破坏方块触发概率
+config.tiths.trait.rate_undead_calling_hit=亡灵呼唤-2 级攻击触发概率
 config.tiths.trait.factor_watery_in=水化-水中时作用系数
 config.tiths.trait.factor_watery_out=水化-离开水后作用系数
 config.tiths.trait.delay_parasitic_seed=寄生种子-结算延时(tick)

@@ -1487,20 +1487,20 @@ config.tiths.trait.rate_chemical_instable_break=Chemical Instable-rate of explod
 config.tiths.trait.factor_chemical_instable=Chemical Instable-explosion damage
 config.tiths.trait.enable_chemical_instable_grief=Chemical Instable-explosion destroys terrain
 config.tiths.trait.factor_clustering_durability=
-config.tiths.trait.factor_champing_crit_chance=Champing-extra crit chance per level M
-config.tiths.trait.factor_champing_crit_chance.tooltip=Critical chance = M * trait level, clamped to 100%. Probability 0-1, default 0.2.
-config.tiths.trait.factor_champing_crit_bonus=Champing-extra crit damage bonus per level N
-config.tiths.trait.factor_champing_crit_bonus.tooltip=On a critical hit, extra damage = hit damage * N * trait level. Default 0.5 so level 1 still adds half damage.
-config.tiths.trait.factor_sharp_blade=Sharp Blade-level 1 extra damage attack factor M
-config.tiths.trait.factor_sharp_blade.tooltip=Level 1 extra damage = attack * M. Default 0.5.
-config.tiths.trait.factor_sharp_blade_per_level=Sharp Blade-attack factor added per extra level N
-config.tiths.trait.factor_sharp_blade_per_level.tooltip=Extra damage = attack * (M + (level-1)*N). Default 0.25.
-config.tiths.trait.damage_inductance=Inductance-level 1 thunderstorm extra damage M
-config.tiths.trait.damage_inductance.tooltip=Extra damage during a thunderstorm at level 1. Default 6.
-config.tiths.trait.damage_inductance_per_level=Inductance-extra damage added per extra level N
-config.tiths.trait.damage_inductance_per_level.tooltip=Thunderstorm extra damage = M + (level-1)*N. Default 3.
-config.tiths.trait.rate_creaky_use=Creaky-rate of spawning when using
-config.tiths.trait.rate_decoying_use=Decoying-rate of spawning when using
+config.tiths.trait.factor_champing_crit_chance=Champing-level 2 extra crit chance M
+config.tiths.trait.factor_champing_crit_chance.tooltip=Level 2 crit chance = M (same as the old level 1). Level 1 uses 70% of M. Level 3+ still uses M * level, clamped to 100%. Probability 0-1, default 0.2.
+config.tiths.trait.factor_champing_crit_bonus=Champing-level 2 extra crit damage bonus N
+config.tiths.trait.factor_champing_crit_bonus.tooltip=Level 2 extra crit damage = hit damage * N (same as the old level 1). Level 1 uses 70% of N. Level 3+ still uses N * level. Default 0.5.
+config.tiths.trait.factor_sharp_blade=Sharp Blade-level 2 extra damage attack factor M
+config.tiths.trait.factor_sharp_blade.tooltip=Level 2 extra damage = attack * M (same as the old level 1). Level 1 uses 70% of that. Default 0.5.
+config.tiths.trait.factor_sharp_blade_per_level=Sharp Blade-old formula extra attack factor per extra level N
+config.tiths.trait.factor_sharp_blade_per_level.tooltip=Level 3+ extra damage still uses attack * (M + (level-1)*N). Default 0.25.
+config.tiths.trait.damage_inductance=Inductance-level 2 thunderstorm extra damage M
+config.tiths.trait.damage_inductance.tooltip=Level 2 extra thunderstorm damage (same as the old level 1). Level 1 uses 70% of M. Default 6.
+config.tiths.trait.damage_inductance_per_level=Inductance-old formula extra damage per extra level N
+config.tiths.trait.damage_inductance_per_level.tooltip=Level 3+ thunderstorm extra damage still uses M + (level-1)*N. Default 3.
+config.tiths.trait.rate_creaky_use=Creaky-level 2 spawn chance
+config.tiths.trait.rate_decoying_use=Decoying-level 2 spawn chance
 config.tiths.trait.factor_dragon_killer_damage_base=Dragon Killer-basic damage boost
 config.tiths.trait.factor_dragon_killer_damage_percent=Dragon Killer-extra damage boost factor
 config.tiths.trait.range_extreme_freezing=Extreme Freezing-radius of slowing down
@@ -1526,7 +1526,7 @@ config.tiths.trait.min_resilient_durability.tooltip=Shared by tools and armor. B
 config.tiths.trait.bonus_resilient_durability=Resilient-bonus maximum durability (N)
 config.tiths.trait.bonus_resilient_durability.tooltip=Shared by tools and armor. At or above M, adds N maximum durability.
 config.tiths.trait.factor_luxurious_durability=Luxurious-durability reducement
-config.tiths.trait.factor_moon_power=Moon Power-durability recovering
+config.tiths.trait.factor_moon_power=Moon Power-level 2 durability recovering
 config.tiths.trait.range_nature_blessing_xz=Nature Blessing-horizonal checking range
 config.tiths.trait.range_nature_blessing_y=Nature Blessing-vertical checking range
 config.tiths.trait.count_nature_blessing=Nature Blessing-block checking amount
@@ -1535,18 +1535,18 @@ config.tiths.trait.enable_oracular_remove_target=Oracular-enable removing effect
 config.tiths.trait.enable_oracular_remove_player=Oracular-enable removing effect of user
 config.tiths.trait.rate_oracular_heal=Oracular-rate of healing
 config.tiths.trait.factor_oracular_heal=Oracular-amount of healing
-config.tiths.trait.factor_peace_energetic_heal=Peace Energetic-amount of healing
+config.tiths.trait.factor_peace_energetic_heal=Peace Energetic-level 2 amount of healing
 config.tiths.trait.factor_pyroelectric_damage=pyroelectric-damage factor
 config.tiths.trait.range_radiant=Radiant-range of burning
 config.tiths.trait.factor_soluble=Soluble-durability cost
 config.tiths.trait.factor_star_dashing_damage=Star Dashing-damage of fire ball
 config.tiths.trait.factor_star_dashing_speed=Star Dashing-flying speed of fire ball
 config.tiths.trait.factor_star_dashing_amount=Star Dashing-amount of fire ball
-config.tiths.trait.factor_sun_power=Sun Power-durability recovering
+config.tiths.trait.factor_sun_power=Sun Power-level 2 durability recovering
 config.tiths.trait.rate_thunder_waving=Thunder Waving-rate of triggering
-config.tiths.trait.factor_thunder_waving_damage=Thunder Waving-damage
-config.tiths.trait.rate_undead_calling_break=Undead-rate when breaking
-config.tiths.trait.rate_undead_calling_hit=Undead-rate when attacking
+config.tiths.trait.factor_thunder_waving_damage=Thunder Waving-level 2 splash damage
+config.tiths.trait.rate_undead_calling_break=Undead-level 2 rate when breaking
+config.tiths.trait.rate_undead_calling_hit=Undead-level 2 rate when attacking
 config.tiths.trait.factor_watery_in=Watery-factor when in water
 config.tiths.trait.factor_watery_out=Watery-factor when out of water
 config.tiths.trait.delay_parasitic_seed=Parasitic Seed-settlement delay(tick)

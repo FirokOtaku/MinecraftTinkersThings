@@ -42,7 +42,8 @@ public class TraitArmorDefiant extends AbstractArmorTraitLeveled
 		if (debuffCount > 0)
 		{
 			int level = TraitLevels.armor(armor, nameTraitDefiant, MAX_LEVEL);
-			float bonus = debuffCount * (0.1f + (level - 1) * 0.02f);
+			double oldPerDebuff = 0.1 + (level - 1) * 0.02;
+			float bonus = (float) (debuffCount * TraitLevels.remap(level, oldPerDebuff, 0.1));
 			mods.addArmorMod(bonus);
 			mods.addToughnessMod(bonus);
 		}

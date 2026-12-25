@@ -27,7 +27,8 @@ public class TraitInductance extends AbstractTraitLeveled
 		if (!player.world.isThundering()) return newDamage;
 		if (!TraitLevels.once(player.world, player, nameTraitInductance)) return newDamage;
 		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
-		double bonus = TraitConfigs.damage_inductance + (level - 1) * TraitConfigs.damage_inductance_per_level;
+		double oldBonus = TraitConfigs.damage_inductance + (level - 1) * TraitConfigs.damage_inductance_per_level;
+		double bonus = TraitLevels.remap(level, oldBonus, TraitConfigs.damage_inductance);
 		return (float) (newDamage + bonus);
 	}
 }
