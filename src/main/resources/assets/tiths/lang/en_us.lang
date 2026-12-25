@@ -726,7 +726,7 @@ modifier.battle_focusing.desc=§oYou are the only one§r\nHitting a living targe
 modifier.battle_focusing.name=Battle Focusing
 modifier.birefringent.desc=§oMagical refraction§r\nTo deal a equivalent damage with a small chance when attacking
 modifier.birefringent.name=Birefringent
-modifier.sharp_blade.desc=§oLike a hot knife through butter§r\nAfter a successful hit, deals an additional armor-bypassing hit for 50% of the tool's attack damage
+modifier.sharp_blade.desc=§oLike a hot knife through butter§r\nHits deal an extra hit that ignores armor
 modifier.sharp_blade.name=Sharp Blade
 modifier.blowing.desc=§o-25% off§r\nTo blow away the held item of your target
 modifier.blowing.name=Blowing
@@ -922,7 +922,7 @@ modifier.chemical_instable_armor.desc=§oNo vrey well§r\nTo explode with a smal
 modifier.chemical_instable_armor.name=Chemical Instable
 modifier.deep_parasitic_armor.desc=§oYours?§r\nYour armor will repair itself by give wearer damage\n§4Armor can not take away anymore§r
 modifier.deep_parasitic_armor.name=Deep Parasitic
-modifier.defiant_armor.desc=§oUnbowed§r\nFor each debuff on the wearer, armor and toughness provided increase by 10%
+modifier.defiant_armor.desc=§oUnbowed§r\nThe more bad effects you're under, the more bonus armor and toughness you get
 modifier.defiant_armor.name=Defiant
 modifier.devouring_armor.desc=§oVoid of magic§r\nAbsorbs magic damage received, there is a chance to turn into healing\nArmor will not lose durability due to magic damage
 modifier.devouring_armor.name=Devouring
@@ -1034,7 +1034,7 @@ modifier.vitality_armor.desc=§oLife always finds a way§r\nQuickly restores dur
 modifier.vitality_armor.name=Vitality
 modifier.resilient_armor.name=Resilient
 modifier.resilient_armor.desc=§oextraordinary bloodline§r\nIncreases maximum durability
-modifier.warm_soft_armor.desc=§oGood night, tonight§r\nTo give wearer effects when waking up
+modifier.warm_soft_armor.desc=§oGood night, tonight§r\nWake up and get a buff. Which buff you get depends on the armor piece
 modifier.warm_soft_armor.name=Warm Soft
 modifier.web_wandering.name=Web Wandering
 modifier.web_wandering.desc=§oAm I spider man?§r\nYou will no longer slow down by web
@@ -1487,6 +1487,18 @@ config.tiths.trait.rate_chemical_instable_break=Chemical Instable-rate of explod
 config.tiths.trait.factor_chemical_instable=Chemical Instable-explosion damage
 config.tiths.trait.enable_chemical_instable_grief=Chemical Instable-explosion destroys terrain
 config.tiths.trait.factor_clustering_durability=
+config.tiths.trait.factor_champing_crit_chance=Champing-extra crit chance per level M
+config.tiths.trait.factor_champing_crit_chance.tooltip=Critical chance = M * trait level, clamped to 100%. Probability 0-1, default 0.2.
+config.tiths.trait.factor_champing_crit_bonus=Champing-extra crit damage bonus per level N
+config.tiths.trait.factor_champing_crit_bonus.tooltip=On a critical hit, extra damage = hit damage * N * trait level. Default 0.5 so level 1 still adds half damage.
+config.tiths.trait.factor_sharp_blade=Sharp Blade-level 1 extra damage attack factor M
+config.tiths.trait.factor_sharp_blade.tooltip=Level 1 extra damage = attack * M. Default 0.5.
+config.tiths.trait.factor_sharp_blade_per_level=Sharp Blade-attack factor added per extra level N
+config.tiths.trait.factor_sharp_blade_per_level.tooltip=Extra damage = attack * (M + (level-1)*N). Default 0.25.
+config.tiths.trait.damage_inductance=Inductance-level 1 thunderstorm extra damage M
+config.tiths.trait.damage_inductance.tooltip=Extra damage during a thunderstorm at level 1. Default 6.
+config.tiths.trait.damage_inductance_per_level=Inductance-extra damage added per extra level N
+config.tiths.trait.damage_inductance_per_level.tooltip=Thunderstorm extra damage = M + (level-1)*N. Default 3.
 config.tiths.trait.rate_creaky_use=Creaky-rate of spawning when using
 config.tiths.trait.rate_decoying_use=Decoying-rate of spawning when using
 config.tiths.trait.factor_dragon_killer_damage_base=Dragon Killer-basic damage boost
@@ -1572,6 +1584,8 @@ config.tiths.trait_armor.count_blight_aura=Blight Aura-blocks checked per tick
 config.tiths.trait_armor.range_blight_aura_x=Blight Aura-range X
 config.tiths.trait_armor.range_blight_aura_y=Blight Aura-range Y
 config.tiths.trait_armor.range_blight_aura_z=Blight Aura-range Z
+config.tiths.trait_armor.duration_warm_soft=Warm Soft-wake buff duration M (tick)
+config.tiths.trait_armor.duration_warm_soft.tooltip=Duration of wake-up potion effects from each armor piece, in ticks. Default 12000 = 10 minutes.
 
 config.tiths.world_gens=World Generations
 config.tiths.world_gens.tooltip=Adjust world generations

@@ -4,6 +4,7 @@ import firok.tiths.common.Potions;
 import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.Selectors;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -78,8 +79,14 @@ public class TraitExtremeFreezing extends AbstractTrait
 //		super.onUpdate(tool, world, entity, itemSlot, isSelected);
         if (isSelected)
         {
-            if (checkFreeze(world)) freeze(entity);
-            if (checkParticle(world)) particle(entity);
+            if (checkFreeze(world) && TraitLevels.beginAuraTick(entity, Potions.hidden_tick_extreme_freezing_tool, nameTraitExtremeFreezing + ".tool.freeze"))
+            {
+                freeze(entity);
+            }
+            if (checkParticle(world) && TraitLevels.once(world, entity, nameTraitExtremeFreezing + ".tool.particle"))
+            {
+                particle(entity);
+            }
         }
     }
 

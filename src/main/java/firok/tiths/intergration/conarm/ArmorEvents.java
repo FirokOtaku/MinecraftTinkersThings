@@ -1,6 +1,5 @@
 package firok.tiths.intergration.conarm;
 
-import c4.conarm.lib.capabilities.ArmorAbilityHandler;
 import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.intergration.conarm.traits.TraitArmorWidening;
 import firok.tiths.util.EntityFinders;
@@ -114,33 +113,13 @@ public class ArmorEvents
         World world = event.getEntityLiving().world;
         try
         {
-            if (!event.wakeImmediately() && event.shouldSetSpawn())
+            if (!event.wakeImmediately() && event.shouldSetSpawn() && !world.isRemote)
             {
-                EntityPlayer enlb = event.getEntityPlayer();
-                int lvWS = 0;
-
-                Iterable<ItemStack> armorStacks = enlb.getArmorInventoryList();
-                int i = 0;
-                FOR_WS:
-                for (ItemStack armorStack : armorStacks)
-                {
-                    i++;
-                    if (armorStack != null && !armorStack.isEmpty())
-                    {
-                        System.out.println("i==" + i);
-                        System.out.println(armorStack.getTagCompound());
-//						ModifierNBT data;
-//						int lvTemp=0;
-//						if((lvTemp=getLv(armorStack,ArmorTraits.warmSoft3)) > 0) lvWS=lvTemp;
-//						else if((lvTemp=getLv(armorStack,ArmorTraits.warmSoft2)) > 0) lvWS=lvTemp;
-//						else if((lvTemp=getLv(armorStack,ArmorTraits.warmSoft1)) > 0) lvWS=lvTemp;
-                        ArmorAbilityHandler.IArmorAbilities armorAbilities = ArmorAbilityHandler.getArmorAbilitiesData(enlb);
-                        int temp = armorAbilities.getAbilityLevel("warm_soft1_armor");
-                        if (temp >= 0) lvWS = temp;
-                    }
-                }
-
-                System.out.println("isRemote?" + world.isRemote + lvWS);
+                EntityPlayer player = event.getEntityPlayer();
+                firok.tiths.intergration.conarm.traits.TraitArmorWarmSoft.applyWakeBuff(player, player.getItemStackFromSlot(EntityEquipmentSlot.HEAD), EntityEquipmentSlot.HEAD);
+                firok.tiths.intergration.conarm.traits.TraitArmorWarmSoft.applyWakeBuff(player, player.getItemStackFromSlot(EntityEquipmentSlot.CHEST), EntityEquipmentSlot.CHEST);
+                firok.tiths.intergration.conarm.traits.TraitArmorWarmSoft.applyWakeBuff(player, player.getItemStackFromSlot(EntityEquipmentSlot.LEGS), EntityEquipmentSlot.LEGS);
+                firok.tiths.intergration.conarm.traits.TraitArmorWarmSoft.applyWakeBuff(player, player.getItemStackFromSlot(EntityEquipmentSlot.FEET), EntityEquipmentSlot.FEET);
             }
         }
         catch (Exception e)

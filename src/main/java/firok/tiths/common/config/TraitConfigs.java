@@ -43,6 +43,30 @@ public class TraitConfigs
      */
     @Config.LangKey(Configs.pgt + "enable_chemical_instable_grief")
     public static boolean enable_chemical_instable_grief = false;
+    @Config.Comment("Champing M: extra critical chance per trait level. Chance = M * L, then clamped to 1. Probability 0-1. Default 0.2.")
+    @Config.LangKey(Configs.pgt + "factor_champing_crit_chance")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double factor_champing_crit_chance = 0.2;
+    @Config.Comment("Champing N: extra critical damage bonus per trait level, as a fraction of the hit damage. Bonus multiplier = N * L. Default 0.5 so L=1 still adds damage/2.")
+    @Config.LangKey(Configs.pgt + "factor_champing_crit_bonus")
+    @Config.RangeDouble(min = 0, max = 10)
+    public static double factor_champing_crit_bonus = 0.5;
+    @Config.Comment("Sharp Blade M: extra hit damage as a fraction of attack at level 1. Default 0.5.")
+    @Config.LangKey(Configs.pgt + "factor_sharp_blade")
+    @Config.RangeDouble(min = 0, max = 10)
+    public static double factor_sharp_blade = 0.5;
+    @Config.Comment("Sharp Blade N: extra attack-damage fraction added for each trait level above 1. Formula: attack * (M + (L-1)*N). Default 0.25.")
+    @Config.LangKey(Configs.pgt + "factor_sharp_blade_per_level")
+    @Config.RangeDouble(min = 0, max = 10)
+    public static double factor_sharp_blade_per_level = 0.25;
+    @Config.Comment("Inductance M: extra damage during a thunderstorm at level 1. Default 6.")
+    @Config.LangKey(Configs.pgt + "damage_inductance")
+    @Config.RangeDouble(min = 0, max = 100)
+    public static double damage_inductance = 6;
+    @Config.Comment("Inductance N: extra thunderstorm damage added for each trait level above 1. Formula: M + (L-1)*N. Default 3.")
+    @Config.LangKey(Configs.pgt + "damage_inductance_per_level")
+    @Config.RangeDouble(min = 0, max = 100)
+    public static double damage_inductance_per_level = 3;
     @Config.LangKey(Configs.pgt + "rate_creaky_use")
     @Config.RangeDouble(min = 0, max = 1)
     public static double rate_creaky_use = 0.05;

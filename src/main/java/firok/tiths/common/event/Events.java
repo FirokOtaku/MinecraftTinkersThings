@@ -522,11 +522,11 @@ public class Events
             final List<ITrait> traits = ToolHelper.getTraits(stack);
 
             // 检查有没有各类属性
-            boolean hasRancher = traits.contains(Traits.rancher);
-            boolean hasMidasDesiring = traits.contains(Traits.midasDesiring);
+            boolean hasRancher = TraitLevels.present(stack, firok.tiths.common.Keys.nameTraitRancher);
+            boolean hasMidasDesiring = TraitLevels.present(stack, firok.tiths.common.Keys.nameTraitMidasDesiring);
             boolean hasGluttonic = enable_gluttonic_clear && traits.contains(Traits.gluttonic);
 
-            if (hasRancher && !hasGluttonic && isAnimals(enlb) && canTrigger(world, 0.4)) // 牧场主
+            if (hasRancher && !hasGluttonic && isAnimals(enlb) && canTrigger(world, firok.tiths.traits.TraitRancher.rate(TraitLevels.tool(stack, firok.tiths.common.Keys.nameTraitRancher, firok.tiths.traits.TraitRancher.MAX_LEVEL)))) // 牧场主
             {
                 for (EntityItem ei : drops)
                 {
@@ -543,7 +543,7 @@ public class Events
                     {
                         ei.setItem(new ItemStack(net.minecraft.init.Items.GOLD_INGOT, stackEi.getCount() * 2));
                     }
-                    else if (canTrigger(enlb.world, 0.04f))
+                    else if (canTrigger(enlb.world, firok.tiths.traits.TraitMidasDesiring.rate(TraitLevels.tool(stack, firok.tiths.common.Keys.nameTraitMidasDesiring, firok.tiths.traits.TraitMidasDesiring.MAX_LEVEL))))
                     {
                         ei.setItem(new ItemStack(net.minecraft.init.Items.GOLD_INGOT, stackEi.getCount()));
                     }

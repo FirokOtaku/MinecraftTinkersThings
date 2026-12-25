@@ -727,7 +727,7 @@ modifier.battle_focusing.desc=§o你是我的唯一§r\n命中存活目标时使
 modifier.battle_focusing.name=战斗专注
 modifier.birefringent.desc=§o魔法折射§r\n攻击时有几率再造成一次等量伤害
 modifier.birefringent.name=双折
-modifier.sharp_blade.desc=§o像切开黄油一样§r\n命中后额外造成一次 50% 攻击力的无视护甲的伤害
+modifier.sharp_blade.desc=§o像切开黄油一样§r\n命中后额外造成一次无视护甲的伤害
 modifier.sharp_blade.name=利刃
 modifier.blowing.desc=§o-25% off§r\n有几率缴械目标
 modifier.blowing.name=吹袭
@@ -923,7 +923,7 @@ modifier.chemical_instable_armor.desc=§o这不太好§r\n被击时有几率爆�
 modifier.chemical_instable_armor.name=不稳定化合
 modifier.deep_parasitic_armor.desc=§o你的还是我的?§r\n吸收穿戴者生命修复护甲\n§4护甲将与穿戴者融为一体§r
 modifier.deep_parasitic_armor.name=深触寄生
-modifier.defiant_armor.desc=§o不屈§r\n穿戴者身上每具有一种负面效果, 护甲提供的护甲值和护甲韧性值提高 10%
+modifier.defiant_armor.desc=§o不屈§r\n穿戴者具有的负面状态效果越多, 额外获得的护甲和护甲韧性越多
 modifier.defiant_armor.name=反抗
 modifier.devouring_armor.desc=§o法力虚空§r\n吸收魔法伤害, 有几率转变为治疗\n护甲不会由于魔法伤害损失耐久
 modifier.devouring_armor.name=吞噬
@@ -1035,7 +1035,7 @@ modifier.vitality_armor.desc=§o生命总会找到出路§r\n快速恢复耐久
 modifier.vitality_armor.name=生命力
 modifier.resilient_armor.name=坚韧
 modifier.resilient_armor.desc=§o超凡血脉§r\n提升最大耐久
-modifier.warm_soft_armor.desc=§oGood night, tonight§r\n当穿戴者睡醒后给予增益
+modifier.warm_soft_armor.desc=§oGood night, tonight§r\n穿戴者睡醒之后给予增益状态效果, 给予的增益随着护甲类型不同而不同
 modifier.warm_soft_armor.name=温软
 modifier.web_wandering.name=蛛网漫行
 modifier.web_wandering.desc=§o我像蜘蛛侠吗?§r\n蛛网不再对你造成减速
@@ -1487,6 +1487,18 @@ config.tiths.trait.rate_chemical_instable_break=不稳定化合-破坏方块爆�
 config.tiths.trait.factor_chemical_instable=不稳定化合-爆炸威力
 config.tiths.trait.enable_chemical_instable_grief=不稳定化合-爆炸破坏地形
 config.tiths.trait.factor_clustering_durability=
+config.tiths.trait.factor_champing_crit_chance=强袭-每级额外暴击几率 M
+config.tiths.trait.factor_champing_crit_chance.tooltip=暴击几率 = M × 特性等级，最高 100%。概率 0-1，默认 0.2。
+config.tiths.trait.factor_champing_crit_bonus=强袭-每级额外暴击伤害加成 N
+config.tiths.trait.factor_champing_crit_bonus.tooltip=暴击时额外伤害 = 本次伤害 × N × 特性等级。默认 0.5，1 级仍为伤害的一半。
+config.tiths.trait.factor_sharp_blade=利刃-1 级额外伤害攻击力倍率 M
+config.tiths.trait.factor_sharp_blade.tooltip=1 级额外伤害 = 攻击力 × M。默认 0.5。
+config.tiths.trait.factor_sharp_blade_per_level=利刃-每多一级增加的攻击力倍率 N
+config.tiths.trait.factor_sharp_blade_per_level.tooltip=额外伤害 = 攻击力 × (M + (等级-1)×N)。默认 0.25。
+config.tiths.trait.damage_inductance=电感-1 级雷雨额外伤害 M
+config.tiths.trait.damage_inductance.tooltip=雷雨天气下 1 级额外伤害。默认 6。
+config.tiths.trait.damage_inductance_per_level=电感-每多一级增加的额外伤害 N
+config.tiths.trait.damage_inductance_per_level.tooltip=雷雨额外伤害 = M + (等级-1)×N。默认 3。
 config.tiths.trait.rate_creaky_use=咔嚓-使用触发几率
 config.tiths.trait.rate_decoying_use=诱食-使用触发几率
 config.tiths.trait.factor_dragon_killer_damage_base=屠龙者-基础伤害增益加数
@@ -1572,6 +1584,8 @@ config.tiths.trait_armor.count_blight_aura=枯萎光环-每次检查方块数
 config.tiths.trait_armor.range_blight_aura_x=枯萎光环-X范围
 config.tiths.trait_armor.range_blight_aura_y=枯萎光环-Y范围
 config.tiths.trait_armor.range_blight_aura_z=枯萎光环-Z范围
+config.tiths.trait_armor.duration_warm_soft=温软-醒来增益持续时间 M(tick)
+config.tiths.trait_armor.duration_warm_soft.tooltip=睡醒后各护甲栏位增益的持续时间，单位 tick。默认 12000，即 10 分钟。
 
 config.tiths.world_gens=世界生成设定
 config.tiths.world_gens.tooltip=调整各类矿物的生成

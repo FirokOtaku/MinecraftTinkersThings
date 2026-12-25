@@ -12,6 +12,11 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
  */
 public class TraitArmorDragonKiller extends TraitDragonKiller implements IAbstractArmorTrait
 {
+    public TraitArmorDragonKiller()
+    {
+        super(1);
+    }
+
     @Override
     public float onHurt(ItemStack armor, EntityPlayer player, DamageSource source, float damage, float newDamage, LivingHurtEvent evt)
     {

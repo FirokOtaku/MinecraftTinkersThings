@@ -25,6 +25,10 @@ public class TraitHyper extends AbstractTrait
     {
         if (!target.world.isRemote)
         {
+            if (target.isPotionActive(MobEffects.SPEED) && target.isPotionActive(MobEffects.HASTE))
+            {
+                return;
+            }
             Actions.CauseAccumEffect(target, new PotionEffect(MobEffects.SPEED, 30, 1));
             Actions.CauseAccumEffect(target, new PotionEffect(MobEffects.HASTE, 30, 1));
         }

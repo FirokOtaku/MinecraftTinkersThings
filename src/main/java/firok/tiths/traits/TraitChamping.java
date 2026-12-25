@@ -1,10 +1,10 @@
 package firok.tiths.traits;
 
+import firok.tiths.common.config.TraitConfigs;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
-import slimeknights.tconstruct.library.modifiers.ModifierNBT;
 import slimeknights.tconstruct.library.traits.AbstractTraitLeveled;
-import slimeknights.tconstruct.library.utils.TinkerUtil;
 
 import static firok.tiths.common.Keys.colorTraitChamping;
 import static firok.tiths.common.Keys.nameTraitChamping;
@@ -13,21 +13,35 @@ import static firok.tiths.util.Predicates.canTrigger;
 // 强袭
 public class TraitChamping extends AbstractTraitLeveled
 {
-    public TraitChamping(int level)
-    {
-        super(nameTraitChamping, colorTraitChamping, 3, level);
-    }
+	public static final int MAX_LEVEL = 5;
 
-    @Override
-    public boolean isCriticalHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target)
-    {
-        ModifierNBT data = new ModifierNBT(TinkerUtil.getModifierTag(tool, name));
-        return canTrigger(player.world, data.level * 0.2f);
-    }
+	public TraitChamping(int level)
+	{
+		super(nameTraitChamping, colorTraitChamping, MAX_LEVEL, level);
+	}
 
-    @Override
-    public float damage(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, float newDamage, boolean isCritical)
-    {
-        return isCritical ? (newDamage + damage / 2) : newDamage;
-    }
+	@Override
+	public boolean isCriticalHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target)
+	{
+		if (!TraitLevels.once(player.world, player, nameTraitChamping + ".crit"))
+		{
+			return false;
+		}
+		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
+		double chance = TraitLevels.chance(TraitConfigs.factor_champing_crit_chance * level);
+		return canTrigger(player.world, chance);
+	}
+
+	@Override
+	public float damage(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, float newDamage, boolean isCritical)
+	{
+		if (!isCritical) return newDamage;
+		if (!TraitLevels.once(player.world, player, nameTraitChamping + ".damage"))
+		{
+			return newDamage;
+		}
+		int level = TraitLevels.tool(tool, name, MAX_LEVEL);
+		double bonus = TraitConfigs.factor_champing_crit_bonus * level;
+		return (float) (newDamage + damage * bonus);
+	}
 }

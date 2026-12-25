@@ -37,6 +37,12 @@ public final class Potions
     public static BasePotion void_infected = new PotionVoidInfected(); // 虚空侵蚀
     public static BasePotion acid_wetted = new PotionAcidWetted(); // 酸蚀
     public static BasePotion hidden_hyper = new PotionHiddenHyper(); // 特性 - 振奋 (隐藏状态)
+    public static BasePotion hidden_tick_extreme_freezing_tool = new PotionHiddenTick(); // 极寒工具本 tick 标记
+    public static BasePotion hidden_tick_extreme_freezing_armor = new PotionHiddenTick(); // 极寒护甲本 tick 标记
+    public static BasePotion hidden_tick_radiant_tool = new PotionHiddenTick(); // 辉耀工具本 tick 标记
+    public static BasePotion hidden_tick_radiant_armor = new PotionHiddenTick(); // 辉耀护甲本 tick 标记
+    public static BasePotion hidden_tick_surging = new PotionHiddenTick(); // 浪涌本 tick 标记
+    public static BasePotion hidden_tick_blight_aura = new PotionHiddenTick(); // 枯萎光环本 tick 标记
     public static BasePotion lionheart = new PotionLionheart(); // 狮心
     public static BasePotion icy = new PotionIcy(); // 清凉
     public static BasePotion hidden_soluble = new PotionHiddenSoluble(); // 特性 - 可溶 (隐藏状态)

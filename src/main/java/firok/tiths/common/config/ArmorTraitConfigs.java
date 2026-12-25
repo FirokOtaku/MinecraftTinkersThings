@@ -103,6 +103,10 @@ public class ArmorTraitConfigs
     @Config.LangKey(Configs.pga + "range_blight_aura_z")
     @Config.RangeInt(min = 0, max = 32)
     public static int range_blight_aura_z = 8;
+    @Config.Comment("Warm Soft M: duration of wake-up potion effects, in ticks. Default 12000 = 10 minutes.")
+    @Config.LangKey(Configs.pga + "duration_warm_soft")
+    @Config.RangeInt(min = 1, max = 72000)
+    public static int duration_warm_soft = 12000;
 
     private ArmorTraitConfigs() {}
 }

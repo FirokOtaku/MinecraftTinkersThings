@@ -1,10 +1,12 @@
 package firok.tiths.traits;
 
+import firok.tiths.common.Potions;
 import firok.tiths.common.SoundEvents;
 import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.EntityFinders;
 import firok.tiths.util.Predicates;
 import firok.tiths.util.Selectors;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -114,12 +116,12 @@ public class TraitRadiant extends AbstractTrait
     @Override
     public void onUpdate(ItemStack tool, World world, Entity entity, int itemSlot, boolean isSelected)
     {
-        if (isSelected && checkBurn(world))
+        if (isSelected && checkBurn(world) && TraitLevels.beginAuraTick(entity, Potions.hidden_tick_radiant_tool, nameTraitRadiant + ".tool.burn"))
         {
             burn(world, entity);
         }
 
-        if (isSelected && checkParticle(world))
+        if (isSelected && checkParticle(world) && TraitLevels.once(world, entity, nameTraitRadiant + ".tool.particle"))
         {
             particle(world, entity, world.rand);
         }

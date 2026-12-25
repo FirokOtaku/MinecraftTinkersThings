@@ -1,9 +1,11 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
+import firok.tiths.common.Potions;
 import firok.tiths.common.config.ArmorTraitConfigs;
 import firok.tiths.util.Colors;
 import firok.tiths.util.EntityFinders;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IProjectile;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,6 +35,7 @@ public class TraitArmorSurging extends AbstractArmorTrait
         if (!world.isRemote)
         {
             if (!player.isSprinting()) return;
+            if (!TraitLevels.beginAuraTick(player, Potions.hidden_tick_surging, nameTraitSurging + ".armor")) return;
 
             List<Entity> list = EntityFinders.Nearby(player, ArmorTraitConfigs.range_surging, EntitySelectors.IS_ALIVE);
             for (Entity en : list)
@@ -57,6 +60,7 @@ public class TraitArmorSurging extends AbstractArmorTrait
         else // 客户端
         {
             if (!player.isSprinting()) return;
+            if (!TraitLevels.once(world, player, nameTraitSurging + ".armor.particle")) return;
 
             try
             {

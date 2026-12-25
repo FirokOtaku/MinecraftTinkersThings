@@ -1,7 +1,9 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
+import firok.tiths.common.Potions;
 import firok.tiths.common.config.ArmorTraitConfigs;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.BlockCactus;
@@ -41,6 +43,10 @@ public class TraitArmorBlightAura extends AbstractArmorTrait
     public void onArmorTick(ItemStack tool, World world, EntityPlayer player)
     {
         if (world.isRemote || !canTick(world, ArmorTraitConfigs.interval_blight_aura, 0))
+        {
+            return;
+        }
+        if (!TraitLevels.beginAuraTick(player, Potions.hidden_tick_blight_aura, nameTraitBlightAura + ".armor"))
         {
             return;
         }

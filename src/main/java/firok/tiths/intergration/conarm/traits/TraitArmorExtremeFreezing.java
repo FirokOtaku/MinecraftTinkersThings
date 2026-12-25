@@ -1,6 +1,8 @@
 package firok.tiths.intergration.conarm.traits;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
+import firok.tiths.common.Potions;
+import firok.tiths.util.TraitLevels;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -22,7 +24,13 @@ public class TraitArmorExtremeFreezing extends AbstractArmorTrait
     @Override
     public void onArmorTick(ItemStack tool, World world, EntityPlayer player)
     {
-        if (checkParticle(world)) particle(player);
-        if (checkFreeze(world)) freeze(player);
+        if (checkParticle(world) && TraitLevels.once(world, player, nameTraitExtremeFreezing + ".armor.particle"))
+        {
+            particle(player);
+        }
+        if (checkFreeze(world) && TraitLevels.beginAuraTick(player, Potions.hidden_tick_extreme_freezing_armor, nameTraitExtremeFreezing + ".armor.freeze"))
+        {
+            freeze(player);
+        }
     }
 }

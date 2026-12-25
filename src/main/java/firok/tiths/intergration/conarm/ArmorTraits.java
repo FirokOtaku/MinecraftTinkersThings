@@ -30,6 +30,10 @@ public class ArmorTraits
     public static AbstractArmorTrait deadening; // 吸音
     public static AbstractArmorTrait deepParasitic; // 深触寄生
     public static AbstractArmorTrait defiant; // 反抗
+    public static AbstractArmorTrait defiant2; // 反抗2
+    public static AbstractArmorTrait defiant3; // 反抗3
+    public static AbstractArmorTrait defiant4; // 反抗4
+    public static AbstractArmorTrait defiant5; // 反抗5
     public static AbstractArmorTrait devouring; // 吞噬
     public static AbstractArmorTrait dichroic; // 二色性
     public static AbstractArmorTrait diffuseReflecting; // 漫反射
@@ -53,11 +57,15 @@ public class ArmorTraits
     public static AbstractArmorTrait leavesHiding; // 蔽叶
     public static AbstractArmorTrait lifeInspiring; // 生命激发
     public static AbstractArmorTrait lifting; // 扬升
+    public static AbstractArmorTrait lifting2; // 扬升2
+    public static AbstractArmorTrait lifting3; // 扬升3
     public static AbstractArmorTrait lingering; // 缭绕
     public static AbstractArmorTrait luxurious; // 奢华
     public static AbstractArmorTrait meshing; // 筛网
     public static AbstractArmorTrait moist; // 湿润
     public static AbstractArmorTrait moonPower; // 月之力量
+    public static AbstractArmorTrait moonPower2; // 月之力量2
+    public static AbstractArmorTrait moonPower3; // 月之力量3
     public static AbstractArmorTrait natureAffinity; // 自然亲和
     public static AbstractArmorTrait overHeavy; // 沉重
     public static AbstractArmorTrait panicking; // 威慑
@@ -75,9 +83,13 @@ public class ArmorTraits
     public static AbstractArmorTrait soluble; // 可溶
     public static AbstractArmorTrait staminaFocusing; // 精力汇聚
     public static AbstractArmorTrait starDashing; // 星绽
+    public static AbstractArmorTrait starDashing2; // 星绽2
+    public static AbstractArmorTrait starDashing3; // 星绽3
     public static AbstractArmorTrait structuralWeakness; // 结构弱点
     public static AbstractArmorTrait superSolid; // 超级坚固
     public static AbstractArmorTrait sunPower; // 日之力量
+    public static AbstractArmorTrait sunPower2; // 日之力量2
+    public static AbstractArmorTrait sunPower3; // 日之力量3
     public static AbstractArmorTrait surging; // 浪涌
     public static AbstractArmorTrait switching; // 换位
     public static AbstractArmorTrait thermalGathering; // 热力聚集
@@ -86,6 +98,8 @@ public class ArmorTraits
     public static AbstractArmorTrait turbulent; // 扰动
     public static AbstractArmorTrait vibrating; // 震动
     public static AbstractArmorTrait vitality; // 生命力
+    public static AbstractArmorTrait vitality2; // 生命力2
+    public static AbstractArmorTrait vitality3; // 生命力3
     public static AbstractArmorTrait warmSoft1; // 温软1
     public static AbstractArmorTrait warmSoft2; // 温软2
     public static AbstractArmorTrait warmSoft3; // 温软3
@@ -115,7 +129,11 @@ public class ArmorTraits
         chemicalInstable = new TraitArmorChemicalInstable();
 //		deadening=new TraitArmorDeadening();
         deepParasitic = new TraitArmorDeepParasitic();
-        defiant = new TraitArmorDefiant();
+        defiant = new TraitArmorDefiant(1);
+        defiant2 = new TraitArmorDefiant(2);
+        defiant3 = new TraitArmorDefiant(3);
+        defiant4 = new TraitArmorDefiant(4);
+        defiant5 = new TraitArmorDefiant(5);
         devouring = new TraitArmorDevouring();
         dichroic = new TraitArmorDichroic();
         diffuseReflecting = new TraitArmorDiffuseReflecting();
@@ -140,12 +158,16 @@ public class ArmorTraits
         kleinField = new TraitArmorKleinField();
         leavesHiding = new TraitArmorLeavesHiding();
         lifeInspiring = new TraitArmorLifeInspiring();
-        lifting = new TraitArmorLifting();
+        lifting = new TraitArmorLifting(1);
+        lifting2 = new TraitArmorLifting(2);
+        lifting3 = new TraitArmorLifting(3);
         lingering = new TraitArmorLingering();
         luxurious = new TraitArmorLuxurious();
         meshing = new TraitArmorMeshing();
         moist = new TraitArmorMoist();
-        moonPower = new TraitArmorMoonPower();
+        moonPower = new TraitArmorMoonPower(1);
+        moonPower2 = new TraitArmorMoonPower(2);
+        moonPower3 = new TraitArmorMoonPower(3);
         natureAffinity = new TraitArmorNatureAffinity();
         overHeavy = new TraitArmorOverHeavy();
 //		panicking=new TraitArmorPanicking();
@@ -164,10 +186,14 @@ public class ArmorTraits
         solidArmor = new TraitArmorSolidArmor();
         soluble = new TraitArmorSoluble();
         staminaFocusing = new TraitArmorStaminaFocusing();
-        starDashing = new TraitArmorStarDashing();
+        starDashing = new TraitArmorStarDashing(1);
+        starDashing2 = new TraitArmorStarDashing(2);
+        starDashing3 = new TraitArmorStarDashing(3);
         structuralWeakness = new TraitArmorStructuralWeakness();
         superSolid = new TraitArmorSuperSolid();
-        sunPower = new TraitArmorSunPower();
+        sunPower = new TraitArmorSunPower(1);
+        sunPower2 = new TraitArmorSunPower(2);
+        sunPower3 = new TraitArmorSunPower(3);
         surging = new TraitArmorSurging();
         switching = new TraitArmorSwitching();
         thermalGathering = new TraitArmorThermalGathering();
@@ -175,7 +201,9 @@ public class ArmorTraits
         tubeUpgraded = new TraitArmorTubeUpgraded();
         turbulent = new TraitArmorTurbulent();
         vibrating = new TraitArmorVibrating();
-        vitality = new TraitArmorVitality();
+        vitality = new TraitArmorVitality(1);
+        vitality2 = new TraitArmorVitality(2);
+        vitality3 = new TraitArmorVitality(3);
         warmSoft1 = new TraitArmorWarmSoft(1);
         warmSoft2 = new TraitArmorWarmSoft(2);
         warmSoft3 = new TraitArmorWarmSoft(3);
