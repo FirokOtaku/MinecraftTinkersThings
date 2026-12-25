@@ -9,6 +9,7 @@ import firok.tiths.tile.TELavaCrystalBrewingStand;
 import firok.tiths.tile.TEPalantir;
 import firok.tiths.tile.TEShackingDispenser;
 import firok.tiths.tile.logic.TEEnderInterferedBlock;
+import firok.tiths.util.StackableTraitRetier;
 import firok.tiths.util.conf.MaterialInfo;
 import firok.tiths.util.reg.*;
 import net.minecraft.block.Block;
@@ -418,7 +419,7 @@ public final class RegistryHandler
                         CompoHead compoHead = field.getAnnotation(CompoHead.class);
                         if (compoHead != null)
                         {
-                            addMaterialTraits(material, i && Objects.nonNull(info.head_traits) ? info.head_traits : compoHead.traits(), HEAD);
+                            addMaterialTraits(material, StackableTraitRetier.forBasePart(i && Objects.nonNull(info.head_traits) ? info.head_traits : compoHead.traits()), HEAD);
                         }
                     }
                     // 连接
@@ -442,7 +443,7 @@ public final class RegistryHandler
                         CompoBow compoBow = field.getAnnotation(CompoBow.class);
                         if (compoBow != null)
                         {
-                            addMaterialTraits(material, i && Objects.nonNull(info.bow_traits) ? info.bow_traits : compoBow.traits(), BOW);
+                            addMaterialTraits(material, StackableTraitRetier.forBasePart(i && Objects.nonNull(info.bow_traits) ? info.bow_traits : compoBow.traits()), BOW);
                         }
                     }
                     // 弓弦
@@ -470,15 +471,15 @@ public final class RegistryHandler
                         }
                     }
 
-                    // 通用工具特性
+                    // 通用工具特性：头部给 2 级，手柄 / 额外保持 1 级
                     String[] traitsTool = i && Objects.nonNull(info.traits_tool) ? info.traits_tool : compo.traitsTool();
-                    addMaterialTraits(material, traitsTool, MaterialTypes.HEAD);
+                    addMaterialTraits(material, StackableTraitRetier.forBasePart(traitsTool), MaterialTypes.HEAD);
                     addMaterialTraits(material, traitsTool, MaterialTypes.EXTRA);
                     addMaterialTraits(material, traitsTool, MaterialTypes.HANDLE);
 
-                    // 通用弓箭特性
+                    // 通用弓箭特性：弓臂给 2 级（弓臂同时读取 bow 与 head 特性列表）
                     String[] traitsBow = i && Objects.nonNull(info.traits_bow) ? info.traits_bow : compo.traitsBow();
-                    addMaterialTraits(material, traitsBow, MaterialTypes.BOW);
+                    addMaterialTraits(material, StackableTraitRetier.forBasePart(traitsBow), MaterialTypes.BOW);
                     addMaterialTraits(material, traitsBow, MaterialTypes.BOWSTRING);
                     addMaterialTraits(material, traitsBow, MaterialTypes.FLETCHING);
                     addMaterialTraits(material, traitsBow, MaterialTypes.SHAFT);

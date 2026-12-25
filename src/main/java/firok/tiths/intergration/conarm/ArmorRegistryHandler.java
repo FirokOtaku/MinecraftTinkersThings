@@ -11,6 +11,7 @@ import firok.tiths.common.TiCMaterials;
 import firok.tiths.intergration.conarm.util.CompoArmorCore;
 import firok.tiths.intergration.conarm.util.CompoArmorPlate;
 import firok.tiths.intergration.conarm.util.CompoArmorTrim;
+import firok.tiths.util.StackableTraitRetier;
 import firok.tiths.util.conf.MaterialInfo;
 import firok.tiths.util.reg.Compo;
 import firok.tiths.util.reg.FieldStream;
@@ -132,7 +133,7 @@ public class ArmorRegistryHandler
                         CompoArmorCore compoArmorCore = field.getAnnotation(CompoArmorCore.class);
                         if (compoArmorCore != null)
                         {
-                            addMaterialTraits(material, i && Objects.nonNull(info.core_traits) ? info.core_traits : compoArmorCore.traits(), CORE, true);
+                            addMaterialTraits(material, StackableTraitRetier.forBasePart(i && Objects.nonNull(info.core_traits) ? info.core_traits : compoArmorCore.traits()), CORE, true);
                         }
                     }
                     // 护甲板
@@ -156,7 +157,7 @@ public class ArmorRegistryHandler
 
                     String[] traitsArmor = i && Objects.nonNull(info.traits_armor) ? info.traits_armor : compo.traitsArmor();
 
-                    addMaterialTraits(material, traitsArmor, CORE, true);
+                    addMaterialTraits(material, StackableTraitRetier.forBasePart(traitsArmor), CORE, true);
                     addMaterialTraits(material, traitsArmor, PLATES, true);
                     addMaterialTraits(material, traitsArmor, TRIM, true);
                 }

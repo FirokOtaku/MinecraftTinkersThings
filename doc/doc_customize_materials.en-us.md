@@ -74,6 +74,8 @@ The config file follows the format of `{"material_id1":{ configs }, "material_id
 
 ℹ traits in `"traits_armor"` will be added to *core*, *trim*, *plate* parts
 
+ℹ If a currently granted stackable trait is written as a level-1 id (for example `thunder_waving`), registration uses the matching level-2 id (`thunder_waving2`) on the head, bow limb, and armor core. Handle, extra, bowstring, fletching, shaft, plates, and trim keep the level-1 id. Bow limbs read both the `bow` and `head` trait lists, so both lists are retiered and a single limb does not receive both level 1 and level 2.
+
 ℹ given values will override the default values
 
 ⚠ if you specified traits of any parts as `"traits":[]`, it **will not** use default traits list, but **no traits**
