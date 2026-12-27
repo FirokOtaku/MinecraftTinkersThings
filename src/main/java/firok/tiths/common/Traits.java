@@ -82,6 +82,7 @@ public final class Traits
     public static AbstractTrait moonlight; // 月光
     public static AbstractTrait natualBlessing; // 自然祝福
     public static AbstractTrait netting; // 捕网
+    public static AbstractTrait niceTreat; // 美味饲料
     public static AbstractTrait oracular; // 神谕
     public static AbstractTrait peaceEnergetic; // 平和能量
     public static AbstractTrait peaceEnergetic2; // 平和能量2
@@ -127,6 +128,8 @@ public final class Traits
     public static AbstractTrait thunderWaving2; // 雷鸣波动2
     public static AbstractTrait thunderWaving3; // 雷鸣波动3
     public static AbstractTrait tranquilizing; // 镇定
+    public static AbstractTrait tidebringer; // 潮汐使者
+    public static AbstractTrait gush; // 浪涌
     public static AbstractTrait torrential; // 激流
     public static AbstractTrait treasureDetecting; // 宝藏感知
     public static AbstractTrait turbulent; // 乱流
@@ -218,6 +221,7 @@ public final class Traits
         moonlight = new TraitMoonlight();
         natualBlessing = new TraitNatureBlessing();
         netting = new TraitNetting();
+        niceTreat = new TraitNiceTreat();
         oracular = new TraitOracular();
         peaceEnergetic = new TraitPeaceEnergetic(1);
         peaceEnergetic2 = new TraitPeaceEnergetic(2);
@@ -263,6 +267,8 @@ public final class Traits
         thunderWaving2 = new TraitThunderWaving(2);
         thunderWaving3 = new TraitThunderWaving(3);
         tranquilizing = new TraitTranquilizing();
+        tidebringer = new TraitTidebringer();
+        gush = new TraitGush();
         torrential = new TraitTorrential();
         treasureDetecting = new TraitTreasureDetecting();
         turbulent = new TraitTurbulent();

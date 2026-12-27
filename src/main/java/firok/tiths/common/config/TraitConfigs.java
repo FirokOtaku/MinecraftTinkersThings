@@ -168,6 +168,12 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_nature_blessing_repair")
     @Config.RangeInt(min = 1, max = 40)
     public static int factor_nature_blessing_repair = 12;
+    @Config.Comment("Nice Treat additional animal classes (fully qualified names, including subclasses). Invalid names do not match.")
+    @Config.LangKey(Configs.pgt + "whitelist_nice_treat_entity")
+    public static String[] whitelist_nice_treat_entity = new String[0];
+    @Config.Comment("Nice Treat excluded animal classes (fully qualified names, including subclasses). Takes priority over EntityAnimal and the whitelist.")
+    @Config.LangKey(Configs.pgt + "blacklist_nice_treat_entity")
+    public static String[] blacklist_nice_treat_entity = new String[0];
     @Config.LangKey(Configs.pgt + "enable_oracular_remove_target")
     public static boolean enable_oracular_remove_target = true;
     @Config.LangKey(Configs.pgt + "enable_oracular_remove_player")
@@ -234,6 +240,32 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "max_stack_parasitic_seed")
     @Config.RangeInt(min = 1, max = 20)
     public static int max_stack_parasitic_seed = 2;
+
+    @Config.Comment("Gush entity push radius in blocks.")
+    @Config.LangKey(Configs.pgt + "radius_gush")
+    @Config.RangeInt(min = 1, max = 6)
+    public static int radius_gush = 3;
+    @Config.Comment("Gush radial velocity added to nearby entities each tick while swinging.")
+    @Config.LangKey(Configs.pgt + "factor_gush_velocity")
+    @Config.RangeDouble(min = 0.005, max = 0.1)
+    public static double factor_gush_velocity = 0.03;
+
+    @Config.Comment("Tidebringer full sector angle in degrees.")
+    @Config.LangKey(Configs.pgt + "angle_tidebringer")
+    @Config.RangeDouble(min = 0, max = 360)
+    public static double angle_tidebringer = 120;
+    @Config.Comment("Tidebringer sector radius in blocks, measured from the attacker.")
+    @Config.LangKey(Configs.pgt + "radius_tidebringer")
+    @Config.RangeDouble(min = 0, max = 64)
+    public static double radius_tidebringer = 6;
+    @Config.Comment("Tidebringer splash damage as a fraction of tool attack damage: 1.4 = 140%.")
+    @Config.LangKey(Configs.pgt + "factor_tidebringer_damage")
+    @Config.RangeDouble(min = 0, max = 100)
+    public static double factor_tidebringer_damage = 1.4;
+    @Config.Comment("Tidebringer recharge time in ticks; checked every 5 ticks.")
+    @Config.LangKey(Configs.pgt + "duration_tidebringer_cooldown")
+    @Config.RangeInt(min = 0, max = 72000)
+    public static int duration_tidebringer_cooldown = 80;
 
     private TraitConfigs() {}
 }

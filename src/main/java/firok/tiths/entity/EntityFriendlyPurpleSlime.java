@@ -7,6 +7,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import slimeknights.tconstruct.shared.TinkerCommons;
@@ -37,6 +38,41 @@ public class EntityFriendlyPurpleSlime extends EntitySlime
     protected EntitySlime createInstance()
     {
         return new EntityFriendlyPurpleSlime(this.world);
+    }
+
+    @Override
+    protected int getJumpDelay()
+    {
+        return super.getJumpDelay() * 4;
+    }
+
+    @Override
+    protected boolean makesSoundOnJump()
+    {
+        return this.getSlimeSize() > 0;
+    }
+
+    /** Use the purple slime-ball item texture instead of vanilla's green slime particle. */
+    @Override
+    protected boolean spawnCustomParticles()
+    {
+        if (this.world.isRemote)
+        {
+            int size = this.getSlimeSize();
+            int itemId = Item.getIdFromItem(TinkerCommons.matSlimeBallPurple.getItem());
+            int itemMeta = TinkerCommons.matSlimeBallPurple.getItemDamage();
+            for (int i = 0; i < size * 8; i++)
+            {
+                float angle = this.rand.nextFloat() * (float) (Math.PI * 2.0D);
+                float radius = this.rand.nextFloat() * 0.5F + 0.5F;
+                double x = this.posX + Math.sin(angle) * size * 0.5F * radius;
+                double z = this.posZ + Math.cos(angle) * size * 0.5F * radius;
+                double y = this.getEntityBoundingBox().minY;
+                this.world.spawnParticle(EnumParticleTypes.ITEM_CRACK, x, y, z,
+                        0.0D, 0.0D, 0.0D, itemId, itemMeta);
+            }
+        }
+        return true;
     }
 
     @Override

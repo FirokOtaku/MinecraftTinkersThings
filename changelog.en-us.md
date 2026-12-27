@@ -2,6 +2,14 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.55.0 _2026-12-27 23:00_
+
+* rebalanced attribution of some materials
+* added trait
+  * nice treat
+  * tidebringer
+  * gush
+
 ## 0.3.54.0 _2026-12-25 22:00_
 
 * adjusted flesh-related content (still wip)

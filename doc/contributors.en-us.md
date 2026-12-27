@@ -48,6 +48,8 @@ Swing Effect|stick-1|_def|none|CC BY 3.0|[Link](https://freesound.org/people/_de
 Transforming Effect|Whoosh woow mk1|Speedenza|none|CC BY NC 3.0|[Link](https://freesound.org/people/Speedenza/sounds/168177/)
 Transforming Effect|Whoosh woow mk2|Speedenza|none|CC BY NC 3.0|[Link](https://freesound.org/people/Speedenza/sounds/168176/)
 Transforming Effect|Whoosh woow mk3|Speedenza|none|CC BY NC 3.0|[Link](https://freesound.org/people/Speedenza/sounds/168180/)
+Treasure Detecting Effect|Lucky Coin|magnuswaker|trimmed|CC0 1.0|[Link](https://freesound.org/people/magnuswaker/sounds/758585/)
+Ocean Pier - Sloshing Water, Salt Spray|Water Splash|RealSquink|trimmed, speed changed, volume changed|CC0 1.0|[Link](https://freesound.org/people/RealSquink/sounds/826442/)
 Forward Effect|shimmer_synth_1|wangzhuokun|none|CC0 1.0|[Link](https://freesound.org/people/wangzhuokun/sounds/434600/)
 Forward Effect|shimmer_synth_2|wangzhuokun|none|CC BY 3.0|[Link](https://freesound.org/people/wangzhuokun/sounds/434599/)
 Forward Effect|shimmer_synth_3|wangzhuokun|none|CC0 1.0|[Link](https://freesound.org/people/wangzhuokun/sounds/434601/)

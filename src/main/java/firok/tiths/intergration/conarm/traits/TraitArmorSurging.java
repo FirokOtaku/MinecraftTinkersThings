@@ -13,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EntitySelectors;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
 
 import java.util.List;
 
@@ -54,6 +55,17 @@ public class TraitArmorSurging extends AbstractArmorTrait
                     en.motionX = player.motionX * 1.3;
                     en.motionY = player.motionY * 0.6 + 0.12;
                     en.motionZ = player.motionZ * 1.3;
+                }
+
+                // 鱼靠近浮漂时的水花，在实体脚下半径 0.25 格的圆盘内均匀取点。
+                for (int i = 0; i < 3; i++)
+                {
+                    double angle = world.rand.nextDouble() * Math.PI * 2;
+                    double radius = Math.sqrt(world.rand.nextDouble()) * 0.25;
+                    ((WorldServer) world).spawnParticle(EnumParticleTypes.WATER_WAKE,
+                            en.posX + Math.cos(angle) * radius, en.getEntityBoundingBox().minY + 0.02,
+                            en.posZ + Math.sin(angle) * radius,
+                            0, 0.0, 0.15, 0.0, 1.0);
                 }
             }
         }

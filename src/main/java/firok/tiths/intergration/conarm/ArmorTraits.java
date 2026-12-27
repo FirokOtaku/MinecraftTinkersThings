@@ -44,6 +44,7 @@ public class ArmorTraits
     public static AbstractArmorTrait fading; // 影淡
     public static AbstractArmorTrait farmlandProtective; // 护田
     public static AbstractArmorTrait fishUpgraded; // 鱼腥
+    public static AbstractArmorTrait flammable; // 可燃
     public static AbstractArmorTrait gorgeous; // 斑斓
     public static AbstractArmorTrait gravitomagnetism; // 引力磁场
     public static AbstractArmorTrait hardMetal; // 硬金属
@@ -146,6 +147,7 @@ public class ArmorTraits
         fishUpgraded = new TraitArmorTemptUpgraded(nameTraitFishUpgraded, colorTraitFishUpgraded, player -> Datas.Server.instance().hasFishTempt(player))
                 .always(player -> Datas.Server.instance().regFishTempt(player))
                 .toEntity(catAlive);
+        flammable = new TraitArmorFlammable();
         gorgeous = new TraitArmorGorgeous();
         gravitomagnetism = new TraitArmorGravitomagnetism();
         hardMetal = new TraitArmorHardMetal();

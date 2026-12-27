@@ -652,6 +652,9 @@ public interface Keys
     String nameTraitCracking = "cracking";
     String nameTraitGreen = "green";
     String nameTraitFarmer = "farmer";
+    String nameTraitNiceTreat = "nice_treat";
+    String nameTraitTidebringer = "tidebringer";
+    String nameTraitGush = "gush";
     String nameTraitRancher = "rancher";
     String nameTraitSourcing = "sourcing";
     String nameTraitPonderous = "ponderous";
@@ -754,6 +757,7 @@ public interface Keys
     int colorTraitOverHeavy = 0x2b2b2b;
     int colorTraitChamping = 0xffa919;
     int colorTraitFading = 0x686868;
+    int colorTraitFlammable = 0xff8000;
     int colorTraitDeepParasitic = 0xb8132a;
     int colorTraitDefiant = 0xc43c2b;
     int colorTraitPanicking = 0x451d7f;
@@ -800,6 +804,9 @@ public interface Keys
     int colorTraitCracking = 0x4d4133;
     int colorTraitGreen = Colors.Green;
     int colorTraitFarmer = Colors.ForestGreen;
+    int colorTraitNiceTreat = Colors.PaleGoldenRod;
+    int colorTraitTidebringer = 0x40BFEF;
+    int colorTraitGush = 0x40BFEF;
     int colorTraitRancher = Colors.Brown;
     int colorTraitSourcing = Colors.Beige;
     int colorTraitPonderous = colorBrokenBedrock;
@@ -922,6 +929,8 @@ public interface Keys
     String soundFrictionEffect = "friction_effect";
     String soundIceCrackEffect = "ice_crack_effect";
     String soundIgnitingEffect = "igniting_effect";
+    String soundLuckyCoinEffect = "lucky_coin_effect";
+    String soundTidebringerEffect = "tidebringer_effect";
 
 //	String configBase="config."+TinkersThings.MOD_ID+'.';
 //	String cateGeneral=configBase+"general";

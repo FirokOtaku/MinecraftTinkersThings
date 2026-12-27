@@ -122,6 +122,23 @@
       "tiths:effects/igniting"
     ]
   },
+  "lucky_coin_effect": {
+    "category": "master",
+    "subtitle": "tiths.sound.lucky_coin_effect",
+    "sounds": [
+      "tiths:effects/lucky_coin"
+    ]
+  },
+  "tidebringer_effect": {
+    "category": "master",
+    "subtitle": "tiths.sound.tidebringer_effect",
+    "sounds": [
+      "tiths:effects/water_splash2",
+      "tiths:effects/wave_splash1",
+      "tiths:effects/wave_splash3",
+      "tiths:effects/wave_splash4"
+    ]
+  },
   "entity.activated_clay_golem.step": {
     "subtitle": "tiths.sound.activated_clay_golem.step",
     "sounds": [

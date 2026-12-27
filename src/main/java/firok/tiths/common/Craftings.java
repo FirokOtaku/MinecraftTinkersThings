@@ -477,6 +477,16 @@ public final class Craftings
                         RecipeMatch.of(new ItemStack(net.minecraft.init.Items.CLAY_BALL)),
                         new FluidStack(Fluids.moltenChloroplast, Material.VALUE_Ingot),
                         true, false));
+
+        // 激流水晶
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.torrentialCrystal),
+                        RecipeMatch.of(new ItemStack(Items.orystal)),
+                        new FluidStack(FluidRegistry.WATER, Material.VALUE_Glass),
+                        true, false
+                )
+        );
     }
 
     private static void createBinding(

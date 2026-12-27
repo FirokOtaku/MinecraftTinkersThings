@@ -4,12 +4,14 @@ import c4.conarm.lib.ArmoryRegistry;
 import c4.conarm.lib.traits.AbstractArmorTrait;
 import firok.tiths.client.book.Books;
 import firok.tiths.client.particle.ParticleBuilder;
+import firok.tiths.client.particle.TidebringerParticles;
 import firok.tiths.common.TiCMaterials;
 import firok.tiths.util.$Material;
 import firok.tiths.util.RenderInfoEntry;
 import firok.tiths.util.reg.Compo;
 import firok.tiths.util.reg.FieldStream;
 import net.minecraft.client.Minecraft;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.math.Vec3d;
 import firok.tiths.client.render.tile.TESRPalantir;
 import firok.tiths.tile.TEPalantir;
@@ -32,6 +34,19 @@ public class ClientProxy extends CommonProxy
     {
         Minecraft client = Minecraft.getMinecraft();
         client.addScheduledTask(() -> ParticleBuilder.spawnGrenadeParticles(client, center, shellColor, fragmentColors));
+    }
+
+    @Override
+    public void showTidebringerDrip(EntityLivingBase holder, boolean offhand)
+    {
+        TidebringerParticles.drip(Minecraft.getMinecraft(), holder, offhand);
+    }
+
+    @Override
+    public void showTidebringerSplash(Vec3d center, Vec3d direction, float width, float height)
+    {
+        Minecraft client = Minecraft.getMinecraft();
+        client.addScheduledTask(() -> TidebringerParticles.splash(client, center, direction, width, height));
     }
 
     /**

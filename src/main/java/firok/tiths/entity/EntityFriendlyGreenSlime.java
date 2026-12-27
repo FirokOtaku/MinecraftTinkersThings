@@ -37,6 +37,18 @@ public class EntityFriendlyGreenSlime extends EntitySlime
     }
 
     @Override
+    protected int getJumpDelay()
+    {
+        return super.getJumpDelay() * 4;
+    }
+
+    @Override
+    protected boolean makesSoundOnJump()
+    {
+        return this.getSlimeSize() > 0;
+    }
+
+    @Override
     public void onLivingUpdate()
     {
         super.onLivingUpdate();

@@ -4,8 +4,7 @@ import firok.tiths.util.Actions;
 import firok.tiths.util.Predicates;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.SoundEvents;
+import firok.tiths.common.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
@@ -53,9 +52,12 @@ public class TraitTreasureDetecting extends AbstractTrait
             }
             if (check)
             {
-                if (player instanceof EntityPlayer)
-                    world.playSound((EntityPlayer) player, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 1.0f, 1.0f);
-                Actions.CauseGeneratingTreasureRoom(world, new BlockPos(cx + 1, cy + 1, cz + 1));
+                BlockPos treasureRoomPos = new BlockPos(cx + 1, cy + 1, cz + 1);
+                final double centerX = treasureRoomPos.getX() + 2.5D;
+                final double centerY = treasureRoomPos.getY() + 2.5D;
+                final double centerZ = treasureRoomPos.getZ() + 2.5D;
+                world.playSound(null, centerX, centerY, centerZ, SoundEvents.effectLuckyCoin, SoundCategory.MASTER, 8.0f, 1.0f);
+                Actions.CauseGeneratingTreasureRoom(world, treasureRoomPos);
             }
         }
     }

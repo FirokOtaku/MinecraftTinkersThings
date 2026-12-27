@@ -4,6 +4,7 @@ import firok.tiths.common.*;
 import firok.tiths.common.config.ConfigJson;
 import firok.tiths.common.config.GeneralConfigs;
 import firok.tiths.common.tool.GrenadeParticlesMessage;
+import firok.tiths.network.TidebringerParticlesMessage;
 import firok.tiths.gui.Guis;
 import firok.tiths.intergration.conarm.ArmorModifiers;
 import firok.tiths.intergration.conarm.ArmorRegistryHandler;
@@ -50,7 +51,7 @@ public class TinkersThings
 {
     public static final String MOD_ID = "tiths";
     public static final String MOD_NAME = "Tinkers' Things";
-    public static final String VERSION = "1.12.2-0.3.54.0";
+    public static final String VERSION = "1.12.2-0.3.55.0";
     public static final VersionPhase version = VersionPhase.Alpha;
 
     public static final String CONARM_ID = "conarm";
@@ -116,6 +117,7 @@ public class TinkersThings
 
         // 接收端为客户端, 但服务端发送时也需要消息类型与编号的映射。
         GrenadeParticlesMessage.register();
+        TidebringerParticlesMessage.register();
 
         if (GeneralConfigs.enable_strict_mode)
         {
