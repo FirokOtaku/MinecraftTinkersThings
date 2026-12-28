@@ -108,5 +108,14 @@ public class ArmorTraitConfigs
     @Config.RangeInt(min = 1, max = 72000)
     public static int duration_warm_soft = 12000;
 
+    @Config.Comment("Respecting armor: the attacker is looking at the wearer only when its look direction dot the eye-to-eye direction to the wearer is strictly greater than this. Range -1 to 1.")
+    @Config.LangKey(Configs.pga + "respecting_target_dot_min")
+    @Config.RangeDouble(min = -1, max = 1)
+    public static double respecting_target_dot_min = 0.85;
+    @Config.Comment("Respecting armor: damage reduction per piece when the living attacker is not looking at the wearer, or there is no living source. Multiplicative: four pieces at 0.15 leave 0.85^4 damage. ConArm's overall damage floor still applies.")
+    @Config.LangKey(Configs.pga + "factor_respecting_damage_reduction")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double factor_respecting_damage_reduction = 0.15;
+
     private ArmorTraitConfigs() {}
 }

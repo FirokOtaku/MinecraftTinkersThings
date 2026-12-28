@@ -46,6 +46,8 @@ public final class Blocks
     public static final Block blockSlimeCorm = new BlockHarvestCrop(() -> Items.slimeCormSeed, () -> net.minecraft.init.Items.SLIME_BALL);
     @Reg(Keys.blockToughvine)
     public static final Block blockToughvine = new BlockToughvine();
+    @Reg(Keys.blockHangingToughvine)
+    public static final Block blockHangingToughvine = new BlockHangingToughvine();
     @Reg(Keys.blockAirPump)
     public static final Block blockAirPump = new BlockCompressed(); // 气泵
     @Reg(Keys.blockAltairium)
@@ -163,7 +165,11 @@ public final class Blocks
     @Reg(Keys.blockIceLight)
     public static final Block blockIceLight = new BlockIceLight(); // 冻灯
     @Reg(Keys.blockIcelit)
-    public static final Block blockIcelit = new BlockCompressed(Material.ROCK).setLightLevel(1); // 冰明玉块
+    public static final Block blockIcelit = new BlockCompressed(Material.ROCK).setLightLevel(8); // 冰明玉块
+    @Reg(Keys.blockIcelitTorch)
+    public static final Block blockIcelitTorch = new BlockIcelitTorch(); // 冰明火把
+    @Reg(Keys.blockIcelitLamp)
+    public static final Block blockIcelitLamp = new BlockCompressed(Material.ROCK).setLightLevel(1.0F); // 冰明灯
     @Reg(Keys.blockIcelitGlow)
     public static final Block blockIcelitGlow = new BlockIcelitGlow(); // 灯明 光点
     @Reg(Keys.blockImitatium)

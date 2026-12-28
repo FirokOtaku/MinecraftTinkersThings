@@ -76,6 +76,7 @@ public class ArmorTraits
     public static AbstractArmorTrait reactiveArmor; // 反应装甲
     public static AbstractArmorTrait recombining; // 重组
     public static AbstractArmorTrait resilient; // 坚韧
+    public static AbstractArmorTrait respecting; // 尊重
     public static AbstractArmorTrait seedUpgraded; // 种子升级
     public static AbstractArmorTrait sliding; // 软滑
     public static AbstractArmorTrait smooth; // 光滑
@@ -179,6 +180,7 @@ public class ArmorTraits
         reactiveArmor = new TraitArmorReactiveArmor();
         recombining = new TraitArmorRecombining();
         resilient = new TraitArmorResilient();
+        respecting = new TraitArmorRespecting();
         seedUpgraded = new TraitArmorTemptUpgraded(nameTraitSeedUpgraded, colorTraitSeedUpgraded, player -> Datas.Server.instance().hasSeedTempt(player))
                 .always(player -> Datas.Server.instance().regSeedTempt(player))
                 .toEntity(chickenAlive);

@@ -158,7 +158,7 @@ public final class TiCMaterials
     @CompoArmorTrim(extraDurability = 3.5, traits = {})
     public static final Material torrentialCrystal = new $Material(nameTorrentialCrystal, colorTorrentialCrystal)
             .addItemAsIngot(Items.torrentialCrystal);
-    @Compo(value = nameImmersedSilver, traitsTool = {nameTraitRespecting}, traitsBow = {nameTraitInsatiable}, traitsArmor = {nameTraitSkeletal})
+    @Compo(value = nameImmersedSilver, traitsTool = {nameTraitRespecting}, traitsBow = {nameTraitInsatiable}, traitsArmor = {nameTraitSkeletal, nameTraitRespecting})
     @CompoHead(durability = 905, miningspeed = 7.65, attack = 6.5, harvestLevel = 3, traits = {})
     @CompoHandle(modifier = 0.85, durability = 140, traits = {})
     @CompoExtra(extraDurability = 90, traits = {})
@@ -403,7 +403,7 @@ public final class TiCMaterials
     @CompoHandle(modifier = 0.65, durability = 100, traits = {nameTraitSteamy})
     @CompoExtra(extraDurability = -80, traits = {nameTraitSteamy})
     @CompoBow(drawSpeed = 0.7, range = 1.55, bonusDamage = 6, traits = {nameTraitBlowing})
-    @CompoArrowShaft(modifier = 1, bonusAmmo = 20, traits = {nameTraitBlowing})
+    @CompoArrowShaft(modifier = 1, bonusAmmo = 20, traits = {nameTraitBlowing, nameTraitPneumaticPropulsion})
     @CompoArmorCore(durability = 13.5, defense = 13, traits = {nameTraitBuoyant})
     @CompoArmorPlate(modifier = 1.18, durability = 6, toughness = 3, traits = {nameTraitAquaspeed})
     @CompoArmorTrim(extraDurability = 8.6, traits = {nameTraitAquaspeed})

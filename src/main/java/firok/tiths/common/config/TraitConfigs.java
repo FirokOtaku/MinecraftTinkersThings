@@ -8,6 +8,19 @@ import net.minecraftforge.common.config.Config;
 @Config.LangKey(Configs.c + "trait")
 public class TraitConfigs
 {
+    @Config.Comment("Respecting: minimum dot product of the wielder's look direction and the direction to the target. Strictly greater than this; range -1 to 1.")
+    @Config.LangKey(Configs.pgt + "respecting_target_dot_min")
+    @Config.RangeDouble(min = -1, max = 1)
+    public static double respecting_target_dot_min = 0.85;
+    @Config.Comment("Respecting: maximum dot product of the wielder's and target's look directions. Strictly less than this; range -1 to 1.")
+    @Config.LangKey(Configs.pgt + "respecting_look_dot_max")
+    @Config.RangeDouble(min = -1, max = 1)
+    public static double respecting_look_dot_max = -0.9;
+    @Config.Comment("Respecting: extra critical damage as a fraction of original damage. Default 0.5 = 50%.")
+    @Config.LangKey(Configs.pgt + "factor_respecting_crit_bonus")
+    @Config.RangeDouble(min = 0, max = 10)
+    public static double factor_respecting_crit_bonus = 0.5;
+
     @Config.Comment("Resilient minimum durability M, shared by tools and armor. Below M, maximum durability becomes M.")
     @Config.LangKey(Configs.pgt + "min_resilient_durability")
     @Config.RangeInt(min = 1, max = Integer.MAX_VALUE)
@@ -105,6 +118,10 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "factor_dragon_killer_damage_percent")
     @Config.RangeDouble(min = 0, max = 5)
     public static double factor_dragon_killer_damage_percent = 1.25;
+    @Config.Comment("Frost Jack: spherical radius in blocks for extinguishing fire and freezing water/lava on projectile impact.")
+    @Config.LangKey(Configs.pgt + "range_frost_jack")
+    @Config.RangeInt(min = 1, max = 16)
+    public static int range_frost_jack = 4;
     @Config.LangKey(Configs.pgt + "range_extreme_freezing")
     @Config.RangeDouble(min = 1, max = 10)
     public static double range_extreme_freezing = 5;
@@ -240,6 +257,11 @@ public class TraitConfigs
     @Config.LangKey(Configs.pgt + "max_stack_parasitic_seed")
     @Config.RangeInt(min = 1, max = 20)
     public static int max_stack_parasitic_seed = 2;
+
+    @Config.Comment("Pneumatic Propulsion: velocity added in the projectile's current direction every tick.")
+    @Config.LangKey(Configs.pgt + "factor_pneumatic_propulsion_velocity")
+    @Config.RangeDouble(min = 0, max = 0.1)
+    public static double factor_pneumatic_propulsion_velocity = 0.005;
 
     @Config.Comment("Gush entity push radius in blocks.")
     @Config.LangKey(Configs.pgt + "radius_gush")

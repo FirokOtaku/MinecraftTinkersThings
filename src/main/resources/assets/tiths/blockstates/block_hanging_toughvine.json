@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "bottom=false": { "model": "tiths:block_hanging_toughvine" },
+    "bottom=true": { "model": "tiths:block_hanging_toughvine_tip" }
+  }
+}

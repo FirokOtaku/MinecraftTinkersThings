@@ -4,6 +4,8 @@ import firok.tiths.common.config.GameplayConfigs;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.properties.PropertyBool;
+import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -18,6 +20,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
+import javax.annotation.Nonnull;
 import java.util.Random;
 
 import static firok.tiths.util.Predicates.canTrigger;
@@ -25,6 +28,8 @@ import static firok.tiths.util.Predicates.canTrigger;
 /** A freestanding vine that spreads upward from any randomly ticked segment. */
 public class BlockToughvine extends Block
 {
+    public static final PropertyBool TOP = PropertyBool.create("top");
+
     private static final AxisAlignedBB BOUNDS = new AxisAlignedBB(0.125, 0, 0.125, 0.875, 1, 0.875);
     // A narrow core provides the horizontal collision needed to climb while the player's feet are in this block.
     private static final AxisAlignedBB COLLISION_BOUNDS = new AxisAlignedBB(0.375, 0, 0.375, 0.625, 1, 0.625);
@@ -35,6 +40,7 @@ public class BlockToughvine extends Block
         setSoundType(SoundType.PLANT);
         setHardness(1.6f);
         setTickRandomly(true);
+        setDefaultState(blockState.getBaseState().withProperty(TOP, true));
     }
 
     private boolean hasSupport(World world, BlockPos pos)
@@ -121,6 +127,34 @@ public class BlockToughvine extends Block
     public boolean isLadder(IBlockState state, IBlockAccess world, BlockPos pos, EntityLivingBase entity)
     {
         return true;
+    }
+
+    @Override
+    @Nonnull
+    protected BlockStateContainer createBlockState()
+    {
+        return new BlockStateContainer(this, TOP);
+    }
+
+    @Override
+    public int getMetaFromState(IBlockState state)
+    {
+        return 0;
+    }
+
+    @Override
+    @Nonnull
+    public IBlockState getStateFromMeta(int meta)
+    {
+        return getDefaultState();
+    }
+
+    @Override
+    @Nonnull
+    public IBlockState getActualState(@Nonnull IBlockState state, IBlockAccess world, BlockPos pos)
+    {
+        boolean top = world.getBlockState(pos.up()).getBlock() != this;
+        return state.withProperty(TOP, top);
     }
 
     @Override

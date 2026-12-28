@@ -1,5 +1,6 @@
 package firok.tiths.traits;
 
+import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.util.Actions;
 import firok.tiths.util.InnerActions;
 import net.minecraft.entity.EntityLivingBase;
@@ -35,12 +36,13 @@ public class TraitRespecting extends AbstractTrait
         Vec3d directionTargetLook = InnerActions.getEntityForward(target);
 
         // 下面是几个单位向量的点乘
-        return directionPlayerLook.dotProduct(directionReal) > 0.85 && directionPlayerLook.dotProduct(directionTargetLook) < -0.9;
+        return directionPlayerLook.dotProduct(directionReal) > TraitConfigs.respecting_target_dot_min
+                && directionPlayerLook.dotProduct(directionTargetLook) < TraitConfigs.respecting_look_dot_max;
     }
 
     @Override
     public float damage(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, float newDamage, boolean isCritical)
     {
-        return newDamage + (isCritical ? damage * 0.5f : 0);
+        return newDamage + (isCritical ? (float) (damage * TraitConfigs.factor_respecting_crit_bonus) : 0);
     }
 }

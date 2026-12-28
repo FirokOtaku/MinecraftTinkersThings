@@ -17,4 +17,6 @@ public class CommonProxy
     public void showTidebringerSplash(Vec3d center, Vec3d direction, float width, float height) {}
 
     public void showGrenadeParticles(net.minecraft.util.math.Vec3d center, int shellColor, int[] fragmentColors) {}
+
+    public void showFrostJackParticles(Vec3d center, int color) {}
 }

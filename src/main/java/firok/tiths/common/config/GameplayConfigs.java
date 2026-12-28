@@ -33,6 +33,9 @@ public class GameplayConfigs
     @Config.LangKey(Configs.pgg + "toughvine_max_height")
     @Config.RangeInt(min = 1, max = 64)
     public static int toughvine_max_height = 5;
+    @Config.LangKey(Configs.pgg + "hanging_toughvine_max_length")
+    @Config.RangeInt(min = 1, max = 64)
+    public static int hanging_toughvine_max_length = 10;
     /**
      * 结晶器单种流体存储上限 (mB), 默认 8 块熔融量
      */

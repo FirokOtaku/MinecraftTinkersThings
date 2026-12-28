@@ -5,6 +5,8 @@ The 1.12 branch README licenses code, textures and binaries under MIT.
 
 Tinkers' Things recolored the seared masonry, connected glass, tank and
 brick sprites for its ashen, cinder and luminous building materials.
+The Icelit Lamp texture combines an upstream seared-brick border with
+Tinkers' Things' Icelit block artwork.
 The building-material model and blockstate mappings also adapt the upstream
 seared models and mappings. The three stone powder sprites use Tinkers' Things artwork.
 

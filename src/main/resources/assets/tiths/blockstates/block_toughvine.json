@@ -1,5 +1,6 @@
 {
   "variants": {
-    "normal": { "model": "tiths:block_toughvine" }
+    "top=false": { "model": "tiths:block_toughvine" },
+    "top=true": { "model": "tiths:block_toughvine_top" }
   }
 }

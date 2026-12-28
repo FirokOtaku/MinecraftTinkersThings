@@ -37,6 +37,14 @@ public class ClientProxy extends CommonProxy
     }
 
     @Override
+    public void showFrostJackParticles(Vec3d center, int color)
+    {
+        Minecraft client = Minecraft.getMinecraft();
+        client.addScheduledTask(() -> ParticleBuilder.wave(0.2, 0.45, color).pos(center).vel(0, 0, 0)
+                .fade(color).endRadius(4.0).endHeight(0).time(10).spawn(client.world));
+    }
+
+    @Override
     public void showTidebringerDrip(EntityLivingBase holder, boolean offhand)
     {
         TidebringerParticles.drip(Minecraft.getMinecraft(), holder, offhand);

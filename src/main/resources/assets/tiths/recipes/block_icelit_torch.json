@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["I", "S"],
+  "key": {
+    "I": { "item": "tiths:icelit" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "item": "tiths:block_icelit_torch", "count": 4 }
+}

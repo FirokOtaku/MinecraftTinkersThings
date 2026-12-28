@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["BBB", "BIB", "BBB"],
+  "key": {
+    "B": { "item": "tconstruct:seared", "data": 3 },
+    "I": { "item": "tiths:block_icelit" }
+  },
+  "result": { "item": "tiths:block_icelit_lamp", "count": 8 }
+}

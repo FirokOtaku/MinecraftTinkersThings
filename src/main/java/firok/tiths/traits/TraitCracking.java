@@ -57,18 +57,24 @@ public class TraitCracking extends AbstractProjectileTrait
         Random rand = world.rand;
         if (world.isRemote)
         {
-            int times = 8;
+            int times = 16;
             int id = Block.getStateId(Blocks.STONE.getDefaultState());
-            while (times-- > 0) // fixme 粒子效果显示有问题
+            Vec3d motion = new Vec3d(projectile.motionX, projectile.motionY, projectile.motionZ);
+            Vec3d backward = motion.lengthSquared() > 1.0E-4D
+                    ? motion.normalize().scale(-0.18D)
+                    : new Vec3d(0, 0.08D, 0);
+
+            while (times-- > 0)
             {
+                double spread = 0.16D;
                 world.spawnParticle(
                         EnumParticleTypes.BLOCK_CRACK,
-                        target.posX + rand.nextFloat() * 0.8 - 0.4 + 0.5,
-                        target.posY + target.getEyeHeight() / 2 + rand.nextFloat() * 0.8 - 0.4 + 1,
-                        target.posZ + rand.nextFloat() * 0.8 - 0.4 + 0.5,
-                        +rand.nextFloat() * 0.4 - 0.2,
-                        +rand.nextFloat() * 0.4 - 0.2,
-                        +rand.nextFloat() * 0.4 - 0.2,
+                        target.posX + (rand.nextDouble() - 0.5D) * target.width,
+                        target.posY + target.height * (0.35D + rand.nextDouble() * 0.45D),
+                        target.posZ + (rand.nextDouble() - 0.5D) * target.width,
+                        backward.x + (rand.nextDouble() - 0.5D) * spread,
+                        backward.y + (rand.nextDouble() - 0.5D) * spread + 0.04D,
+                        backward.z + (rand.nextDouble() - 0.5D) * spread,
                         id
                 );
             }

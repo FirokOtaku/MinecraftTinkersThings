@@ -286,6 +286,8 @@ public interface Keys
     String blockImitatium = prefBlock + nameImitatium;
     String blockDecurrium = prefBlock + nameDecurrium;
     String blockIcelit = prefBlock + nameIcelit;
+    String blockIcelitTorch = blockIcelit + "_torch";
+    String blockIcelitLamp = blockIcelit + "_lamp";
     String blockPunji = prefBlock + "punji";
     String blockBait = prefBlock + "bait";
     String blockShadowFire = prefBlock + "shadow_fire";
@@ -317,6 +319,7 @@ public interface Keys
     String blockSilkFlossGrass = prefBlock + "silk_floss_grass";
     String blockSlimeCorm = prefBlock + "slime_corm";
     String blockToughvine = prefBlock + "toughvine";
+    String blockHangingToughvine = prefBlock + "hanging_toughvine";
     String blockBuoyantLight = prefBlock + nameBuoyantLight;
     String blockFarmStoneWater = prefBlock + "farm_stone_water";
     String blockIceLight = prefBlock + "ice_light";
@@ -658,6 +661,7 @@ public interface Keys
     String nameTraitRancher = "rancher";
     String nameTraitSourcing = "sourcing";
     String nameTraitPonderous = "ponderous";
+    String nameTraitPneumaticPropulsion = "pneumatic_propulsion";
     String nameTraitFishUpgraded = "fish_upgraded";
     String nameTraitWheatUpgraded = "wheat_upgraded";
     String nameTraitCarrotUpgraded = "carrot_upgraded";
@@ -810,6 +814,7 @@ public interface Keys
     int colorTraitRancher = Colors.Brown;
     int colorTraitSourcing = Colors.Beige;
     int colorTraitPonderous = colorBrokenBedrock;
+    int colorTraitPneumaticPropulsion = colorSteamium;
     int colorTraitFishUpgraded = 0x648fcc;
     int colorTraitWheatUpgraded = 0xd8a345;
     int colorTraitCarrotUpgraded = 0xfcbe3c;

@@ -3,6 +3,7 @@ package firok.tiths;
 import firok.tiths.common.*;
 import firok.tiths.common.config.ConfigJson;
 import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.tool.FrostJackParticlesMessage;
 import firok.tiths.common.tool.GrenadeParticlesMessage;
 import firok.tiths.network.TidebringerParticlesMessage;
 import firok.tiths.gui.Guis;
@@ -117,6 +118,7 @@ public class TinkersThings
 
         // 接收端为客户端, 但服务端发送时也需要消息类型与编号的映射。
         GrenadeParticlesMessage.register();
+        FrostJackParticlesMessage.register();
         TidebringerParticlesMessage.register();
 
         if (GeneralConfigs.enable_strict_mode)
