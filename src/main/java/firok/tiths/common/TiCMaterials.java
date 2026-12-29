@@ -76,6 +76,7 @@ public final class TiCMaterials
     @CompoArmorCore(durability = 9, defense = 12.5, traits = {})
     @CompoArmorPlate(modifier = 0.75, durability = -2, toughness = 6.5, traits = {})
     @CompoArmorTrim(extraDurability = 5, traits = {})
+    @CompoArrowShaft(modifier = 1.1, bonusAmmo = 0, traits = {nameTraitLuxuriousProjectile})
     public static final Material royalAlloy = new $Material(nameRoyalAlloy, colorRoyalAlloy)
             .addItemAsIngot(Items.ingotRoyalAlloy)
             .setFluid(Fluids.moltenRoyalAlloy)

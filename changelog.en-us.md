@@ -2,6 +2,21 @@
 
 > All Time Stamps: GMT+8
 
+## 0.3.56.0 _2026-12-28 22:00_
+
+* added traits
+  * respecting(armor)
+  * frost jack(projectile)
+  * pneumatic propulsion(projectile)
+  * luxurious(projectile)
+* added modifier
+  * hoeing (apply an iron hoe to bolts / arrows to hoe the block they hit, costs no modifier slot)
+* added items
+  * icelit torch
+* added blocks
+  * icelit lamp
+  * hanging toughvine
+ 
 ## 0.3.55.0 _2026-12-27 23:00_
 
 * rebalanced attribution of some materials

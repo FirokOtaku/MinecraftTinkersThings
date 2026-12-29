@@ -1,0 +1,16 @@
+{
+    "demoTool": [
+        "tconstruct:arrow",
+        "tconstruct:bolt"
+    ],
+    "effects": [
+        "命中方块时尝试对其使用一次锄头",
+        "不消耗强化槽"
+    ],
+    "modifier": "hoeing",
+    "text": [
+        {
+            "text": "锄头能做的事, 箭也能做"
+        }
+    ]
+}

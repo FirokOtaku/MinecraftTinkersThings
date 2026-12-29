@@ -1,0 +1,16 @@
+{
+    "demoTool": [
+        "tconstruct:arrow",
+        "tconstruct:bolt"
+    ],
+    "effects": [
+        "Tries to hoe the block it hits",
+        "Costs no modifier slot"
+    ],
+    "modifier": "hoeing",
+    "text": [
+        {
+            "text": "Whatever a hoe can do, an arrow can do too"
+        }
+    ]
+}

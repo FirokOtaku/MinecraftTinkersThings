@@ -147,6 +147,7 @@ public final class Traits
 //	public static AbstractTrait phantasmic=new TraitPhantasmic(); // 异象
 //	static{phantasmic.addItem(Items.phantomCrystal,8,8);}
     public static AbstractProjectileTrait frost_jack; // 冰霜杰克
+    public static AbstractProjectileTrait luxurious_projectile; // 奢华 - 投射物
     public static AbstractProjectileTrait ponderous; // 重磅
     public static AbstractProjectileTrait pneumatic_propulsion; // 气动推进
     public static AbstractProjectileTrait stellar_falling; // 金乌坠落
@@ -286,6 +287,7 @@ public final class Traits
 
         cracking = new TraitCracking();
         frost_jack = new TraitFrostJack();
+        luxurious_projectile = new TraitLuxuriousProjectile();
         ponderous = new TraitPonderous();
         pneumatic_propulsion = new TraitPneumaticPropulsion();
         stellar_falling = new TraitStellarFalling();

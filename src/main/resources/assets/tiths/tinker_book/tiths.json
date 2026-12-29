@@ -73,6 +73,10 @@
         "data": "modifiers/inky.json"
     },
     {
+        "type": "modifier",
+        "data": "modifiers/hoeing.json"
+    },
+    {
         "name": "fluids",
         "type": "tiths_item",
         "data": "fluids/ender_turbulence.json"

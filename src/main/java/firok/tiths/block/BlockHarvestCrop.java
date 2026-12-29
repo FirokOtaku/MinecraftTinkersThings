@@ -26,13 +26,13 @@ public class BlockHarvestCrop extends BlockCrops
     }
 
     @Override
-    protected Item getSeed()
+    public Item getSeed()
     {
         return seed.get();
     }
 
     @Override
-    protected Item getCrop()
+    public Item getCrop()
     {
         return harvest.get();
     }

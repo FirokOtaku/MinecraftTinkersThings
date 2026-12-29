@@ -547,6 +547,7 @@ public interface Keys
     String nameTraitRetrospective = "retrospective";
     String nameTraitIcy = "icy";
     String nameTraitLuxurious = "luxurious";
+    String nameTraitLuxuriousProjectile = "luxurious_projectile";
     String nameTraitMasterwork = "masterwork";
     String nameTraitRadiant = "radiant";
     String nameTraitReactiveArmor = "reactive";
@@ -683,6 +684,7 @@ public interface Keys
     String nameTraitNetting = "netting";
     String nameTraitWebWandering = "web_wandering";
     String nameTraitEnderInterfering = "ender_interfering";
+    String nameTraitHoeing = "hoeing";
 
     // 属性颜色
     int colorTraitGluttonic = 0x752b40;
@@ -836,6 +838,7 @@ public interface Keys
     int colorTraitNetting = 0x838539;
     int colorTraitWebWandering = 0xe4e4e4;
     int colorTraitEnderInterfering = 0xa037e4;
+    int colorTraitHoeing = Colors.Silver;
 
     // 状态效果颜色
     int colorPotionHeavy = Colors.DarkSeaGreen;
