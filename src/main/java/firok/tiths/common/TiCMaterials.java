@@ -129,6 +129,21 @@ public final class TiCMaterials
             .withRenderInfo(
                     RenderInfoEntry.BlockTexture.of(Blocks.blockCocoa)
             );
+    // 焦糖材料: 属性占位, 暂不挂甜美词条 (用户未要求绑定)
+    @Compo(value = nameCaramel, traitsTool = {}, traitsBow = {}, traitsArmor = {})
+    @CompoHead(durability = 40, miningspeed = 1.0, attack = 1.2, harvestLevel = 0, traits = {})
+    @CompoHandle(modifier = 0.5, durability = -10, traits = {})
+    @CompoExtra(extraDurability = 20, traits = {})
+    @CompoArrowShaft(modifier = 0.5, bonusAmmo = 0, traits = {})
+    @CompoArmorCore(durability = 4.0, defense = 2.0, traits = {})
+    @CompoArmorPlate(modifier = 0.85, durability = -2, toughness = 0, traits = {})
+    @CompoArmorTrim(extraDurability = 2, traits = {})
+    public static final Material caramel = new $Material(nameCaramel, colorCaramel)
+            .addItemAsIngot(Items.caramel)
+            .setFluid(Fluids.caramel)
+            .withRenderInfo(
+                    RenderInfoEntry.BlockTexture.of(Blocks.blockCaramel)
+            );
     @Compo(value = nameNitre, traitsTool = {nameTraitSoluble, nameTraitJagged}, traitsBow = {nameTraitSoluble}, traitsArmor = {nameTraitSoluble})
     @CompoHead(durability = 190, miningspeed = 2.3, attack = 4, harvestLevel = 1, traits = {})
     @CompoHandle(modifier = 0.6, durability = -60, traits = {})

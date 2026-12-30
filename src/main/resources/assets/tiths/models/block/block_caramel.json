@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "tiths:blocks/block_caramel",
+    "down": "tiths:blocks/block_caramel",
+    "up": "tiths:blocks/block_caramel",
+    "north": "tiths:blocks/block_caramel",
+    "south": "tiths:blocks/block_caramel",
+    "west": "tiths:blocks/block_caramel",
+    "east": "tiths:blocks/block_caramel"
+  }
+}

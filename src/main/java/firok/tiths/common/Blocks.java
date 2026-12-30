@@ -98,6 +98,22 @@ public final class Blocks
     public static final Block blockCoagulatedBloodSand = new BlockCompressed(Material.SAND); // 凝结血沙
     @Reg(Keys.blockCocoa)
     public static final Block blockCocoa = new BlockCompressed(Material.ROCK); // 可可块
+    @Reg(Keys.blockCaramel)
+    public static final Block blockCaramel = new BlockCompressed(Material.ROCK); // 焦糖块
+    @Reg(Keys.nameCakeCaramel)
+    public static final Block cakeCaramel = new BlockFlavoredCake(() -> Items.cakeSliceCaramel); // 焦糖蛋糕
+    @Reg(Keys.nameCakeCaramelMilk)
+    public static final Block cakeCaramelMilk = new BlockFlavoredCake(() -> Items.cakeSliceCaramelMilk); // 焦糖牛奶蛋糕
+    @Reg(Keys.nameCakeCocoaMilk)
+    public static final Block cakeCocoaMilk = new BlockFlavoredCake(() -> Items.cakeSliceCocoaMilk); // 可可牛奶蛋糕
+    @Reg(Keys.nameCakeCocoa)
+    public static final Block cakeCocoa = new BlockFlavoredCake(() -> Items.cakeSliceCocoa); // 可可蛋糕
+    @Reg(Keys.nameCakeChocolateCaramel)
+    public static final Block cakeChocolateCaramel = new BlockFlavoredCake(() -> Items.cakeSliceChocolateCaramel); // 巧克力焦糖蛋糕
+    @Reg(Keys.nameCakeChocolateCaramelMilk)
+    public static final Block cakeChocolateCaramelMilk = new BlockFlavoredCake(() -> Items.cakeSliceChocolateCaramelMilk); // 巧克力焦糖牛奶蛋糕
+    @Reg(Keys.blockChocolateCaramel)
+    public static final Block blockChocolateCaramel = new BlockCompressed(Material.ROCK); // 巧克力焦糖块
     @Reg(Keys.blockColorfulGlass)
     public static final Block blockColorfulGlass = new BlockCompressed(Material.GLASS).enableTransparent().setHardness(0.2f); // 彩色玻璃
     @Reg(value = Keys.blockConsolidatedGlass, od = {"blockGlass", "blockGlassColorless"})

@@ -18,6 +18,7 @@ import firok.tiths.item.bauble.ItemCharmLapsing;
 import firok.tiths.traits.IHitBlockProjectile;
 import firok.tiths.util.*;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockCake;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -86,6 +87,7 @@ import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.traits.ITrait;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.smeltery.events.TinkerSmelteryEvent;
+import slimeknights.tconstruct.tools.melee.item.Rapier;
 
 import java.util.*;
 
@@ -355,6 +357,47 @@ public class Events
             held.shrink(1);
         }
         player.addStat(net.minecraft.stats.StatList.FLOWER_POTTED);
+        event.setCanceled(true);
+        event.setCancellationResult(EnumActionResult.SUCCESS);
+    }
+
+    /**
+     * 手持任意匠魂西洋剑右键放置的原版蛋糕: 切成蛋糕片并移除方块.
+     * 剩余份数 = 7 - bites. 西洋剑不消耗、不掉耐久.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onRightClickVanillaCake(PlayerInteractEvent.RightClickBlock event)
+    {
+        World world = event.getWorld();
+        EntityPlayer player = event.getEntityPlayer();
+        if (player == null || player.isSpectator()) return;
+
+        BlockPos pos = event.getPos();
+        IBlockState state = world.getBlockState(pos);
+        if (state.getBlock() != Blocks.CAKE) return;
+
+        ItemStack held = event.getItemStack();
+        if (held.isEmpty() || !(held.getItem() instanceof Rapier)) return;
+
+        // 与风味蛋糕一致: 潜行时使用物品, 不触发蛋糕的右键交互.
+        boolean bypass = player.getHeldItemMainhand().doesSneakBypassUse(world, pos, player)
+                && player.getHeldItemOffhand().doesSneakBypassUse(world, pos, player);
+        if (event.getUseBlock() == net.minecraftforge.fml.common.eventhandler.Event.Result.DENY) return;
+        if (player.isSneaking() && !bypass
+                && event.getUseBlock() != net.minecraftforge.fml.common.eventhandler.Event.Result.ALLOW) return;
+
+        if (!world.isRemote)
+        {
+            int slices = 7 - state.getValue(BlockCake.BITES);
+            if (world.setBlockToAir(pos) && slices > 0)
+            {
+                ItemStack drop = new ItemStack(firok.tiths.common.Items.cakeSlice, slices);
+                if (!player.inventory.addItemStackToInventory(drop))
+                {
+                    player.dropItem(drop, false);
+                }
+            }
+        }
         event.setCanceled(true);
         event.setCancellationResult(EnumActionResult.SUCCESS);
     }

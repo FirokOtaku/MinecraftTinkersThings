@@ -75,6 +75,46 @@ public final class Items
     public static final Item buoy = new ItemBuoy(); // 浮筒
     @Reg(nameBuoyantLight)
     public static final Item buoyantLight = new ItemBuoyantLight(); // 浮灯
+    @Reg(nameCakeBatter)
+    public static final Item cakeBatter = new ItemCustom(); // 蛋糕坯
+    @Reg(namePopsicleBlank)
+    public static final Item popsicleBlank = new ItemCustom(); // 棒冰坯
+    @Reg(nameCakeSliceCaramel)
+    public static final Item cakeSliceCaramel = new ItemCustomFood(2, 0.1f, false); // 焦糖蛋糕片
+    @Reg(nameCakeSliceCaramelMilk)
+    public static final Item cakeSliceCaramelMilk = new ItemCustomFood(2, 0.1f, false); // 焦糖牛奶蛋糕片
+    @Reg(nameCakeSliceCocoaMilk)
+    public static final Item cakeSliceCocoaMilk = new ItemCustomFood(2, 0.1f, false); // 可可牛奶蛋糕片
+    @Reg(nameCakeSliceCocoa)
+    public static final Item cakeSliceCocoa = new ItemCustomFood(2, 0.1f, false); // 可可蛋糕片
+    @Reg(nameCakeSlice)
+    public static final Item cakeSlice = new ItemCustomFood(2, 0.1f, false); // 蛋糕片
+    @Reg(nameCaramel)
+    public static final Item caramel = new ItemCustomFood(1, 0.1f, false); // 焦糖
+    @Reg(nameCaramelApple)
+    public static final Item caramelApple = new ItemCustomFood(5, 0.4f, false); // 焦糖苹果
+    @Reg(nameCaramelStick)
+    public static final Item caramelStick = new ItemCustomFood(2, 0.1f, false); // 焦糖棒
+    @Reg(nameChocolateApple)
+    public static final Item chocolateApple = new ItemCustomFood(5, 0.4f, false); // 巧克力苹果
+    @Reg(nameChocolateStick)
+    public static final Item chocolateStick = new ItemCustomFood(2, 0.1f, false); // 巧克力棒
+    @Reg(nameCakeSliceChocolateCaramel)
+    public static final Item cakeSliceChocolateCaramel = new ItemCustomFood(2, 0.1f, false); // 巧克力焦糖蛋糕片
+    @Reg(nameCakeSliceChocolateCaramelMilk)
+    public static final Item cakeSliceChocolateCaramelMilk = new ItemCustomFood(2, 0.1f, false); // 巧克力焦糖牛奶蛋糕片
+    @Reg(nameSandwichBreadCaramel)
+    public static final Item sandwichBreadCaramel = new ItemCustomFood(7, 0.7f, false); // 焦糖夹心面包
+    @Reg(nameSandwichBreadCaramelMilk)
+    public static final Item sandwichBreadCaramelMilk = new ItemCustomFood(7, 0.7f, false); // 焦糖牛奶夹心面包
+    @Reg(nameSandwichBreadCocoaMilk)
+    public static final Item sandwichBreadCocoaMilk = new ItemCustomFood(7, 0.7f, false); // 可可牛奶夹心面包
+    @Reg(nameSandwichBreadCocoa)
+    public static final Item sandwichBreadCocoa = new ItemCustomFood(7, 0.7f, false); // 可可夹心面包
+    @Reg(nameSandwichBreadChocolateCaramel)
+    public static final Item sandwichBreadChocolateCaramel = new ItemCustomFood(7, 0.7f, false); // 巧克力焦糖夹心面包
+    @Reg(nameSandwichBreadChocolateCaramelMilk)
+    public static final Item sandwichBreadChocolateCaramelMilk = new ItemCustomFood(7, 0.7f, false); // 巧克力焦糖牛奶夹心面包
     @Reg(nameCarrotStack)
     public static final Item carrotStack = new ItemBait(Blocks.blockBaitCarrot); // 萝卜捆
     @Reg(nameCharmSoulWatcher)
@@ -136,6 +176,8 @@ public final class Items
     @Reg(nameEnderTurbulenceCandy)
     public static final ItemFood enderTurbulenceCandy = new ItemEnderTurbulenceCandy(4, 0.4f, false); // 末影乱流糖果
 
+    @Reg(nameFlour)
+    public static final Item flour = new ItemCustom(); // 面粉
     @Reg(nameFlesh)
     public static final Item flesh = new ItemCustom(); // 血肉，不能食用
     @Reg(nameFleshHalfCooked)

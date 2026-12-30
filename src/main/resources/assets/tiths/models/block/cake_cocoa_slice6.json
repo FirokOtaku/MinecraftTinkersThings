@@ -1,0 +1,44 @@
+{
+    "textures": {
+        "particle": "tiths:blocks/cake_cocoa_side",
+        "bottom": "tiths:blocks/cake_cocoa_bottom",
+        "top": "tiths:blocks/cake_cocoa_top",
+        "side": "tiths:blocks/cake_cocoa_side",
+        "inside": "tiths:blocks/cake_cocoa_inner"
+    },
+    "elements": [
+        {
+            "from": [
+                13,
+                0,
+                1
+            ],
+            "to": [
+                15,
+                8,
+                15
+            ],
+            "faces": {
+                "down": {
+                    "texture": "#bottom",
+                    "cullface": "down"
+                },
+                "up": {
+                    "texture": "#top"
+                },
+                "north": {
+                    "texture": "#side"
+                },
+                "south": {
+                    "texture": "#side"
+                },
+                "west": {
+                    "texture": "#inside"
+                },
+                "east": {
+                    "texture": "#side"
+                }
+            }
+        }
+    ]
+}

@@ -2,6 +2,10 @@ package firok.tiths.common;
 
 import firok.tiths.TinkersThings;
 import firok.tiths.common.config.GameplayConfigs;
+import firok.tiths.recipe.CakeSliceRecipe;
+import firok.tiths.recipe.WoodenStickCastMatch;
+import firok.tiths.recipe.FlourRecipe;
+import firok.tiths.recipe.PopsicleBlankRecipe;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTallGrass;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -115,6 +119,20 @@ public final class Craftings
                 Ingredient.fromStacks(stacksSharpeningKitAll)
 
         );
+        // 任意磨制工具 + 小麦 = 面粉 (工具不消耗)
+        FlourRecipe.register(stacksSharpeningKitAll);
+        // 3 面粉 + 1 鸡蛋 = 蛋糕坯
+        GameRegistry.addShapelessRecipe(
+                new ResourceLocation(TinkersThings.MOD_ID, "cake_batter"),
+                (ResourceLocation) null,
+                new ItemStack(Items.cakeBatter),
+                Ingredient.fromItem(Items.flour),
+                Ingredient.fromItem(Items.flour),
+                Ingredient.fromItem(Items.flour),
+                Ingredient.fromItem(net.minecraft.init.Items.EGG)
+        );
+        // 锭铸模 + 原版木棍 + 碎冰 = 棒冰坯 (铸模不消耗)
+        PopsicleBlankRecipe.register();
         // 原种 + 四个原版草 + 水桶 -> 一格可继续生长的水草 (无序; vanilla returns the empty bucket).
         GameRegistry.addShapelessRecipe(
                 new ResourceLocation(TinkersThings.MOD_ID, "sea_grass"),
@@ -191,6 +209,17 @@ public final class Craftings
                 Fluids.moltenCocoa,
                 Material.VALUE_Nugget
         );
+        // 糖 -> 1 锭焦糖
+        TinkerRegistry.registerMelting(
+                new ItemStack(net.minecraft.init.Items.SUGAR),
+                Fluids.caramel,
+                Material.VALUE_Ingot
+        );
+        // 焦糖物品 / 焦糖块 -> 流体
+        TinkerRegistry.registerMelting(Items.caramel, Fluids.caramel, Material.VALUE_Ingot);
+        TinkerRegistry.registerMelting(Blocks.blockCaramel, Fluids.caramel, Material.VALUE_Block);
+        // 巧克力焦糖块 -> 1 块量巧克力焦糖
+        TinkerRegistry.registerMelting(Blocks.blockChocolateCaramel, Fluids.chocolateCaramel, Material.VALUE_Block);
         TinkerRegistry.registerMelting(
                 new ItemStack(Items.enderCreviceShard),
                 Fluids.moltenEnderTurbulence,
@@ -239,6 +268,20 @@ public final class Craftings
     // 铸造盆合成表
     private static void registerBasinCastings()
     {
+        // 焦糖块: 浇筑盆浇筑 1 块量 (9 锭) 焦糖
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.blockCaramel),
+                        null,
+                        new FluidStack(Fluids.caramel, Material.VALUE_Block),
+                        false, false));
+        // 巧克力焦糖块: 浇筑盆浇筑 1 块量 (9 锭) 巧克力焦糖
+        registerBasinCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.blockChocolateCaramel),
+                        null,
+                        new FluidStack(Fluids.chocolateCaramel, Material.VALUE_Block),
+                        false, false));
         // Consume one oak leaf block and one ingot (144 mB) of molten chloroplast.
         registerBasinCasting(new CastingRecipe(new ItemStack(Blocks.livingLeaves),
                 RecipeMatch.of(new ItemStack(net.minecraft.init.Blocks.LEAVES, 1, 0)),
@@ -353,6 +396,129 @@ public final class Craftings
     // 铸造台合成表
     private static void registerTableCastings()
     {
+        // 焦糖物品: 浇筑台直接浇筑 1 锭量
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.caramel),
+                        null,
+                        new FluidStack(Fluids.caramel, Material.VALUE_Ingot),
+                        false, false));
+        // 焦糖棒: 向木棍或木质匠魂工具杆浇筑 6 粒焦糖
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.caramelStick),
+                        new WoodenStickCastMatch(),
+                        new FluidStack(Fluids.caramel, Material.VALUE_Nugget * 6),
+                        true, false));
+        // 巧克力棒: 向木棍或木质匠魂工具杆浇筑 6 粒熔融可可
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.chocolateStick),
+                        new WoodenStickCastMatch(),
+                        new FluidStack(Fluids.moltenCocoa, Material.VALUE_Nugget * 6),
+                        true, false));
+        // 巧克力苹果: 向苹果浇筑 1 锭熔融可可
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.chocolateApple),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.APPLE)),
+                        new FluidStack(Fluids.moltenCocoa, Material.VALUE_Ingot),
+                        true, false));
+        // 夹心面包: 向原版面包浇筑 1 锭对应流体
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadCaramel),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.caramel, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadCaramelMilk),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.caramelMilk, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadCocoaMilk),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.cocoaMilk, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadCocoa),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.moltenCocoa, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadChocolateCaramel),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.chocolateCaramel, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.sandwichBreadChocolateCaramelMilk),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.BREAD)),
+                        new FluidStack(Fluids.chocolateCaramelMilk, Material.VALUE_Ingot),
+                        true, false));
+        // 焦糖苹果: 向苹果浇筑 1 锭焦糖
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.caramelApple),
+                        RecipeMatch.of(new ItemStack(net.minecraft.init.Items.APPLE)),
+                        new FluidStack(Fluids.caramel, Material.VALUE_Ingot),
+                        true, false));
+        // 蛋糕坯 + 1 锭对应流体 -> 对应蛋糕
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeCaramel),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.caramel, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeCaramelMilk),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.caramelMilk, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeCocoaMilk),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.cocoaMilk, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeCocoa),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.moltenCocoa, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(net.minecraft.init.Items.CAKE),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(TinkerFluids.milk, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeChocolateCaramel),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.chocolateCaramel, Material.VALUE_Ingot),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Blocks.cakeChocolateCaramelMilk),
+                        RecipeMatch.of(new ItemStack(Items.cakeBatter)),
+                        new FluidStack(Fluids.chocolateCaramelMilk, Material.VALUE_Ingot),
+                        true, false));
+        // 蛋糕物品 + 任意西洋剑 -> 7 蛋糕片, 西洋剑不消耗
+        CakeSliceRecipe.register("cake_slice_caramel", Blocks.cakeCaramel, Items.cakeSliceCaramel);
+        CakeSliceRecipe.register("cake_slice_caramel_milk", Blocks.cakeCaramelMilk, Items.cakeSliceCaramelMilk);
+        CakeSliceRecipe.register("cake_slice_cocoa_milk", Blocks.cakeCocoaMilk, Items.cakeSliceCocoaMilk);
+        CakeSliceRecipe.register("cake_slice_cocoa", Blocks.cakeCocoa, Items.cakeSliceCocoa);
+        CakeSliceRecipe.register("cake_slice", net.minecraft.init.Items.CAKE, Items.cakeSlice);
+        CakeSliceRecipe.register("cake_slice_chocolate_caramel", Blocks.cakeChocolateCaramel, Items.cakeSliceChocolateCaramel);
+        CakeSliceRecipe.register("cake_slice_chocolate_caramel_milk", Blocks.cakeChocolateCaramelMilk, Items.cakeSliceChocolateCaramelMilk);
         // 硬化剂
         registerTableCasting(
                 new CastingRecipe(
@@ -569,7 +735,7 @@ public final class Craftings
         addSmelting(new ItemStack(Items.flesh), new ItemStack(Items.fleshHalfCooked), 5);
         addSmelting(new ItemStack(Items.fleshHalfCooked), new ItemStack(Items.fleshCooked), 5);
         addSmelting(new ItemStack(Items.dustStoneCoalMixed), new ItemStack(TinkerCommons.materials, 1, 0), 1);
-
+        addSmelting(new ItemStack(Items.flour), new ItemStack(net.minecraft.init.Items.BREAD), 1);
     }
 
     // 生物冶炼配方

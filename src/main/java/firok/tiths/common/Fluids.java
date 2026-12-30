@@ -131,9 +131,20 @@ public final class Fluids
     /**
      * TODO 试将温度从 {@code 1000} 降到 {@code 340–400}、发光等级从 {@code 10} 降到 {@code 0}、
      * 黏度从 {@code 10000} 降到 {@code 3000–5000}。可可具有美味和热熔材料特性, 棕色染料也可熔出少量可可。
-     * 调整后核对染料和可可块的熔炼时间、工具部件的浇铸时间, 以及默认熔岩材质在世界中的接触表现。
+     * 调整后核对染料和可可块的熔炼时间、工具部件的浇铸时间, 以及浓稠液体材质在世界中的接触表现。
      */
-    public static final FluidMolten moltenCocoa = $(nameCocoa, colorCocoa);
+    public static final FluidMolten moltenCocoa = $thickMolten(nameCocoa, colorCocoa);
+
+    /** 焦糖: 浓稠焦褐色流体, 糖熔融得到。 */
+    public static final FluidColored caramel = $thick(nameCaramel, colorCaramel, 450, 0, 20000, 2000);
+    /** 焦糖牛奶: 淡焦黄色浓稠流体。 */
+    public static final FluidColored caramelMilk = $thick(nameCaramelMilk, colorCaramelMilk, 400, 0, 18000, 1800);
+    /** 可可牛奶: 仍用匠魂常规液体贴图, 颜色比熔融可可更浅。 */
+    public static final FluidColored cocoaMilk = $$(nameCocoaMilk, colorCocoaMilk, 400, 0, 4000, 1200);
+    /** 巧克力焦糖: 熔融可可与焦糖混合得到的浓稠棕褐色流体。 */
+    public static final FluidColored chocolateCaramel = $thick(nameChocolateCaramel, colorChocolateCaramel, 430, 0, 19000, 1900);
+    /** 巧克力焦糖牛奶: 比巧克力焦糖更浅的浓稠流体。 */
+    public static final FluidColored chocolateCaramelMilk = $thick(nameChocolateCaramelMilk, colorChocolateCaramelMilk, 400, 0, 18000, 1800);
 
     public static final FluidMolten moltenTitanium = $(nameTitanium, colorTitanium);
     public static final FluidMolten moltenTonium = $(nameTonium, colorTonium);
@@ -214,6 +225,41 @@ public final class Fluids
         fluid.setLuminosity(lumen); // 亮度
         fluid.setViscosity(visc); // 黏度
         fluid.setDensity(dens); // 密度
+        return fluid;
+    }
+
+    /** 浓稠液体: 使用本模组灰度动态贴图, 由流体颜色着色。 */
+    static FluidColored $thick(String name, int color, int temp, int lumen, int visc, int dens)
+    {
+        FluidColored fluid = new FluidColored(
+                name, color,
+                new ResourceLocation("tiths:blocks/fluids/thick_liquid"),
+                new ResourceLocation("tiths:blocks/fluids/thick_liquid_flow")
+        );
+        fluid.setTemperature(temp);
+        fluid.setLuminosity(lumen);
+        fluid.setViscosity(visc);
+        fluid.setDensity(dens);
+        return fluid;
+    }
+
+    /** 浓稠熔融金属风格流体 (用于熔融可可等)。 */
+    static FluidMolten $thickMolten(String name, int color)
+    {
+        return $thickMolten(name, color, 1000, 10, 15000, 2000);
+    }
+
+    static FluidMolten $thickMolten(String name, int color, int temp, int lumen, int visc, int dens)
+    {
+        FluidMolten fluid = new FluidMolten(
+                name, color,
+                new ResourceLocation("tiths:blocks/fluids/thick_liquid"),
+                new ResourceLocation("tiths:blocks/fluids/thick_liquid_flow")
+        );
+        fluid.setTemperature(temp);
+        fluid.setLuminosity(lumen);
+        fluid.setViscosity(visc);
+        fluid.setDensity(dens);
         return fluid;
     }
 }

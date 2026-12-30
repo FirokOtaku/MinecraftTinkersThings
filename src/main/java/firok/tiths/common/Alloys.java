@@ -81,6 +81,37 @@ public final class Alloys
                 new FluidStack(TinkerFluids.iron, VALUE_Ingot),
                 new FluidStack(FluidRegistry.WATER, 100)
         );
+
+        // 焦糖牛奶: 1 锭焦糖 + 1 桶牛奶 -> 1 锭焦糖牛奶
+        registerAlloy(
+                new FluidStack(Fluids.caramelMilk, VALUE_Ingot),
+                new FluidStack(Fluids.caramel, VALUE_Ingot),
+                new FluidStack(TinkerFluids.milk, 1000)
+        );
+        // 可可牛奶: 1 锭熔融可可 + 1 桶牛奶 -> 1 锭可可牛奶
+        registerAlloy(
+                new FluidStack(Fluids.cocoaMilk, VALUE_Ingot),
+                new FluidStack(Fluids.moltenCocoa, VALUE_Ingot),
+                new FluidStack(TinkerFluids.milk, 1000)
+        );
+        // 巧克力焦糖: 1 锭熔融可可 + 1 锭焦糖 -> 2 锭巧克力焦糖
+        registerAlloy(
+                new FluidStack(Fluids.chocolateCaramel, VALUE_Ingot * 2),
+                new FluidStack(Fluids.moltenCocoa, VALUE_Ingot),
+                new FluidStack(Fluids.caramel, VALUE_Ingot)
+        );
+        // 巧克力焦糖牛奶: 1 锭巧克力焦糖 + 1 桶牛奶 -> 1 锭巧克力焦糖牛奶
+        registerAlloy(
+                new FluidStack(Fluids.chocolateCaramelMilk, VALUE_Ingot),
+                new FluidStack(Fluids.chocolateCaramel, VALUE_Ingot),
+                new FluidStack(TinkerFluids.milk, 1000)
+        );
+        // 巧克力焦糖牛奶: 1 锭可可牛奶 + 1 锭焦糖 -> 2 锭巧克力焦糖牛奶
+        registerAlloy(
+                new FluidStack(Fluids.chocolateCaramelMilk, VALUE_Ingot * 2),
+                new FluidStack(Fluids.cocoaMilk, VALUE_Ingot),
+                new FluidStack(Fluids.caramel, VALUE_Ingot)
+        );
     }
 
     private static void registerAlloy(FluidStack output, FluidStack... inputs)

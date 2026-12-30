@@ -116,6 +116,7 @@ public final class Traits
     public static AbstractTrait starDashing2; // 星绽2
     public static AbstractTrait starDashing3; // 星绽3
     public static AbstractTrait steamy; // 气动
+    public static AbstractTrait sweet; // 甜美
     public static AbstractTrait stonePhasing; // 石之相变
     public static AbstractTrait superSolid; // 超级坚固
     public static AbstractTrait sunPower; // 日之力量
@@ -257,6 +258,7 @@ public final class Traits
         starDashing2 = new TraitStarDashing(2);
         starDashing3 = new TraitStarDashing(3);
         steamy = new TraitSteamy();
+        sweet = new TraitSweet();
 //		stonePhasing = new TraitStonePhasing();
         superSolid = new TraitSuperSolid();
         sunPower = new TraitSunPower(1);
