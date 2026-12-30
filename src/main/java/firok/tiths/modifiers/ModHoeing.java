@@ -1,6 +1,5 @@
 package firok.tiths.modifiers;
 
-import com.google.common.collect.ImmutableList;
 import firok.tiths.traits.IHitBlockProjectile;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
@@ -11,6 +10,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
@@ -18,15 +18,12 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
-import slimeknights.mantle.util.RecipeMatch;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.events.ProjectileEvent;
-import slimeknights.tconstruct.library.modifiers.IModifierDisplay;
-import slimeknights.tconstruct.library.modifiers.IToolMod;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
+import slimeknights.tconstruct.tools.modifiers.ToolModifier;
 
-import java.util.List;
 import java.util.Random;
 
 import static firok.tiths.common.Keys.colorTraitHoeing;
@@ -36,34 +33,22 @@ import static firok.tiths.common.Keys.nameTraitHoeing;
  * 耕耘
  * <p>
  * 用铁锄头在匠魂工作台里强化弩箭 / 弓箭, 使其命中方块时尝试对该方块使用一次锄头.
- * <p>
- * 这个类同时是 modifier 和 trait:
  * <ul>
  *     <li>modifier 身份: 让 {@link TinkerRegistry#getAllModifiers()} 能通过铁锄头匹配到它, 从而在工具站里被应用;</li>
- *     <li>trait 身份: 应用后写进工具的 traits 列表, 让 {@code Events.onHitBlock} 里的
  *     {@code ToolHelper.getTraits} 能找到它并回调 {@link IHitBlockProjectile#hitBlock}.</li>
  * </ul>
- * 不消耗强化槽: {@link AbstractTrait} 默认只带 {@link ModifierAspect.SingleAspect},
- * 不像 {@code ModifierTrait} 那样额外带 {@link ModifierAspect#freeModifier}.
  */
 @SuppressWarnings("JavadocReference")
-public class ModHoeing extends AbstractTrait implements IHitBlockProjectile, IModifierDisplay
+public class ModHoeing extends ToolModifier implements IHitBlockProjectile
 {
     public ModHoeing()
     {
         super(nameTraitHoeing, colorTraitHoeing);
 
         addAspects(
-                // 只允许用在弹药上 (箭 / 弩箭 / 手里剑等带 PROJECTILE 分类的工具)
-                // 颜色由 AbstractTrait.updateNBT 自己写进 modifier tag, 这里不用再加 DataAspect
-                ModifierAspect.projectileOnly
+                ModifierAspect.projectileOnly,
+                new ModifierAspect.FreeModifierAspect(0)
         );
-
-        // 强化材料: 铁锄头 (在工作台里会被消耗一个)
-        addItem(net.minecraft.init.Items.IRON_HOE);
-
-        // AbstractTrait 的构造方法只把自己注册成 modifier, 不会注册成 trait (只有 ModifierTrait 会)
-        TinkerRegistry.addTrait(this);
     }
 
     public static ItemStack createHoeStack()
@@ -178,31 +163,6 @@ public class ModHoeing extends AbstractTrait implements IHitBlockProjectile, IMo
     }
 
     @Override
-    public boolean canApplyTogether(IToolMod otherModifier)
-    {
-        return !(otherModifier instanceof ModHoeing); // 不能跟同类型的词条叠加
-    }
-
-    @Override
-    public int getColor()
-    {
-        return this.color;
-    }
-
-    @Override
-    public List<List<ItemStack>> getItems()
-    {
-        ImmutableList.Builder<List<ItemStack>> builder = ImmutableList.builder();
-
-        for (RecipeMatch rm : items)
-        {
-            List<ItemStack> in = rm.getInputs();
-            if (!in.isEmpty())
-            {
-                builder.add(in);
-            }
-        }
-
-        return builder.build();
-    }
+    public void applyEffect(NBTTagCompound nbtTagCompound, NBTTagCompound nbtTagCompound1)
+    { }
 }

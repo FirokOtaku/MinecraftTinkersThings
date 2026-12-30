@@ -18,7 +18,7 @@ public final class Modifiers
         drilled.addItem(Items.driller);
         hardened.addItem(Items.hardener);
         polished.addItem(Items.polisher);
-        // hoeing 的强化材料 (铁锄头) 在构造方法里添加
+        hoeing.addItem(net.minecraft.init.Items.IRON_HOE);
     }
 
     private Modifiers() {}

@@ -4,13 +4,13 @@
         "tconstruct:bolt"
     ],
     "effects": [
-        "Tries to hoe the block it hits",
+        "Your projectiles will try to hoe the blocks when hit",
         "Costs no modifier slot"
     ],
     "modifier": "hoeing",
     "text": [
         {
-            "text": "Whatever a hoe can do, an arrow can do too"
+            "text": "Remote work"
         }
     ]
 }
