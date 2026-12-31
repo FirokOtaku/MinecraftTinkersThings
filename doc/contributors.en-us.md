@@ -61,7 +61,10 @@ Igniting Effect|zapsplat_sound_design_fire_whoosh_fast_heavy_flame_112137|ZapSpl
 
 ## About building material assets
 
-Some building material textures in Tinkers' Things are recolored from Tinkers' Construct 1.12.2-2.13.0.183, and the corresponding models and blockstates are adapted from the same mod. These upstream assets are licensed under the MIT License (Copyright (c) 2022 SlimeKnights). See the [upstream project](https://github.com/SlimeKnights/TinkersConstruct/tree/1.12) and the [license notice included with this mod](../src/main/resources/META-INF/TConstruct-seared-textures-LICENSE.txt).
+Some building material textures in Tinkers' Things are recolored from Tinkers' Construct 1.12.2-2.13.0.183,
+and the corresponding models and blockstates are adapted from the same mod.
+These upstream assets are licensed under the MIT License (Copyright (c) 2022 SlimeKnights).
+See the [upstream project](https://github.com/SlimeKnights/TinkersConstruct/tree/1.12) and the [license notice included with this mod](../src/main/resources/META-INF/TConstruct-seared-textures-LICENSE.txt).
 
 ## About AI-generated content
 

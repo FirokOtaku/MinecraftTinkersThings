@@ -1,4 +1,4 @@
-package firok.tiths.traits;
+package firok.tiths.traits.projectile;
 
 import firok.tiths.common.Potions;
 import net.minecraft.block.state.IBlockState;

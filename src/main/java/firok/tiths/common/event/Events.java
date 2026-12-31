@@ -15,10 +15,11 @@ import firok.tiths.item.IFluid;
 import firok.tiths.item.ISoulGather;
 import firok.tiths.item.ISoulStore;
 import firok.tiths.item.bauble.ItemCharmLapsing;
-import firok.tiths.traits.IHitBlockProjectile;
+import firok.tiths.traits.projectile.IHitBlockProjectile;
 import firok.tiths.util.*;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCake;
+import net.minecraft.block.BlockPortal;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -65,7 +66,6 @@ import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraftforge.event.entity.player.PlayerWakeUpEvent;
@@ -1203,5 +1203,18 @@ public class Events
             }
         }
         catch (Exception ignored) {}
+    }
+
+    /**
+     * @see BlockPortal#trySpawnPortal(World, BlockPos) 开启传送门
+     * */
+    @SubscribeEvent
+    public static void onPortalSpawn(BlockEvent.PortalSpawnEvent event)
+    {
+        World world = event.getWorld();
+        BlockPortal.Size portalSize = event.getPortalSize();
+        int portalWidth = portalSize.getWidth(), portalHeight = portalSize.getHeight();
+        BlockPos pos = event.getPos();
+        // todo 传送门开启的时候在附近
     }
 }

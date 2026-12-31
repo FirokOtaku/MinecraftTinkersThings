@@ -1,4 +1,4 @@
-package firok.tiths.traits;
+package firok.tiths.traits.projectile;
 
 import firok.tiths.common.config.TraitConfigs;
 import firok.tiths.common.tool.FrostJackParticlesMessage;

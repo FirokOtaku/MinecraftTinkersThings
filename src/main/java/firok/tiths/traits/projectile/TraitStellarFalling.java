@@ -1,4 +1,4 @@
-package firok.tiths.traits;
+package firok.tiths.traits.projectile;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;

@@ -44,11 +44,11 @@ import java.util.Random;
 
 import static firok.tiths.util.Predicates.canTrigger;
 
-// 所有的行为封装
+// 所有的可复用行为的封装
 public final class Actions
 {
     public static final double PI_2 = Math.PI / 2, PI_4 = Math.PI / 4, PI_6 = Math.PI / 6, PI = Math.PI;
-    private static final ArrayList<Class<? extends EntityLivingBase>> entityPassives = new ArrayList<>();
+    private static final ArrayList<Class<? extends EntityLivingBase>> listEntityPassives = new ArrayList<>();
     private static final float OffsetY = 0.866f;
     private static final float OffsetY2 = 1.732f;
     private static int _get_light_light = 0;
@@ -59,10 +59,10 @@ public final class Actions
 
     static
     {
-        entityPassives.add(EntityCow.class);
-        entityPassives.add(EntitySheep.class);
-        entityPassives.add(EntityPig.class);
-        entityPassives.add(EntityChicken.class);
+        listEntityPassives.add(EntityCow.class);
+        listEntityPassives.add(EntitySheep.class);
+        listEntityPassives.add(EntityPig.class);
+        listEntityPassives.add(EntityChicken.class);
     }
 
     private Actions() {}
@@ -286,7 +286,11 @@ public final class Actions
 
     public static void registerPassive(Class<? extends EntityLivingBase> classPassive)
     {
-        entityPassives.add(classPassive);
+        listEntityPassives.add(classPassive);
+    }
+    public static void unregisterPassive(Class<? extends EntityLivingBase> classPassive)
+    {
+        listEntityPassives.remove(classPassive);
     }
 
     // 诱食 - 触发召唤
@@ -294,7 +298,7 @@ public final class Actions
     {
         try
         {
-            if (entityPassives.size() <= 0) return;
+            if (listEntityPassives.size() <= 0) return;
 
             World world = player.world;
             Random rand = world.rand;
@@ -302,7 +306,7 @@ public final class Actions
             final int cx = (int) player.posX, cy = (int) player.posY, cz = (int) player.posZ;
             final int tx = cx + rand.nextInt(16) - 8, tz = cz + rand.nextInt(16) - 8;
 
-            Class<? extends EntityLivingBase> entityPassiveClass = entityPassives.get(rand.nextInt(entityPassives.size()));
+            Class<? extends EntityLivingBase> entityPassiveClass = listEntityPassives.get(rand.nextInt(listEntityPassives.size()));
             Constructor<? extends EntityLivingBase> con = entityPassiveClass.getConstructor(World.class);
             EntityLivingBase passive = con.newInstance(world);
 

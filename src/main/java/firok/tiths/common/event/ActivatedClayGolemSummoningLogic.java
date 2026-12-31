@@ -1,4 +1,4 @@
-package firok.tiths.common;
+package firok.tiths.common.event;
 
 import firok.tiths.TinkersThings;
 import firok.tiths.entity.EntityActivatedClayGolem;
@@ -25,9 +25,9 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Mod.EventBusSubscriber(modid = TinkersThings.MOD_ID)
-public final class ActivatedClayGolemSummoning
+public final class ActivatedClayGolemSummoningLogic
 {
-    private ActivatedClayGolemSummoning() {}
+    private ActivatedClayGolemSummoningLogic() {}
 
     private static class Patterns
     {

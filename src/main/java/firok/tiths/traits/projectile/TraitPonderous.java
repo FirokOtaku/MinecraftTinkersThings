@@ -1,4 +1,4 @@
-package firok.tiths.traits;
+package firok.tiths.traits.projectile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;

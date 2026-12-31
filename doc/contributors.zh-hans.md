@@ -61,7 +61,9 @@ Igniting Effect|zapsplat_sound_design_fire_whoosh_fast_heavy_flame_112137|ZapSpl
 
 ## 关于建筑材料资源
 
-本模组的部分建筑材料贴图由匠魂 1.12.2-2.13.0.183 的贴图重新配色而来, 对应的模型和方块状态也改编自该模组. 这些上游资源采用 MIT 协议 (Copyright (c) 2022 SlimeKnights). 详见[上游项目](https://github.com/SlimeKnights/TinkersConstruct/tree/1.12)及[随本模组附带的许可证声明](../src/main/resources/META-INF/TConstruct-seared-textures-LICENSE.txt).
+本模组的部分建筑材料贴图由匠魂 1.12.2-2.13.0.183 的贴图重新配色而来, 对应的模型和方块状态也改编自该模组.
+这些上游资源采用 MIT 协议 (Copyright (c) 2022 SlimeKnights).
+详见[上游项目](https://github.com/SlimeKnights/TinkersConstruct/tree/1.12)及[随本模组附带的许可证声明](../src/main/resources/META-INF/TConstruct-seared-textures-LICENSE.txt).
 
 ## 关于 AI 生成内容
 

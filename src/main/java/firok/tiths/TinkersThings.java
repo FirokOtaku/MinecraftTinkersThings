@@ -3,6 +3,7 @@ package firok.tiths;
 import firok.tiths.common.*;
 import firok.tiths.common.config.ConfigJson;
 import firok.tiths.common.config.GeneralConfigs;
+import firok.tiths.common.event.ActivatedClayGolemSummoningLogic;
 import firok.tiths.common.tool.FrostJackParticlesMessage;
 import firok.tiths.common.tool.GrenadeParticlesMessage;
 import firok.tiths.network.TidebringerParticlesMessage;
@@ -52,7 +53,7 @@ public class TinkersThings
 {
     public static final String MOD_ID = "tiths";
     public static final String MOD_NAME = "Tinkers' Things";
-    public static final String VERSION = "1.12.2-0.3.55.0";
+    public static final String VERSION = "1.12.2-0.3.56.0";
     public static final VersionPhase version = VersionPhase.Alpha;
 
     public static final String CONARM_ID = "conarm";
@@ -196,7 +197,7 @@ public class TinkersThings
         NetworkRegistry.INSTANCE.registerGuiHandler(TinkersThings.INSTANCE, Guis.getInstance());
 
         proxy.init();
-        ActivatedClayGolemSummoning.registerDispenserBehavior();
+        ActivatedClayGolemSummoningLogic.registerDispenserBehavior();
         GrenadeItem.registerDispenser();
 
         RegistryHandler.registerMaterialTraits();

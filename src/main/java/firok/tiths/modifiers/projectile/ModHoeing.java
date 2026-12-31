@@ -1,6 +1,6 @@
-package firok.tiths.modifiers;
+package firok.tiths.modifiers.projectile;
 
-import firok.tiths.traits.IHitBlockProjectile;
+import firok.tiths.traits.projectile.IHitBlockProjectile;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDirt;
 import net.minecraft.block.state.IBlockState;
@@ -21,7 +21,6 @@ import net.minecraftforge.event.ForgeEventFactory;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.events.ProjectileEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
-import slimeknights.tconstruct.library.traits.AbstractTrait;
 import slimeknights.tconstruct.tools.modifiers.ToolModifier;
 
 import java.util.Random;

@@ -2,7 +2,7 @@ package firok.tiths.common;
 
 import firok.tiths.modifiers.ModDrilled;
 import firok.tiths.modifiers.ModHardened;
-import firok.tiths.modifiers.ModHoeing;
+import firok.tiths.modifiers.projectile.ModHoeing;
 import firok.tiths.modifiers.ModPolished;
 import slimeknights.tconstruct.tools.modifiers.ToolModifier;
 

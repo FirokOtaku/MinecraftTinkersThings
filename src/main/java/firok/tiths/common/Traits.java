@@ -1,6 +1,7 @@
 package firok.tiths.common;
 
 import firok.tiths.traits.*;
+import firok.tiths.traits.projectile.*;
 import net.minecraft.init.MobEffects;
 import net.minecraft.item.ItemStack;
 import slimeknights.tconstruct.library.traits.AbstractProjectileTrait;
