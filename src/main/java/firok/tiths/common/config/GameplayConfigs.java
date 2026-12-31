@@ -49,6 +49,30 @@ public class GameplayConfigs
     @Config.RangeDouble(min = 0, max = 1)
     public static double crystallizer_shard_drop_chance = 0.3D;
     /**
+     * 霍斯块冻结周围水的半径 (格)
+     */
+    @Config.LangKey(Configs.pgg + "hothium_freeze_radius")
+    @Config.RangeInt(min = 0, max = 16)
+    public static int hothium_freeze_radius = 3;
+    /**
+     * 霍斯块收到随机刻后冻结周围水的概率
+     */
+    @Config.LangKey(Configs.pgg + "hothium_freeze_chance")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double hothium_freeze_chance = 0.1D;
+    /**
+     * 恒星金属块点燃周围方块表面的半径 (格)
+     */
+    @Config.LangKey(Configs.pgg + "stellarium_ignite_radius")
+    @Config.RangeInt(min = 0, max = 16)
+    public static int stellarium_ignite_radius = 3;
+    /**
+     * 恒星金属块收到随机刻后点燃周围方块表面的概率
+     */
+    @Config.LangKey(Configs.pgg + "stellarium_ignite_chance")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double stellarium_ignite_chance = 0.1D;
+    /**
      * 真知晶球观测横向半径 (以标记坐标为中心, 格)
      */
     @Config.LangKey(Configs.pgg + "palantir_range_horizontal")

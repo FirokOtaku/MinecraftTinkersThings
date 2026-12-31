@@ -9,10 +9,20 @@
   * frost jack(projectile)
   * pneumatic propulsion(projectile)
   * luxurious(projectile)
+  * sweet
+* added fluids
+  * caramel
+  * caramel milk
+  * cocoa milk
+  * chocolate caramel
+  * chocolate caramel milk
+* added material
+  * caramel
 * added modifier
   * hoeing (apply an iron hoe to bolts / arrows to hoe the block they hit, costs no modifier slot)
 * added items
   * icelit torch
+  * many foods
 * added blocks
   * icelit lamp
   * hanging toughvine

@@ -175,7 +175,7 @@ public final class Blocks
     public static final Block blockHeavesand = new BlockCompressed(Material.ROCK).setBeaconBase(); // 沉沙石块
     @Reg(Keys.blockHothium)
     @CustomItemBlock(ItemBlockHothium.class)
-    public static final Block blockHothium = new BlockCompressed().setBeaconBase(); // 霍斯块
+    public static final Block blockHothium = new BlockHothium().setBeaconBase(); // 霍斯块
     @Reg(Keys.blockIcelandSpar)
     public static final Block blockIcelandSpar = new BlockCompressed(Material.ROCK); // 冰洲石块
     @Reg(Keys.blockIceLight)
@@ -288,7 +288,7 @@ public final class Blocks
     public static final Block blockSteamium = new BlockCompressed().setBeaconBase(); // 气钢块
     @Reg(Keys.blockStellarium)
     @CustomItemBlock(ItemBlockStellarium.class)
-    public static final Block blockStellarium = new BlockCompressed().setBeaconBase().setLightLevel(1); // 恒星金属块
+    public static final Block blockStellarium = new BlockStellarium().setBeaconBase(); // 恒星金属块
     @Reg(Keys.blockStellariumObsidian)
     public static final Block blockStellariumObsidian = new Block(Material.ROCK); // 恒星黑曜石
     @Reg(Keys.blockSunStone)
