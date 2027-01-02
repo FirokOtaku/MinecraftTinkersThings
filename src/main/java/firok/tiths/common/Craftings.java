@@ -6,6 +6,7 @@ import firok.tiths.recipe.CakeSliceRecipe;
 import firok.tiths.recipe.WoodenStickCastMatch;
 import firok.tiths.recipe.FlourRecipe;
 import firok.tiths.recipe.PopsicleBlankRecipe;
+import firok.tiths.recipe.TorrentialStaffRepairRecipe;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTallGrass;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -133,6 +134,8 @@ public final class Craftings
         );
         // 锭铸模 + 原版木棍 + 碎冰 = 棒冰坯 (铸模不消耗)
         PopsicleBlankRecipe.register();
+        // 不满耐久的激流手杖 + 激流水晶 = 满耐久的激流手杖
+        TorrentialStaffRepairRecipe.register();
         // 原种 + 四个原版草 + 水桶 -> 一格可继续生长的水草 (无序; vanilla returns the empty bucket).
         GameRegistry.addShapelessRecipe(
                 new ResourceLocation(TinkersThings.MOD_ID, "sea_grass"),
@@ -519,6 +522,43 @@ public final class Craftings
         CakeSliceRecipe.register("cake_slice", net.minecraft.init.Items.CAKE, Items.cakeSlice);
         CakeSliceRecipe.register("cake_slice_chocolate_caramel", Blocks.cakeChocolateCaramel, Items.cakeSliceChocolateCaramel);
         CakeSliceRecipe.register("cake_slice_chocolate_caramel_milk", Blocks.cakeChocolateCaramelMilk, Items.cakeSliceChocolateCaramelMilk);
+        // 棒冰坯 + 6 粒对应流体 -> 棒冰
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleCaramel),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.caramel, Material.VALUE_Nugget * 6),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleCaramelMilk),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.caramelMilk, Material.VALUE_Nugget * 6),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleCocoaMilk),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.cocoaMilk, Material.VALUE_Nugget * 6),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleCocoa),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.moltenCocoa, Material.VALUE_Nugget * 6),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleChocolateCaramel),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.chocolateCaramel, Material.VALUE_Nugget * 6),
+                        true, false));
+        registerTableCasting(
+                new CastingRecipe(
+                        new ItemStack(Items.popsicleChocolateCaramelMilk),
+                        RecipeMatch.of(new ItemStack(Items.popsicleBlank)),
+                        new FluidStack(Fluids.chocolateCaramelMilk, Material.VALUE_Nugget * 6),
+                        true, false));
         // 硬化剂
         registerTableCasting(
                 new CastingRecipe(

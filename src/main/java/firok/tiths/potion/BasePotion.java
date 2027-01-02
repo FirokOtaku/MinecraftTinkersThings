@@ -5,9 +5,13 @@ import firok.tiths.util.IResourceLocationContainer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
+
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -36,6 +40,20 @@ public class BasePotion extends Potion implements IResourceLocationContainer
     public ResourceLocation getResourceLocation()
     {
         return rl;
+    }
+
+    /**
+     * 不显示的状态效果用作隐藏逻辑标记。
+     * 牛奶通过治疗物品列表清除效果，隐藏标记返回空列表，避免被牛奶清掉。
+     */
+    @Override
+    public List<ItemStack> getCurativeItems()
+    {
+        if (!this.show)
+        {
+            return new ArrayList<>();
+        }
+        return super.getCurativeItems();
     }
 
     @Override

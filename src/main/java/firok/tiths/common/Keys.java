@@ -72,6 +72,12 @@ public interface Keys
     String nameCaramelStick = "caramel_stick";
     String nameCakeBatter = "cake_batter";
     String namePopsicleBlank = "popsicle_blank";
+    String namePopsicleCaramel = "popsicle_caramel";
+    String namePopsicleCaramelMilk = "popsicle_caramel_milk";
+    String namePopsicleCocoaMilk = "popsicle_cocoa_milk";
+    String namePopsicleCocoa = "popsicle_cocoa";
+    String namePopsicleChocolateCaramel = "popsicle_chocolate_caramel";
+    String namePopsicleChocolateCaramelMilk = "popsicle_chocolate_caramel_milk";
     String nameCakeCaramel = "cake_caramel";
     String nameCakeCaramelMilk = "cake_caramel_milk";
     String nameCakeCocoaMilk = "cake_cocoa_milk";

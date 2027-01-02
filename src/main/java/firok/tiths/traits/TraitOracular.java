@@ -4,6 +4,7 @@ import firok.tiths.common.SoundEvents;
 import firok.tiths.common.config.TraitConfigs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -25,6 +26,11 @@ public class TraitOracular extends AbstractTrait
         super(nameTraitOracular, colorTraitOracular);
     }
 
+    private static boolean canBeCuredByMilk(PotionEffect effect)
+    {
+        return effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET));
+    }
+
     @Override
     public void afterHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damageDealt, boolean wasCritical, boolean wasHit)
     {
@@ -39,7 +45,7 @@ public class TraitOracular extends AbstractTrait
                 for (PotionEffect effect : target.getActivePotionEffects())
                 {
                     Potion potion = effect.getPotion();
-                    if (!potion.isBadEffect())
+                    if (!potion.isBadEffect() && canBeCuredByMilk(effect))
                     {
                         potion2removing.add(potion);
                     }
@@ -58,7 +64,7 @@ public class TraitOracular extends AbstractTrait
                 for (PotionEffect effect : player.getActivePotionEffects())
                 {
                     Potion potion = effect.getPotion();
-                    if (potion.isBadEffect())
+                    if (potion.isBadEffect() && canBeCuredByMilk(effect))
                     {
                         potion2removing.add(potion);
                     }

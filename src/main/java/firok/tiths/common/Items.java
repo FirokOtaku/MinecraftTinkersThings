@@ -79,6 +79,18 @@ public final class Items
     public static final Item cakeBatter = new ItemCustom(); // 蛋糕坯
     @Reg(namePopsicleBlank)
     public static final Item popsicleBlank = new ItemCustom(); // 棒冰坯
+    @Reg(namePopsicleCaramel)
+    public static final Item popsicleCaramel = new ItemCustomFood(2, 0.1f, false); // 焦糖棒冰
+    @Reg(namePopsicleCaramelMilk)
+    public static final Item popsicleCaramelMilk = new ItemCustomFood(2, 0.1f, false); // 焦糖牛奶棒冰
+    @Reg(namePopsicleCocoaMilk)
+    public static final Item popsicleCocoaMilk = new ItemCustomFood(2, 0.1f, false); // 可可牛奶棒冰
+    @Reg(namePopsicleCocoa)
+    public static final Item popsicleCocoa = new ItemCustomFood(2, 0.1f, false); // 可可棒冰
+    @Reg(namePopsicleChocolateCaramel)
+    public static final Item popsicleChocolateCaramel = new ItemCustomFood(2, 0.1f, false); // 巧克力焦糖棒冰
+    @Reg(namePopsicleChocolateCaramelMilk)
+    public static final Item popsicleChocolateCaramelMilk = new ItemCustomFood(2, 0.1f, false); // 巧克力焦糖牛奶棒冰
     @Reg(nameCakeSliceCaramel)
     public static final Item cakeSliceCaramel = new ItemCustomFood(2, 0.1f, false); // 焦糖蛋糕片
     @Reg(nameCakeSliceCaramelMilk)

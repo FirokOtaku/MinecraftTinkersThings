@@ -42,7 +42,9 @@ def colorize(name, palette=None):
 def main():
     wood = colorize("popsicle_blank_stick.png", WOOD)
     ice = colorize("popsicle_blank_ice_gray.png")
-    result = Image.alpha_composite(wood, ice)
+    core = Image.alpha_composite(wood, ice)
+    cast = Image.open(HERE / "cast_ingot.png").convert("RGBA")
+    result = Image.alpha_composite(cast, core)
     for folder in ("textures/items", "items"):
         out = RES / folder / "popsicle_blank.png"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -50,8 +52,8 @@ def main():
         print(out.relative_to(ROOT))
 
     panels = [
-        ("Wood (gray)", Image.open(HERE / "popsicle_blank_stick.png").convert("RGBA")),
-        ("Ice (gray)", Image.open(HERE / "popsicle_blank_ice_gray.png").convert("RGBA")),
+        ("Cast", Image.open(HERE / "cast_ingot.png").convert("RGBA")),
+        ("Stick+Ice", core),
         ("Popsicle Blank", result),
     ]
     scale, size = 16, 256
@@ -70,7 +72,7 @@ def main():
         big = im.resize((size, size), Image.Resampling.NEAREST)
         preview.paste(big, (x0, y0), big)
         draw.text((x0, y0 + size + 14), label, fill=(240, 240, 240))
-    out = ROOT / "tmp/261230 棒冰坯/popsicle_blank_preview.png"
+    out = ROOT / "tmp/270101 fluid food inspect/previews/popsicle_blank_preview.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     preview.save(out)
     print(out.relative_to(ROOT))
